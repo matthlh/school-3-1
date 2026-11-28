@@ -1,0 +1,1441 @@
+# CPSC 310 — Final review (Fri Dec 18, 12:00)
+
+- The final is on Fri Dec 18 from 12:00 to 14:30. The room is not posted yet.
+- It is worth 40% of the course grade.
+- It is cumulative. Any lecture from the first to the last can appear.
+- It is closed book and on paper. No devices are allowed.
+- The instructor said it is longer than the midterm, with more code to read and write and with open-ended design questions.
+- The midterm allowed one handwritten sheet. These notes do not record yet whether the final allows one, so check Piazza.
+- Every question shows code or a design you have not seen. It asks what is wrong, what you would change, and why.
+- This page follows the lectures in order. Each idea has a plain sentence, a small problem, the fix, the exact term, the cue to look for, and one trap.
+- The code here is new. None of it comes from the slides.
+- For more detail, use the [midterm review](05-exam-review.md), the [cheat sheet](06-cheat-sheet.md) and the [question bank](02-questions.md).
+
+## How to answer a code question
+
+Every question about a fragment is asking what the next change would cost. Use these steps.
+
+1. Read what the question wants: a name, a comparison, a change or a reason.
+2. Name the problem with the course's term. Example: "connascence of value".
+3. Point at the line that shows it. Quote it or give its number.
+4. Say what it costs. Say which future change gets harder, how many places need an edit, and whether a missed place fails when compiling or only when running.
+5. Give the change. Write a few lines of TypeScript, or one sentence.
+6. Say what the change costs. Most fixes add an interface, a class or one more layer to read.
+
+- Never write "this is bad design" alone. Always name the cost.
+- For true or false, give the verdict first and the reason second.
+
+## 1. Coupling
+
+This section comes from [lecture 2](lectures/02-coupling.md).
+
+### The words for cost
+
+| Term | Plain meaning |
+|---|---|
+| **Software engineering** | Managing what a change costs as a system keeps growing. |
+| **Magnitude** | How big a change is, roughly in lines of code. |
+| **Footprint** | How far a change reaches: how many methods, classes or files. |
+| **Coupling** | The ties between components: imports, calls, shared data, assumptions. |
+| **Cohesion** | How well the code inside one unit belongs together. |
+
+- Coupling should be low. It can never be zero, because parts with no ties cannot work together.
+- Cohesion should be high.
+
+### Explicit and implicit dependencies
+
+**In plain words.** Some code depends on other code in a way the compiler can see. Some depends on it in a way that only shows when the program runs.
+
+**Problem.**
+
+```ts
+type Ticket = { seat: string; price: number };
+
+function label(t: Ticket): string {
+  return t.seat;              // the compiler sees this use
+}
+function read(t: Ticket, key: string) {
+  return (t as any)[key];     // "seat" is only a string here
+}
+read(ticket, "seat");
+```
+
+Rename `seat` to `seatNo`. `label` stops compiling, so you find it. `read(ticket, "seat")` still compiles and returns `undefined`.
+
+**Fix.** Let the compiler check the key.
+
+```ts
+function read(t: Ticket, key: keyof Ticket) {
+  return t[key];              // a wrong key no longer compiles
+}
+```
+
+- **The reader's term.** An **explicit dependency** is one the compiler can see. An **implicit dependency** shows up only at run time.
+- **How to spot it.** Look for a field name inside a string, a `switch` on a string, `obj[key]`, a row read by position, or a literal inside a test.
+- **Trap.** Ask "if I change this, what tells me?" If the answer is "nothing until it runs", it is implicit, however small it looks.
+
+### The three axes of coupling
+
+| Axis | The question | How to lower the cost |
+|---|---|---|
+| **Degree** | How many components share the thing? | Share fewer interfaces. |
+| **Locality** | How far apart are they? Two lines in one function are cheap. Two services are not. | Pull the shared code into one place. |
+| **Strength** | How much work is it to change the tie? This is **connascence**. | Move the tie toward Name in the table below. |
+
+### Connascence
+
+**In plain words.** Two pieces of code must agree on something. Connascence names what they must agree on.
+
+The table goes from cheapest to most expensive to change.
+
+| Type | The two places must agree on | If you miss one place |
+|---|---|---|
+| **Name** | What something is called. | The build fails. |
+| **Type** | The shape of the data. | The build fails. |
+| **Value** | The meaning of a literal, such as `0.25`. | It runs and is wrong. |
+| **Position** | The order of values. | It compiles and is wrong. |
+| **Algorithm** | Doing the same computation the same way. | It runs and is wrong. |
+
+**Problem.**
+
+```ts
+function reserve(start: number, end: number, room: number) {}
+
+reserve(14, 201, 16);   // compiles: three numbers, wrong order
+```
+
+**Fix.** Name each value, so the order no longer matters.
+
+```ts
+function reserve(r: { room: number; start: number; end: number }) {}
+
+reserve({ room: 201, start: 14, end: 16 });
+```
+
+- **The reader's term.** This is **connascence of position**. The fix weakens it to connascence of name.
+- **How to spot it.** The same literal in several files is Value. A long argument list of one type is Position. Two places that each do half of one job, such as writing and reading a file format, is Algorithm.
+- **Trap.** When several types are true, answer with the strongest one. The order is Name, Type, Value, Position, Algorithm.
+
+## 2. Cohesion
+
+This section comes from [lecture 3](lectures/03-cohesion-refactoring.md).
+
+### Cohesion and the three bindings
+
+**In plain words.** A function or class should do one job. A line that has nothing to do with that job should move out.
+
+**Problem.**
+
+```ts
+function closeDay(sales: number[], staff: Staff[]) {
+  const total = sales.reduce((a, b) => a + b, 0);  // 1
+  const best = Math.max(...sales);                 // 2
+  for (const s of staff) s.clockOut();             // 3
+  return { total, best };                          // 4
+}
+```
+
+Lines 1, 2 and 4 share data. Line 3 shares no data with them and needs no fixed order. It only runs in the same function.
+
+**Fix.** Move line 3 out. Each function now has one job.
+
+```ts
+function summarise(sales: number[]) {
+  const total = sales.reduce((a, b) => a + b, 0);
+  const best = Math.max(...sales);
+  return { total, best };
+}
+function clockOutAll(staff: Staff[]) {
+  for (const s of staff) s.clockOut();
+}
+```
+
+A **binding** is something two lines share. Check all three for a pair of lines.
+
+| Binding | Two lines have it when | Quick test |
+|---|---|---|
+| **Data** | They read or write the same data. | Is the same variable or object in both lines? |
+| **Logic** | They run because the same condition held. | Are both in the same `if` block, or both outside every `if`? |
+| **Order** | They must run in a fixed sequence. | Does swapping them break something? |
+
+- **The reader's term.** **Cohesion** is how focused a unit is on one complete task. The reader's prose says **timing** for the order binding. Both words mean the same.
+- **How to spot it.** A `Util` class. A field that only a few methods use. A line that shares almost nothing with the lines around it.
+- **Trap.** Low cohesion and high coupling cost different things. Low cohesion means you must read unrelated code first, and an edit can break an unrelated feature. High coupling means the edit lands in many places, and one is easy to miss.
+
+## 3. Refactoring and code smells
+
+This section comes from [lecture 3](lectures/03-cohesion-refactoring.md) and [lecture 4](lectures/04-refactoring.md).
+
+### Refactoring
+
+**In plain words.** You change how the code is arranged without changing what it does, so that the next change is easier.
+
+1. Make sure all tests pass. Then a later failure can only come from your change.
+2. Look at the coupling and the cohesion.
+3. Choose a refactoring.
+4. Apply it.
+5. Run the tests again. This checks the behaviour is the same.
+6. Repeat until the change you want lands in one place.
+
+- **The reader's term.** **Refactoring** is a predictable, meaning-preserving transformation of code. It adds no feature and fixes no bug.
+- **Do not refactor** when tests are failing, when the code should be rewritten, when a deadline is close, while fixing a bug, or on a fixed schedule.
+- **Do refactor** when you see a warning sign, just before or after adding a feature, and during code review.
+- **Names to recognise.** Rename, move, extract method, extract class, extract interface, pull up, push down, replace magic number with a constant, replace inheritance with delegation.
+- **Trap.** "Refactor while fixing the bug, since the file is open" is false. A bug fix changes behaviour on purpose. Mixing the two hides which change did what.
+
+### Feature envy
+
+**In plain words.** A method spends its time reaching into another object's parts, so it is in the wrong class.
+
+**Problem.**
+
+```ts
+class Receipt {
+  constructor(private cart: Cart) {}
+  total(): number {
+    let sum = 0;
+    for (const i of this.cart.items) sum += i.price * i.qty;
+    return sum - this.cart.coupon.amount;
+  }
+}
+```
+
+**Fix.** Move the work to the class that owns the data.
+
+```ts
+class Cart {
+  total(): number { /* the same loop, using its own fields */ }
+}
+class Receipt {
+  constructor(private cart: Cart) {}
+  total(): number { return this.cart.total(); }
+}
+```
+
+- **The reader's term.** A **code smell** is a sign in the code that a change will be hard. This smell is **feature envy**. The **Law of Demeter** gives the cue: a long chain of dots through another object.
+- **How to spot it.** A chain such as `this.cart.coupon.amount`. A method that uses another class's fields more than its own.
+- **Trap.** The cost is coupling to the other class's insides. Say that a change inside `Cart` would force a change in `Receipt`.
+
+### Magic values
+
+**In plain words.** A number or string that means something is typed straight into the code, in more than one place.
+
+**Problem.**
+
+```ts
+// fees.ts
+const fee = daysLate * 0.25;
+// notice.ts
+const text = `You owe ${daysLate * 0.25} dollars.`;
+```
+
+**Fix.** Write it once and give it a name.
+
+```ts
+export const LATE_FEE_PER_DAY = 0.25;
+```
+
+- **The reader's term.** A **magic value** creates **connascence of value**. The refactoring is **replace magic number with a constant**.
+- **How to spot it.** The same literal in two files. A bare number with no name.
+- **Trap.** The same fragment can be asked about as a smell or as a connascence type. Read which word the question uses.
+
+### Almost-duplicate code and the template method
+
+**In plain words.** The same steps are copied into several classes with one small difference.
+
+**Problem.**
+
+```ts
+class PdfExport {
+  run(rows: string[]) { log("start"); writePdf(rows); log("done"); }
+}
+class CsvExport {
+  run(rows: string[]) { log("start"); writeCsv(rows); log("done"); }
+}
+```
+
+**Fix.** The parent owns the order. Each child fills in the one step that differs.
+
+```ts
+abstract class Export {
+  run(rows: string[]): void {
+    log("start");
+    this.write(rows);        // the only step a child supplies
+    log("done");
+  }
+  protected abstract write(rows: string[]): void;
+}
+```
+
+- **The reader's term.** **Almost-duplicate code** is **connascence of algorithm**. Moving shared code to the parent is **pull up**. A parent method that fixes the sequence and calls one abstract step is a **template method**.
+- **How to spot it.** Two methods with the same first and last lines and a different middle.
+- **Trap.** Giving the parent only helper methods is not enough. If each child still calls start, body and end itself, the sequence is still copied and a new child can forget a step.
+
+### Words about when to refactor
+
+| Term | Plain meaning |
+|---|---|
+| **Technical debt** | The extra cost of a later change because of an earlier shortcut. Not all of it is bad. |
+| **Rule of three** | The first time, do it simply. The second time, note the copy. The third time, refactor. |
+| **Emergent design** | You learn which abstractions fit as the system grows, and refactoring adds them. |
+
+- Three signs a change will be hard: the same edit is needed in several places, it will collide with a teammate's work, or the code is too hard to understand.
+
+## 4. Testability
+
+This section comes from [lecture 5](lectures/05-testability.md).
+
+### Controllability
+
+**In plain words.** A test can only check code if it can choose every input the code uses.
+
+**Problem.**
+
+```ts
+function isOpen(): boolean {
+  const hour = new Date().getHours();   // the code finds this itself
+  return hour >= 9 && hour < 17;
+}
+```
+
+A test run at noon cannot check the "closed at 20:00" case.
+
+**Fix.** Pass the input in.
+
+```ts
+function isOpen(now: Date): boolean {
+  const hour = now.getHours();
+  return hour >= 9 && hour < 17;
+}
+```
+
+- **The reader's term.** **Controllability** is how far a test can set the inputs and state that the code under test depends on.
+- **How to spot it.** `new Date()`, `Date.now()`, `Math.random()`, a global variable, a real file or database, or `new Something()` inside the method.
+- **Trap.** Controllability is about what goes in. Do not use it to describe a result the test cannot see.
+
+### Observability
+
+**In plain words.** A test can only check code if it can see what the code produced.
+
+**Problem.**
+
+```ts
+function addPoints(spent: number): void {
+  const points = Math.floor(spent / 10);
+  console.log(`Added ${points} points`);   // only printed
+}
+```
+
+**Fix.** Return the result as a value.
+
+```ts
+function pointsFor(spent: number): number {
+  return Math.floor(spent / 10);
+}
+```
+
+- **The reader's term.** **Observability** is how far a test can inspect the results and effects that the code under test produces.
+- **How to spot it.** A `void` return. A result that is only printed. A write to a file, a database or a private field that nothing reports.
+- **Trap.** Answer the two axes separately. A method can return its result and still read the clock. Then observability is fine and controllability is not.
+
+### Contracts and writing the test first
+
+**In plain words.** Write down what a method needs and what it promises. Then write the test from that, before the code.
+
+**Problem.**
+
+```ts
+class Tank {
+  private litres = 0;
+  /** REQUIRES: amount > 0.
+   *  EFFECTS: the tank holds `amount` more litres. */
+  fill(amount: number): void { this.litres += amount; }
+}
+```
+
+The test cannot check the EFFECTS line. `litres` is private and nothing reports it.
+
+**Fix.** Add a read-only query for the state the contract promises. Then the test can be written.
+
+```ts
+// added to Tank:  level(): number { return this.litres; }
+
+const tank = new Tank();            // given an empty tank
+tank.fill(5);                       // when it is filled with 5
+expect(tank.level()).to.equal(5);   // then it holds 5
+```
+
+- **The reader's term.** A **contract** has REQUIRES, MODIFIES and EFFECTS. REQUIRES is the **precondition**: what must be true before the call. EFFECTS is the **postcondition**: what the method promises afterwards. An **invariant** is what must always hold.
+- **Test-driven development (TDD).** Write a failing test, make it pass, then refactor.
+- **How to spot it.** A promise in the comment that no public method lets a test check.
+- **Trap.** Do not fix this by making the field public. Add a read-only query, and only for the promised state.
+
+## 5. Test doubles, DIP and LSP
+
+This section comes from [lecture 6](lectures/06-test-doubles-dip-lsp.md).
+
+### Dependency inversion
+
+**In plain words.** Code that builds its own helper objects cannot be handed different ones in a test.
+
+**Problem.**
+
+```ts
+class FrostAlert {
+  run(): void {
+    const temp = new WeatherApi().currentTemp();   // hidden input
+    if (temp < 0) new SmsGateway().send("Frost");  // hidden output
+  }
+}
+```
+
+**Fix.** Depend on interfaces. Pass the real objects in through the constructor.
+
+```ts
+interface TempSource { currentTemp(): number; }
+interface Sms { send(text: string): void; }
+
+class FrostAlert {
+  constructor(private temps: TempSource, private sms: Sms) {}
+  run(): void {
+    if (this.temps.currentTemp() < 0) this.sms.send("Frost");
+  }
+}
+```
+
+- **The reader's term.** The **dependency inversion principle (DIP)** says to depend on abstractions, not on implementations. Here the abstraction is the interface.
+- **How to spot it.** `new` of a network, database, clock or mail class inside a method.
+- **Trap.** The real program still uses the real classes. It passes them in: `new FrostAlert(new WeatherApi(), new SmsGateway())`. The cost is one more layer.
+
+### Stub and spy
+
+**In plain words.** In a test, a stand-in object replaces the real helper. The test then chooses what comes in and sees what goes out.
+
+**Example.**
+
+```ts
+const cold: TempSource = { currentTemp: () => -5 };   // stub
+
+class SpySms implements Sms {
+  sent: string[] = [];
+  send(text: string): void { this.sent.push(text); }  // spy
+}
+
+const spy = new SpySms();
+new FrostAlert(cold, spy).run();
+expect(spy.sent).to.deep.equal(["Frost"]);
+```
+
+- **The reader's term.** A **test double** stands in for a dependency. A **stub** controls what the dependency gives back, which helps controllability. A **spy** records what the code sent out, which helps observability.
+- **When to use one.** Only when the real dependency is uncontrollable (a clock, a bank), unobservable, or unsafe or slow (real money, the network). Otherwise use the real thing.
+- **The three costs.** Another layer in the design. The double can drift from the real class. The real class still needs its own tests.
+- **Trap.** Do not swap them. The stub fixes inputs. The spy shows outputs. One object can be both.
+
+### Liskov substitution
+
+**In plain words.** Code that works with a parent class must keep working when it is handed a child class.
+
+**Problem.**
+
+```ts
+class Mailbox {
+  protected items: string[] = [];
+  /** Accepts any text and stores it. */
+  put(text: string): void { this.items.push(text); }
+}
+class ShortMailbox extends Mailbox {
+  put(text: string): void {
+    if (text.length > 10) throw new Error("too long");
+    super.put(text);
+  }
+}
+```
+
+Any code that calls `box.put("a long message")` on a `Mailbox` now throws when the box is a `ShortMailbox`.
+
+**Fix.** Do not extend. Hold a `Mailbox` inside a separate class. Or write the length limit into `Mailbox`'s own contract.
+
+| | The child weakens it | The child strengthens it |
+|---|---|---|
+| **Precondition** (what the method needs) | Fine. The child accepts more inputs. | **Violation.** The child refuses an input the parent took. |
+| **Postcondition** (what the method promises) | **Violation.** The child does less than the parent promised. | Fine. The child promises more. |
+
+- **The reader's term.** The **Liskov substitution principle (LSP)**: a subclass must not break the expectations set by its superclass. The table is the **LSP methods rule**.
+- **How to spot it.** `extends`, and a child method with an extra `if (...) throw`, or a child that skips something the parent did.
+- **Trap.** Compiling proves nothing here. The compiler checks the shape, not the contract. A test double is a subtype of its interface, so the same rule decides whether a double is valid.
+
+## 6. Strong tests
+
+This section comes from [lecture 7](lectures/07-test-robustness.md) and [lecture 12](lectures/12-api-design-evolution.md).
+
+### Equivalence classes and boundary values
+
+**In plain words.** You cannot test every input. Group the inputs the spec treats the same way, test one from each group, then test the values at each edge.
+
+```ts
+/** Ages 0 to 12 pay "child". Ages 13 to 64 pay "adult".
+ *  Ages 65 to 120 pay "senior".
+ *  Throws RangeError below 0 or above 120. */
+declare function fare(age: number): string;
+```
+
+**Problem.** A suite tests ages 20, 30 and 40. All three are in one group, so two of the tests are repeats and most of the spec is untested.
+
+**Fix.**
+
+1. List the input classes. Valid is 0 to 120. Invalid is below 0. Invalid is above 120.
+2. List the output classes. They are "child", "adult", "senior" and `RangeError`. An error counts as an output.
+3. Pick one value per class: -5, 6, 30, 80, 130. One value can cover an input class and an output class.
+4. Add both sides of every edge: -1 and 0, 12 and 13, 64 and 65, 120 and 121. Bugs gather at edges, such as `>=` typed as `>`.
+
+- **The reader's term.** An **equivalence class** is a set of values the spec treats the same way. The method is **equivalence class partitioning (ECP)**. It is **black-box**: it works from the spec, not the code.
+- **How to spot it.** The words "partition", "equivalence class", "boundary value", or "which values would you test".
+- **Trap.** A value in the middle of a class, such as 30, is not a boundary test. Values outside the parameter type, such as the string "30", are not tested at all.
+- The deck tests the value on each side of an edge. If a question asks for three values at an edge, give the one before it, the edge and the one after it.
+
+### Coverage
+
+**In plain words.** Coverage says how much of the code the tests ran. It does not say the tests checked anything.
+
+```ts
+function price(base: number, member: boolean, rush: boolean) {
+  let p = base;
+  if (member) {
+    p -= 5;
+  }
+  if (rush) {
+    p += 10;
+  }
+  return p;
+}
+```
+
+Take one test, `price(100, true, true)`.
+
+| Coverage | What it counts | This one test | Tests needed for 100% |
+|---|---|---|---|
+| **Line** or **statement** | Lines or statements that ran. | 100% | 1 |
+| **Branch** | Each outcome of each `if`, true and false. | 50% | 2 |
+| **Path** | Each combination of outcomes. | 25% | 4 |
+
+- **The reader's term.** Coverage is **glass-box**: it looks at the code. ECP says what to test. Coverage says what ran.
+- **How to spot it.** "How many tests for full branch coverage?" Count the `if`s and check whether they are separate or one `else if` chain.
+- **An `else if` chain is different.** One test goes down one branch only. So every kind of coverage needs one test per branch.
+- **Trap.** High coverage does not mean correct code. Coverage ignores wrong answers, is fooled by tests with no assertion, ignores the input space, and can be gamed to meet a threshold.
+
+### What makes a suite strong
+
+A strong suite fails when the code is wrong. It has four properties.
+
+- The right inputs: every behaviour in the spec has a test.
+- Precise checks: each test would notice a wrong answer.
+- Reliable results: the same result on every run.
+- Coverage of most of the behaviour in the code.
+
+Tests written from the spec come first. Tests that follow the shape of the code come last, after the code exists.
+
+### Test levels
+
+| Level | What it tests | How many | Cost and benefit |
+|---|---|---|---|
+| **Unit** | One function, with doubles for its dependencies. | Most | Fast. Points straight at the fault. Only checks behaviour in isolation. |
+| **Integration** | The core with a real adapter on a real resource, such as a temp file. | Several per boundary | Checks the translation in and out. |
+| **End-to-end** | The whole system, the way a user runs it. | A few | Realistic. Slow, hard to write, and one failure has many possible causes. |
+
+- Test each thing at the narrowest level that can see the bug. Then tests do not fail for the wrong reason.
+
+## 7. Design patterns
+
+This section comes from [lecture 8](lectures/08-patterns-adapter-composite.md), [lecture 9](lectures/09-patterns-composite-decorator.md) and [lecture 10](lectures/10-patterns-state.md).
+
+### The four questions for any pattern
+
+A **design pattern** is a known solution to a design problem that keeps coming back. The exam expects all four answers, in this order.
+
+1. **Change.** Which decision is likely to vary? Example: new kinds of add-on.
+2. **Pain.** Where does that hurt today? **Scatter** means the same edit in many places, which is a coupling problem. **Tangle** means the edit is mixed into unrelated code, which is a cohesion problem.
+3. **Mechanism.** Name three parts. The **abstraction** is the interface that gives the decision one home. The **oblivious caller** uses that interface and never names a concrete class. The **trigger** is who calls the interface method, and when.
+4. **Cost.** What was added? Usually one class per kind and one more layer to read. Say whether it was worth it.
+
+- A pattern helps when change is likely, when several variants already exist, or when coupling hurts.
+- A pattern hurts when requirements are stable, when there is only one case, or when the abstraction costs more than it saves.
+
+### Adapter
+
+**In plain words.** Two classes do the same job with different method names, and the caller has to know both.
+
+**Problem.**
+
+```ts
+function totalStock(n: NorthDepot, s: SouthDepot): number {
+  return n.countUnits() + s.inventory().length;
+}
+```
+
+**Fix.** One interface for the caller. One small class per depot translates.
+
+```ts
+interface StockSource { units(): number; }
+
+class SouthAdapter implements StockSource {
+  constructor(private depot: SouthDepot) {}
+  units(): number { return this.depot.inventory().length; }
+}
+function totalStock(sources: StockSource[]): number {
+  return sources.reduce((sum, s) => sum + s.units(), 0);
+}
+```
+
+- **The reader's term.** **Adapter** converts the interface of a class into the interface the client expects. The roles are the interface, the adapter and the wrapped class.
+- **How to spot it.** The class implements the client's interface and holds one object of a **different** class with different method names. Story words: third-party library, old API, convert units.
+- **Trap.** The cost has two parts. There is one class per source. The shared interface can only carry what every source can supply.
+
+### Composite
+
+**In plain words.** Some things are single items and some are groups of items, and every operation has to ask which one it has.
+
+**Problem.**
+
+```ts
+function weightOf(x: Tool | Crate): number {
+  if (x instanceof Tool) return x.kg;
+  let sum = 0;
+  for (const inner of x.contents) sum += weightOf(inner);
+  return sum;
+}
+```
+
+**Fix.** One interface. A single item answers for itself. A group asks each thing inside it.
+
+```ts
+interface Item { weight(): number; }
+
+class Tool implements Item {
+  constructor(private kg: number) {}
+  weight(): number { return this.kg; }
+}
+class Crate implements Item {
+  private contents: Item[] = [];
+  add(i: Item): void { this.contents.push(i); }
+  weight(): number {
+    return this.contents.reduce((s, i) => s + i.weight(), 0);
+  }
+}
+```
+
+- **The reader's term.** **Composite** builds a tree and lets the client treat one object and a group the same way. **Component** is the shared interface. **Leaf** is one object. **Composite** holds components, and a child can itself be a composite.
+- **How to spot it.** The class implements the interface and holds an **array** of that same interface. Story words: tree, folders and files, groups inside groups, the total of everything under it.
+- **Trap.** A new kind of node is cheap: one class. A new operation is expensive: a new method in the interface and in every class.
+
+### Decorator
+
+**In plain words.** Extras can be added to one object in any combination, and a subclass for every combination does not scale.
+
+**Problem.**
+
+```ts
+class Ticket { price(): number { return 20; } }
+class TicketWithMeal extends Ticket { /* +12 */ }
+class TicketWithBag extends Ticket { /* +8 */ }
+class TicketWithMealAndBag extends Ticket { /* +20 */ }
+// a third extra doubles the number of classes again
+```
+
+**Fix.** Each extra wraps a ticket and changes its answer.
+
+```ts
+interface Ticket { price(): number; }
+
+class BasicTicket implements Ticket {
+  price(): number { return 20; }
+}
+class WithMeal implements Ticket {
+  constructor(private inner: Ticket) {}
+  price(): number { return this.inner.price() + 12; }
+}
+const t: Ticket = new WithMeal(new BasicTicket());   // 32
+```
+
+- **The reader's term.** **Decorator** adds behaviour to one object at run time, not to the class. A decorator is a component and has a component.
+- **How to spot it.** The class implements the interface and holds **one** object of that same interface. It calls that object and changes the answer. Story words: add-ons, extras, wrap, chosen at run time.
+- **Trap.** Know the costs. One class per extra. The order of wrappers can change the result and cannot be enforced. Long chains are hard to read. A wrapped object fails an `instanceof` check.
+
+### State
+
+**In plain words.** An object acts differently depending on a status, and every method repeats the same check of that status.
+
+**Problem.**
+
+```ts
+class Door {
+  private state = "closed";
+  push(): void {
+    if (this.state === "closed") this.state = "open";
+    else if (this.state === "open") this.state = "closed";
+    // "locked": nothing happens
+  }
+  // lock(), unlock() and knock() repeat the same if-chain
+}
+```
+
+**Fix.** Each status becomes a class. The door forwards every event to its current state.
+
+```ts
+interface DoorState { push(door: Door): void; }
+
+class Closed implements DoorState {
+  push(door: Door): void { door.setState(new Open()); }
+}
+class Open implements DoorState {
+  push(door: Door): void { door.setState(new Closed()); }
+}
+class Door {
+  private state: DoorState = new Closed();
+  setState(s: DoorState): void { this.state = s; }
+  push(): void { this.state.push(this); }
+}
+```
+
+- **The reader's term.** **State** lets an object change its behaviour when its internal state changes. The **context** (`Door`) holds one state and forwards every event. Each concrete state handles every event and calls `setState` to move on.
+- **How to spot it.** Before the pattern: `switch (this.state)` or the same `if` chain in every method. After it: a held state object plus a `setState` method.
+- **Trap.** Know the costs. One class per state. The transitions are spread over many classes. A new event touches every state class. `setState` has to be public.
+
+### The Open/Closed Principle
+
+**In plain words.** Adding new behaviour should mean adding a new class, not editing code that already works.
+
+- **The reader's term.** The **Open/Closed Principle (OCP)**: code should be open for extension and closed for modification. You get there by depending on an abstraction and writing a new implementation of it.
+- No design is open to every change. Every pattern makes one kind of change cheap and another expensive.
+
+| Pattern | Cheap: one new class | Expensive: touches every class |
+|---|---|---|
+| Adapter | A new source. | A new method on the shared interface. |
+| Composite | A new kind of node. | A new operation. |
+| Decorator | A new extra. | A new property on the interface. |
+| State | A new state. | A new event. |
+
+- Before adding an extension point, ask three things. What will vary? What must stay stable for the code that depends on it? Is the variation really likely?
+- **Trap.** "State makes a new state cheap and a new action cheap" is false. The new action is the expensive direction.
+
+## 8. Boundaries
+
+This section comes from [lecture 11](lectures/11-boundaries.md).
+
+### Core, edge, port and adapter
+
+**In plain words.** The rules of the business should not sit in the same function as the file reading, so each can change without touching the other.
+
+**Problem.**
+
+```ts
+// core/visits.ts
+import * as fs from "fs";
+
+export function canAddVisit(vet: string, day: string): boolean {
+  const all = JSON.parse(fs.readFileSync("visits.json", "utf8"));
+  const count = all.filter(
+    (v: any) => v.vet === vet && v.day === day).length;
+  return count < 8;
+}
+```
+
+The rule "at most 8 visits a day" cannot be tested without a real file. Renaming a field in the file edits the rule's function.
+
+**Fix.** The core states what it needs as an interface. A class at the edge reads the file.
+
+```ts
+// core/visits.ts: the port, in the core's own words
+export interface VisitStore {
+  countFor(vet: string, day: string): number;
+}
+export function canAddVisit(
+  store: VisitStore, vet: string, day: string): boolean {
+  return store.countFor(vet, day) < 8;
+}
+// edge/jsonVisitStore.ts implements VisitStore.
+// It is the only file that imports fs.
+```
+
+| Term | Plain meaning |
+|---|---|
+| **Business logic** | The rules that make the system worth having. |
+| **Core** | The code that holds the business logic. It imports nothing from outside and does no input or output. |
+| **Edge** | Everything else: files, parsing, validation, configuration, other services. |
+| **Port** | An interface the core owns, written in the core's own terms. |
+| **Adapter** | A class at the edge that implements a port with real resources. |
+| **Single responsibility principle (SRP)** | Each part has one reason to change. |
+
+- Every dependency points inward, toward the core. This is dependency inversion again.
+- **How to spot it.** `fs`, a database call, `fetch`, `process.argv` or message wording inside a function that also holds a rule.
+- **The three costs of mixing.** Every change risks the others. No job can be tested alone. No job can be reused alone.
+- **Testing each part.** Unit tests with a fake store cover the core. A few integration tests with a temp file cover the adapter. One or two end-to-end tests cover the wiring.
+- **Trap.** This adapter is not quite lecture 8's. Here the core owns the interface. In the Adapter pattern the interface sits on the client's side of a foreign library.
+
+## 9. API design and change
+
+This section comes from [lecture 12](lectures/12-api-design-evolution.md).
+
+### The four design principles
+
+An **API** is how two programs talk to each other. Once it is published, many clients depend on it, so the surface should change rarely and the insides should change freely.
+
+**Problem.**
+
+```ts
+class Playlist {
+  public songs: string[] = [];             // exposed state
+  /** Call sort() before first(). */
+  first(): string { return this.songs[0]; }
+  setMode(mode: string): void {}           // "loop"? "Loop"? "x"?
+}
+```
+
+**Fix.**
+
+```ts
+type Mode = "loop" | "shuffle";
+
+class Playlist {
+  private songs: string[] = [];
+  /** Returns the first title in A to Z order,
+   *  or undefined when the playlist is empty. */
+  first(): string | undefined { return [...this.songs].sort()[0]; }
+  setMode(mode: Mode): void {}
+}
+```
+
+| Principle | Ask this of the fragment | In the problem above |
+|---|---|---|
+| **Information hiding** | Is inside state exposed that callers should not touch? | `public songs` |
+| **Obliviousness** | Must the caller know how the inside works to use it correctly? | "Call sort() before first()" |
+| **Easy to use, hard to misuse** | Can the types stop a wrong call? | `mode: string` accepts anything |
+| **Contract completeness** | Do the signature and the comment say what can go wrong? | Nothing says what `first()` returns when empty |
+
+- **How to answer.** Write "Violates this principle because of this line. Fix: make it private, use a union type, or document the case."
+- **Trap.** Start from the task, not the implementation. Ask what a developer should be able to do easily and what mistakes the API should prevent.
+
+### Change severity
+
+**In plain words.** Size a change by what the client has to do because of it.
+
+| Level | What the client must do | Examples |
+|---|---|---|
+| **MAJOR** | Change their code. | A removed or renamed method. A new required parameter. A changed type. |
+| **MINOR** | Nothing. There is something new they may use. | A new method. A new optional parameter. |
+| **PATCH** | Nothing. The behaviour got better. | A small bug fix. A performance improvement. |
+| **NONE** | Nothing. Clients cannot tell. | A refactoring of private code. |
+
+- **Semantic versioning** writes a version as Major.Minor.Patch. Bump the number for the most severe change and reset the numbers after it.
+- From 2.4.3, a MAJOR change gives 3.0.0, a MINOR change gives 2.5.0 and a PATCH gives 2.4.4.
+- A release with several changes takes the most severe one.
+- **Trap.** A bug fix is MAJOR when clients have come to rely on the bug. A change that keeps the signature and changes the meaning is the worst kind, because clients find out only at run time.
+- The deck puts performance improvements under PATCH. The reader puts them under minor. Use the definitions given in the question.
+
+### Turning a breaking change into a safe one
+
+**In plain words.** Add the new thing beside the old thing, so old callers keep working.
+
+**Problem.** Version 2.4.3 has `search(text)`. The next release adds a required parameter.
+
+```ts
+function search(text: string, limit: number): string[] {
+  return index.find(text).slice(0, limit);
+}
+search("owl");   // an old call: it no longer compiles. MAJOR.
+```
+
+**Fix.** Give the new parameter a default.
+
+```ts
+function search(text: string, limit = 20): string[] {
+  return index.find(text).slice(0, limit);
+}
+search("owl");      // the old call still works. MINOR.
+search("owl", 5);   // new callers may pass a limit
+```
+
+| The MAJOR change | The MINOR rewrite |
+|---|---|
+| A new required parameter. | Make it optional with a default. |
+| A renamed method. | Add the new name. Keep the old one and have it call the new one. |
+| A changed return value or error. | Add a new method or an optional parameter for the new behaviour. |
+
+- For a REST route, ship the breaking version as `/v2/...` beside the old route. Mark the old route as deprecated. Remove it once every client has moved.
+
+## 10. HTTP and REST
+
+This section comes from Lab 1, [lecture 13](lectures/13-rest-api-design.md) and [lecture 15](lectures/15-rest-api-design-cont.md).
+
+### Requests, responses and status codes
+
+- A **request** has a method, a path, a query, headers and a body. The body may be empty.
+- A **response** has a status, headers and a body.
+- The first digit of the status gives the class. 2XX means it worked. 4XX means the client's request was the problem. 5XX means the server failed.
+
+| Code | Meaning |
+|---|---|
+| 200 | It worked. The result is in the body. |
+| 201 | It worked and a new thing now exists. |
+| 204 | It worked. There is nothing to send back. |
+| 400 | The body could not be read at all. |
+| 404 | Nothing is at that address. |
+| 422 | The body was read, but its contents break a rule, such as a missing field. |
+| 500 | The server failed. |
+
+### The four methods
+
+| Method | Meaning | Body | Same result if sent twice |
+|---|---|---|---|
+| **GET** | Give me what is at this URL. It never changes data. | No | Yes |
+| **PUT** | Store this at this URL and replace what is there. | Yes | Yes |
+| **POST** | Here is data. Do something with it. Often it creates a thing and the server picks the address. | Yes | No |
+| **DELETE** | Remove what is at this URL. | No | Yes |
+
+- **Idempotent** means sending the request twice leaves the same state as sending it once.
+- PUT creates when the client picks the address. POST creates when the server picks it.
+
+### Model things, not actions
+
+**In plain words.** A URL should name a thing. The method is the verb. An action becomes a thing you can store.
+
+**Problem.**
+
+```text
+POST /parkCar?spot=12        the action is in the URL
+GET  /spots/more             the server must remember your place
+```
+
+**Fix.**
+
+```text
+PUT /spots/12/stays/s-7f3a   body: {"plate": "ABC 123"}
+GET /spots?from=40           the request says where to start
+```
+
+- Parking a car became a "stay", which is a thing with its own address.
+- The client picks the stay's id. So if the request is sent twice, the same stay is stored again and nothing changes. The first call returns 201 and a resend returns 200.
+- **The reader's term.** A **resource** is a thing named by a **URI**. A **collection** is a list of resources, such as `/spots`.
+- **How to spot it.** A verb in the path. A path such as `/next` or `/more`. A POST for something a client may resend.
+- **Trap.** Design with a table: one row per resource, one column per method. Some cells are refused on purpose. PUT on a collection would replace the whole list.
+
+### The four constraints
+
+| Constraint | Meaning | The check | Broken by |
+|---|---|---|---|
+| **Uniform Interface** | Only the standard methods, with their standard meaning. Status codes report the outcome. | Would a general HTTP tool understand this request? | `POST /parkCar` |
+| **Idempotency** | A resend leaves the same state. True for GET, PUT and DELETE. | What happens if the client sends it again? | POST to start a stay |
+| **Statelessness** | Each request carries all the server needs. The server keeps resources, not what each client did. | Could a different server answer this request? | `GET /spots/more` |
+| **Connectedness** | Responses link to related resources. | Does the client ever build a URL itself? | A response that returns only ids |
+
+- **Trap.** `/more` breaks Statelessness. Returning only ids breaks Connectedness. The reader puts both under statelessness, so use the deck's two names when asked which constraint is broken.
+
+### Where REST fits poorly
+
+REST fits things you store and change. It is awkward for four kinds of need.
+
+- Live updates that the server must push to clients.
+- Commands to hardware, such as "open the gate".
+- Computed answers, such as a price quote.
+- Steps that must succeed together, such as reserve and pay.
+
+### Lab 1: the path of a request
+
+| Term | Plain meaning |
+|---|---|
+| **Route** | A method plus a path pattern, registered once at startup. |
+| **Handler** | The function stored with a route. It runs for every matching request. |
+| **Path parameter** | A named piece of the path, such as `:id`, read as `req.params.id`. |
+| **Middleware** | Code that runs on every request before any handler, such as `express.json()`. |
+
+### Lab 1: a missing await
+
+**In plain words.** An async call that is not awaited can fail later, after the code has already moved on.
+
+**Problem.**
+
+```ts
+async function nightly(): Promise<void> {
+  saveReport();                   // returns a Promise, not awaited
+  console.log("Report saved.");   // prints even if saving fails
+}
+```
+
+**Fix.** Write `await saveReport();` so a failure stops the function at that line.
+
+- **How to spot it.** A call to an `async` function with no `await` and no `return` in front of it.
+- **Trap.** The compiler does not catch a missing `await`. The failure becomes a rejected Promise that nothing handles.
+
+## 11. Modelling
+
+This section comes from [lecture 16](lectures/16-modelling-specification.md), [lecture 17](lectures/17-modelling-scenarios.md) and [lecture 18](lectures/18-modelling-data.md).
+
+The examples use one made-up request.
+
+- A vet clinic books visits.
+- Each vet takes at most 8 visits a day.
+- A pet cannot have two visits at the same time.
+- An owner can cancel a visit up to 24 hours before it starts.
+
+### The four representations
+
+| Representation | What it is | How it is checked |
+|---|---|---|
+| **Requirements** | The client's needs in plain language. | The client reads them. |
+| **Model** | The classes, operations and rules the requirements imply. It never says how. | A walkthrough by hand. |
+| **Specification** | The precise documentation and the tests. | It is what the code is checked against. |
+| **Code** | The implementation. | The tests from the specification run against it. |
+
+- The model decides what gets specified. The specification decides what gets tested.
+
+### Building a model from a request
+
+1. **Extract.** Pick out candidate classes, fields, operations and rules from the text.
+2. **Shape.** Decide who owns what, and which class enforces each rule.
+3. **Evaluate.** Trace scenarios through the model.
+4. **Revise or ask.** Fix the model, or record the open case as a decision or a question for the client.
+
+| In the request | Usually becomes | Clinic example |
+|---|---|---|
+| A noun | A class or a field | visit, vet, pet |
+| A verb that someone does | An operation | book, cancel |
+| A limit, a condition or a consequence | A rule | at most 8 a day |
+
+| Ask about a noun | Then it is | Clinic example |
+|---|---|---|
+| Is it only a value of something else? | A **field** | A visit's start time |
+| Does it have its own data, or rules about how it changes? | A **class** | A visit |
+| Can it always be computed from other state? | An **operation** | How many visits a vet has today |
+
+### Ownership and encapsulation
+
+**In plain words.** A rule can only be kept if every way of breaking it goes through the class that checks it.
+
+**Problem.**
+
+```ts
+class DaySchedule {
+  visits: Visit[] = [];     // anyone can push a 9th visit
+}
+```
+
+**Fix.** The class that the rule is about owns the operation.
+
+```ts
+class DaySchedule {
+  private visits: Visit[] = [];
+  book(v: Visit): boolean {
+    if (this.visits.length >= 8) return false;
+    this.visits.push(v);
+    return true;
+  }
+}
+```
+
+- **The reader's term.** **Ownership** asks whether A controls B's lifetime. If yes, A creates B itself, which is **composition**. If no, A is given a B made elsewhere, which is **association**.
+- **Encapsulation** asks whether a rule about A depends on B. If yes, every operation that could break the rule must be on A.
+- **Trap.** Putting `book` on `Visit` is wrong here. The rule is about the day's schedule, so the schedule must hold the operation.
+
+### Four kinds of rule in a specification
+
+| Kind | Plain meaning | Tested? |
+|---|---|---|
+| **Invariant** | Always true about the object between operations. | Yes |
+| **Precondition** | Must be true before the call. Meeting it is the caller's job. | No |
+| **Postcondition** | What the operation guarantees afterwards, including what does not change. | Yes |
+| **Exceptional case** | Something the operation checks itself, and the result it gives when it cannot go ahead. | Yes |
+
+```ts
+/** Visits for one vet on one day.
+ *  Always true: at most 8 visits,
+ *  and no pet has two visits at one time. */       // invariant
+interface DaySchedule {
+  /** Books a visit.
+   *  @param petId a valid pet id; not checked.     // precondition
+   *  @returns { ok: true }: the visit is added
+   *  and no other visit changes.                   // postcondition
+   *  Otherwise { ok: false, reason } and nothing
+   *  changes: "day-full" or "pet-busy". */         // exceptional
+  book(petId: string, start: Date): BookResult;
+}
+```
+
+- **How to spot each.** "Not checked" marks a precondition. A reason code in the result marks an exceptional case. "No other visit changes" is the part of the postcondition that says what stays the same.
+- One sentence can give two rules. "At most 8 visits a day" is an invariant on the schedule and an exceptional case, "day-full", on `book`.
+- **Trap.** Do not write a test for a broken precondition. The behaviour is not specified. Input that the operation checks and answers is an exceptional case, and it is tested.
+
+### Walkthroughs and tests
+
+A **walkthrough** tests a model by hand.
+
+1. Write a scenario from the request.
+2. Write the state after every call. Use only the fields and operations in the model.
+3. If you get stuck, find out why. Either the model has a gap, so change it. Or the request does not say, so decide or ask.
+
+- Every walkthrough step becomes a unit test: a starting state (given), one operation (when), the expected state (then).
+- Every clause of the specification gets at least one test. Preconditions get none.
+
+### Scenarios
+
+**In plain words.** A scenario is one concrete example of the requirements: the state before, one action, the state after.
+
+| Part | Booking succeeds | Booking refused |
+|---|---|---|
+| **Given** | The vet has 7 visits that day. The pet has no visit at that time. | The vet has 8 visits that day. The pet has no visit at that time. |
+| **When** | The owner books a visit. | The owner books a visit. |
+| **Then** | The visit is added. The vet has 8 visits that day. | No visit is added. The vet still has 8 visits that day. |
+
+- **The reader's term.** **Given** is the state before. **When** is one action by one actor. **Then** is the state after.
+- **What scenarios are for.** They show requirements that are missing or unclear. They show the data the model will need.
+- **Writing them well.** Use the client's words, not your design. List the same state items in the same order every time. Cover every valid starting state for each action. State what is true, not the steps that made it true.
+- **A hidden assumption.** Decide it, write the decision down, and check it with the client.
+- **Conflicting requirements.** Two different Thens are both valid for the same Given and When. Decide which requirement wins and confirm with the client.
+- **Trap.** A Then must state everything the action changes. If it leaves something out, the old state still holds, and the same action may be allowed twice.
+
+### Data models
+
+**In plain words.** A data model puts the state from every scenario into one picture. It says what information exists, not how it is stored.
+
+| Term | Plain meaning | Clinic example |
+|---|---|---|
+| **Entity** | A kind of thing the system keeps information about. | Pet, Vet |
+| **Property** | One simple fact about each instance: a number, text, yes or no, or a time. | A pet's name |
+| **Relationship** | A labelled connection between two entities. | Owner "owns" Pet |
+| **Cardinality** | How many instances can be connected, written at each end. | `1`, `0..3`, `*` |
+| **Rule** | A constraint the diagram cannot show. | A vet has at most 8 visits a day. |
+
+- A cardinality is exact (`1`), a range (`0..3`) or any number (`*`).
+
+**Problem.** The first model has one relationship: Pet "sees" Vet. The scenario says "that day" and "at that time". Nothing in the model can hold a time.
+
+**Fix.** A relationship with state of its own becomes an entity. "Sees" becomes the entity **Visit** with the property "start time".
+
+| Relationship | Ends | Read as |
+|---|---|---|
+| has | Pet `1`, Visit `*` | A pet has any number of visits. A visit is for 1 pet. |
+| takes | Vet `1`, Visit `*` | A vet takes any number of visits. A visit is with 1 vet. |
+
+- The time cannot go on Pet. A property is one fact per instance, and a pet can have many visits.
+
+The steps for building one:
+
+1. Collect every Given and Then line.
+2. Mark the nouns that keep coming back. They become entities.
+3. Sort the other phrases. A phrase about one thing is a property. A phrase that connects two things is a relationship. A phrase that follows from other facts is a derived rule.
+4. Turn any relationship with its own state into an entity.
+5. Put a cardinality on each end of every relationship.
+6. Write what is left as rules.
+7. Check that every Given and Then can be said using the model. If one cannot, the model is incomplete.
+
+### Rules the diagram cannot show
+
+| Kind | Template | Clinic example |
+|---|---|---|
+| **Derived** | A __ is __ when __. | A day is full when the vet has 8 visits. |
+| **Bound** | A __ has at most (or at least) __. | A vet has at most 8 visits a day. |
+| **Condition** | If __, then __. | If a visit starts in under 24 hours, then it cannot be cancelled. |
+
+- **Store facts, not conclusions.** "Full" is not stored. It follows from the visits.
+- **Use structure first.** Entities, relationships and cardinalities come first. Rules cover only what the diagram cannot show.
+- **More than one model can be correct.**
+- **Trap.** A data model has no operations and no preconditions. Do not answer a data-model question with lecture 16's vocabulary.
+
+## 12. From a data model to a specification
+
+This section comes from lecture 19 (Thu Nov 19). Its lecture page is not written yet, so this is a short version made from the deck.
+
+**In plain words.** A data model says what information exists. A specification says exactly what the system does to that information. You get one from the other by taking a scenario and writing each of its lines as a check.
+
+The examples keep the vet clinic from section 11.
+
+### A scenario as a REST sequence
+
+1. Each **Given** line becomes a GET that reads the state before.
+2. The **When** line becomes the one request that changes something.
+3. Each **Then** line becomes a GET that reads the state after.
+
+| Scenario line | Request |
+|---|---|
+| Given: the vet has fewer than 8 visits that day. | `GET /visits?vet=v4&day=2026-12-01` |
+| Given: the pet has no visit at that time. | `GET /visits?pet=p9&day=2026-12-01` |
+| When: the owner books a visit. | `POST /visits` with the pet, the vet and the start time |
+| Then: the visit exists. | `GET /visits/{id}`, using the id the POST returned |
+| Then: the vet has one more visit that day. | `GET /visits?vet=v4&day=2026-12-01` |
+
+- **How to spot it.** A scenario beside blank request lines, or "write the requests that check this scenario".
+- **Trap.** Only the When line changes data. If a Given or Then line is written as a POST or a PUT, the check itself changes the state it is checking.
+
+### Simulating a change by hand
+
+1. Write the instances that exist before the action, with their property values.
+2. Apply the action. Add, remove or change only what the Then lines say.
+3. Read every rule again against the new instances. Each one must still hold.
+
+- If a rule cannot be checked from the data in the model, the model is missing something.
+- This is the walkthrough from section 11, done on a data model.
+
+### A scenario as a TypeScript test
+
+**In plain words.** Write the scenario as a test against your classes. If a line cannot be written, the classes are missing something.
+
+**Problem.** The first class design has `Visit`, `Vet` and `Pet`. Nothing holds all the visits.
+
+```ts
+it("books a visit", () => {
+  const vet = new Vet();
+  // Given: the vet has fewer than 8 visits that day
+  expect(/* ??? */).to.be.below(8);   // no class can answer this
+});
+```
+
+**Fix.** Add the class that owns the collection. It can answer the question and it can do the action.
+
+```ts
+class Clinic {
+  constructor(private vets: Vet[]) {}
+  visitsFor(vet: Vet, day: string): Visit[] { /* ... */ }
+  book(pet: Pet, vet: Vet, start: Date): void { /* ... */ }
+}
+
+it("books a visit", () => {
+  const vet = new Vet();
+  const pet = new Pet();
+  const clinic = new Clinic([vet]);
+  const start = new Date("2026-12-01T10:00");
+  // Given: the vet has fewer than 8 visits that day
+  expect(clinic.visitsFor(vet, "2026-12-01")).to.have.length.below(8);
+  // When: the owner books a visit
+  clinic.book(pet, vet, start);
+  // Then: the vet has one more visit that day
+  expect(clinic.visitsFor(vet, "2026-12-01")).to.have.length(1);
+});
+```
+
+- **The term.** A specification can be written as a **REST sequence** or as a **test against a class diagram**. Both come from the same data model and the same scenarios.
+- **How to spot it.** A test with a blank or a `???` where a Given line should be.
+- **Trap.** The fix is not to delete the Given line. The line shows that no class can answer the question, so add the class or the method that can.
+
+## 13. Non-functional requirements
+
+This section comes from lecture 20 (Tue Nov 24). Its lecture page is not written yet, so this is a short version made from the deck.
+
+### Function and quality
+
+**In plain words.** Every feature can work and the system can still be bad. It can be slow, lose data on a restart, or break when a request is sent twice.
+
+| Kind | It says | Clinic example |
+|---|---|---|
+| **Functional requirement** | What the system does. | It books a visit. |
+| **Non-functional requirement (NFR)** | How well the system does it. | The booking is still there after a restart. |
+
+- A **quality attribute** is a kind of "how well". The deck names performance, reliability, durability, security, usability, compatibility, fault tolerance, robustness and integrity.
+
+### Making a quality checkable
+
+**In plain words.** "It should be fast" cannot be tested. A requirement needs something to measure, a pass mark and a situation.
+
+**Problem.** "The clinic system should be reliable and fast."
+
+**Fix.** Give each quality three parts.
+
+1. A **measure**: something you can observe.
+2. A **threshold**: the value that separates pass from fail.
+3. A **specific situation**: the scenario or test case it is checked in.
+
+| Quality | Vague | Specific |
+|---|---|---|
+| Durability | Do not lose work. | A booked visit can be opened after the server restarts. |
+| Fault tolerance | Handle a bad connection. | The same booking sent twice creates one visit. |
+| Usability | Give helpful errors. | A malformed request gets a response that says what is wrong. |
+| Performance | Be fast. | With 1,000 visits stored, the list responds in under 200 ms. |
+
+- The client or another stakeholder chooses the threshold. The 200 ms here is made up.
+- **How to spot it.** Words with no number or test behind them: fast, reliable, secure, easy to use.
+- **Trap.** A quality with no threshold is not yet a requirement. Say what would be measured and what value passes.
+
+### What the happy path assumes
+
+**In plain words.** A normal scenario quietly assumes that nothing unusual happens. Each assumption you break gives one non-functional scenario.
+
+| The scenario assumes the request is | Quality tested when that is false |
+|---|---|
+| Sent once. | Fault tolerance |
+| Well-formed. | Robustness |
+| A normal size. | Performance |
+| Finished before anything goes wrong. | Durability |
+| The only request at that moment. | Integrity |
+| From someone allowed to make it. | Security |
+| From the current version of the client. | Compatibility |
+
+**Steps.**
+
+1. Write the normal scenario.
+2. List what it assumes.
+3. Break one assumption and put it into the When line.
+4. Write the Then line the client wants in that case. This scenario is the NFR.
+5. Write it as a test, which makes it exact.
+
+```ts
+it("a booked visit survives a restart", async () => {
+  const folder = await emptyFolder();
+  const before = startApp(folder);
+  const made = await request(before).post("/visits").send(VISIT);
+  const after = startApp(folder);   // a new server, same folder
+  const res = await request(after).get(`/visits/${made.body.id}`);
+  expect(res.status).to.equal(200);
+});
+```
+
+- **How to spot it.** "What does this scenario assume?" or "write a scenario for durability".
+- **Trap.** "Sent twice creates one" fails for a plain POST, because each POST creates a new thing. Section 10 has the fix: the client picks the id and sends a PUT.
+
+### Qualities pull against each other
+
+| Tension | Why |
+|---|---|
+| Security and usability | More checks mean more steps for the user. |
+| Performance and security | Encryption and permission checks add work to every request. |
+| Durability and privacy | Keep everything, or delete personal data once it is not needed. |
+| Performance and fairness | A fast scheduler that serves the first request gives the best slots to whoever asks first. |
+
+- Vague requirements rarely conflict. "Fast" and "do not lose work" both sound fine.
+- The conflict shows up when the requirements become specific.
+- Stakeholders stay involved. They choose the thresholds and they say which requirement wins.
+
+## 14. Designing for qualities
+
+This section comes from lecture 21 (Thu Nov 26). Its lecture page is not written yet, so this is a short version made from the deck.
+
+**In plain words.** A non-functional requirement is a reason to shape the design a certain way. You have seen this already: testability led to passing dependencies in, and extensibility led to refactoring and patterns.
+
+### Two views of a design
+
+| View | Made of | Plain meaning |
+|---|---|---|
+| **Static view** | **Modules** joined by **dependencies** | A module is a unit of code: a file, a class or a namespace. A dependency is one module using another, such as an import or a call. |
+| **Dynamic view** | **Components** joined by **connectors** | A component is a piece of the running system with one responsibility and its own state, used only through its interface. A connector is how two components interact while running: a call, a read or a write. |
+
+- In a dynamic diagram the boxes are components and the arrows are connectors. The arrows trace the path of one request, such as client, routes, scheduler, store.
+- **Trap.** Do not mix the views. An import is a dependency in the static view. A call that happens while the system runs is a connector in the dynamic view.
+
+### A cache: performance against durability
+
+**In plain words.** Reading the disk on every request is slow. Keeping a copy in memory is fast, but the copy has to stay equal to the disk.
+
+- The performance requirement: `GET /visits` responds in under 10 ms.
+- The durability requirement: a visit that was saved shows up afterwards.
+
+**Problem.**
+
+```ts
+class DiskStore implements VisitStore {
+  all(): Visit[] { return readEveryVisitFromDisk(); }   // every GET
+  save(v: Visit): void { writeToDisk(v); }
+}
+```
+
+**Fix.** Visits are read far more often than they change. So read the disk once, and read it again only after a change.
+
+```ts
+class CachedStore implements VisitStore {
+  private copy: Visit[] | undefined;
+  constructor(private disk: VisitStore) {}
+  all(): Visit[] {
+    if (!this.copy) this.copy = this.disk.all();   // disk only when needed
+    return this.copy;
+  }
+  save(v: Visit): void {
+    this.disk.save(v);        // the disk stays the real record
+    this.copy = undefined;    // the copy is now out of date
+  }
+}
+```
+
+- **The term.** A **cache** is a stored copy that saves repeating slow work.
+- **How to spot it.** A latency requirement on a read, plus data that is read much more often than it is written.
+- **Trap.** "Add a cache" alone is half an answer. Say when the copy is refreshed. A copy that is not refreshed after a write breaks the durability requirement.
+- `CachedStore` has the shape of the Decorator in section 7: the same interface, holding one object of that interface.
+
+### Work that does not fit in one request
+
+**In plain words.** Some work takes minutes. The client's connection gives up before the answer is ready, and a client that tries again starts the work again.
+
+**Steps for the fix.**
+
+1. Answer straight away with **202 Accepted** and an id.
+2. Do the work in the background.
+3. Keep a list of the ids that are still being worked on.
+4. The client sends a GET for that id to ask whether it is done.
+
+| Test | Before the change | After the change |
+|---|---|---|
+| A huge job | Fails. The request times out. | Passes. |
+| A restart in the middle | Passes. | Fails. The list of pending ids was in memory and is lost. |
+
+- Building for performance had a side effect on durability. The cause was the decision about where the pending state lives.
+- **How to spot it.** A request that does long work before it answers. Timeouts. Retries that start the same job twice.
+- **Trap.** State kept only in memory is lost on a restart. When a design adds a list, a set or a cache in memory, ask what a restart does to it.
+
+### What to say about a trade-off
+
+- The first fix you think of usually trades one quality for another.
+- Better options often change when or where the work happens: earlier, less often, or closer to the user.
+- Whether two qualities conflict depends on the designs you have thought of. Look for another option before saying it cannot be done.
+- Some qualities help each other. Faster responses also make the system easier to use.
+- When two qualities do conflict, the stakeholder decides. Your job is to say clearly what each option gives up.
+
+## Look-alikes
+
+### Coupling, cohesion, connascence, binding
+
+| Term | It is about | You want |
+|---|---|---|
+| **Coupling** | The ties between units. | Low, never zero. |
+| **Cohesion** | How well the code inside one unit belongs together. | High. |
+| **Connascence** | The strength of one coupling tie. | Weak: Name or Type. |
+| **Binding** | What two lines inside one unit share: data, logic or order. | Lines with shared bindings kept together. |
+
+### Stand-ins used in tests
+
+| Word | What it is | Helps |
+|---|---|---|
+| **Test double** | The deck's general word for any stand-in for a dependency. | |
+| **Stub** | Controls what the dependency gives back. | Controllability |
+| **Spy** | Records what the code under test sent out. | Observability |
+| **Fake** | The reader's general word for a stand-in a developer writes. | Either |
+| **Mock** | Not defined in the lectures. It appears only in the reader's links. Answer with stub or spy. | |
+
+### The four patterns, by what the class holds
+
+| Pattern | The class implements the interface and holds | What changes |
+|---|---|---|
+| **Adapter** | One object of a different class. | The interface changes. The behaviour stays. |
+| **Decorator** | One object of the same interface. | The interface stays. The behaviour changes. |
+| **Composite** | An array of the same interface. | The interface stays. One call goes to every child in a tree. |
+| **State** | One state object, plus `setState`. | The held object is swapped at run time. |
+
+### Two things called an adapter
+
+| Where | Who owns the interface | Whose terms it is written in |
+|---|---|---|
+| The Adapter pattern, lecture 8 | The client's side of a foreign library. | The client's. |
+| Ports and adapters, lecture 11 | The core. It is called a port. | The core's. |
+
+### Words that mean different things in two places
+
+| Word or pair | One meaning | The other meaning |
+|---|---|---|
+| Precondition | In partitioning it narrows the inputs, and invalid classes are tested. | In a specification it is the caller's job and is never tested. |
+| Given, when, then | A scenario, written from the request in the client's words. | A walkthrough step or a unit test, which traces a model or checks code. |
+| Model | Lecture 16: classes, fields, operations and four kinds of rule. | Lecture 18: entities, properties, relationships and three kinds of rule. |
+| Partitioning and coverage | Partitioning picks tests from the spec. It is black-box. | Coverage measures what code ran. It is glass-box. |
+| Smell and connascence | Magic value and duplicate code are smells. | The same code is connascence of value and of algorithm. |
+| MINOR and PATCH | MINOR adds something the client may choose to use. | PATCH improves behaviour and the client changes nothing. |
+| OCP and API design | OCP: new behaviour goes in a new class. | API design: the insides change freely and the surface rarely. |
+| REST and API design | REST is judged by the four constraints. | Any API is judged by the four principles and by change severity. |
+| Test levels | Lecture 11 asks which level should catch a given bug. | Lecture 12 asks what each level costs and how many of each to write. |
+
+## Not on this page yet
+
+- Lecture 22 (Tue Dec 1), Modern Software Collaboration and AI, has not been held yet.
+- Lecture 23 (Thu Dec 3), Course Review, has not been held yet.
+- Sections 12 to 14 were written from the decks alone. Check them against the lecture pages once those are written.
