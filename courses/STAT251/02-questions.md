@@ -4842,7 +4842,7 @@ $$
 A two-sided test at level $$\alpha$$ rejects exactly when the hypothesised mean falls outside the $$(1 - \alpha)$$ interval. Lowering $$\alpha$$ also raises the Type II probability. The traps are rejecting because the sample mean is not 80, and thinking a smaller $$\alpha$$ leaves Type II unchanged.
 
 ### Q: WeBWorK-style. Two tire brands are compared on mileage before uneven wear, assumed Normal with equal variances. Brand A: 12 cars, mean 24.10, variance 6.00. Brand B: 10 cars, mean 22.30, variance 5.00 (thousands of miles). (a) Find the pooled variance. (b) Give the 95% confidence interval for $$\mu_A - \mu_B$$. (c) At $$\alpha = 0.05$$, do you reject $$H_0: \mu_A = \mu_B$$, and why?
-**Topic:** 5k t-distribution and the confidence interval for μ with σ unknown  **Lec:** WW8  **Type:** apply  **Id:** 0e19ae29
+**Topic:** 6c Difference of two means with a pooled variance  **Lec:** WW8  **Type:** apply  **Id:** 0e19ae29
 **A:** Key:
 1. (b) $$1.80 \pm t_{0.025, 20} \times s_p \sqrt{\frac{1}{12} + \frac{1}{10}}$$ with $$df = 12 + 10 - 2 = 20$$.
 2. (a) $$s_p^2 = \frac{11 \times 6.00 + 9 \times 5.00}{20} = 5.55$$.
@@ -4882,6 +4882,397 @@ A, C and D are false. $$\alpha$$ is not the probability that $$H_0$$ is true, a 
 5. (v) True.
 
 The model assumes independent observations, a Normal population in each group and a common variance $$\sigma^2$$. Equal means is what the test checks, and only for the population means, as $$H_0$$; it is never an assumption. Nothing in the model is about the sample standard deviations being independent; the variance assumption is that the population variances are equal.
+
+## Lec 27 — Ch 8: Type I and Type II errors, power, and a Z test worked in full (prepared 2026-11-28 from the after-class deck; Canvas calls it Lecture 28; numbers changed)
+
+### Q: A report on a hypothesis test says "we accept $$H_0$$". Give the correct wording, and say why "accept" is avoided.
+**Topic:** 5l–m Type I and Type II errors  **Lec:** 27  **Type:** recall  **Id:** 08d24230
+**A:** Key:
+1. "Do not reject $$H_0$$."
+2. "Accept" claims $$H_0$$ is true, which is a Type II error whenever $$H_0$$ is false, and its probability $$\beta$$ is not under the tester's control.
+
+Not rejecting only means the sample was not strong enough evidence against $$H_0$$.
+
+### Q: A test of $$H_0: \mu = 40$$ against $$H_a: \mu > 40$$ uses $$\alpha = 0.01$$. Suppose $$\mu$$ really is 40 and the test is run on many independent samples. About what percent of the tests reject $$H_0$$, and what kind of error is each of those rejections?
+**Topic:** 5l–m Type I and Type II errors  **Lec:** 27  **Type:** apply  **Id:** 15c7df72
+**A:** Key:
+1. About 1% of the tests.
+2. Each one is a Type I error, rejecting a true $$H_0$$.
+
+The significance level is the probability of a Type I error, so $$\alpha = 0.01$$ means a true $$H_0$$ is wrongly rejected 1% of the time.
+
+### Q: Define the power of a test, and give its formula in terms of $$\beta$$.
+**Topic:** 5n–o Power and the probability of a Type II error  **Lec:** 27  **Type:** recall  **Id:** aa6528b8
+**A:** Key:
+1. Power is the probability of rejecting $$H_0$$ when $$H_0$$ is false.
+2. $$\text{power} = 1 - \beta$$.
+
+Power and $$\beta$$ split the case "$$H_0$$ is false" into rejecting, which is correct, and not rejecting, which is the Type II error. A good test has large power.
+
+### Q: True or false, and say why: once $$\alpha$$ is chosen, the probability of a Type II error is fixed.
+**Topic:** 5n–o Power and the probability of a Type II error  **Lec:** 27  **Type:** critique  **Id:** 9863d419
+**A:** Key:
+1. False.
+2. $$\beta$$ also depends on the sample size and on the effect size, the distance between the value in $$H_0$$ and the true value.
+
+The tester sets $$\alpha$$ directly. $$\beta$$ is harder to control, because it changes with all three.
+
+### Q: With everything else held fixed, say whether the power of a test rises or falls when (a) the sample size increases, (b) $$\alpha$$ is lowered from 0.05 to 0.01, (c) the true mean is farther from the value in $$H_0$$.
+**Topic:** 5n–o Power and the probability of a Type II error  **Lec:** 27  **Type:** apply  **Id:** 29412a9f
+**A:** Parts:
+1. (a) Power rises.
+2. (b) Power falls.
+3. (c) Power rises.
+
+$$\beta$$ moves the opposite way each time, because power is $$1 - \beta$$. A larger sample shrinks the standard error, a smaller $$\alpha$$ pushes the cut-off farther out, and a larger effect size moves the true distribution away from the cut-off.
+
+### Q: A packing line is re-tooled only if its mean fill is more than 500 g. A random sample of 64 packs has a mean of 507 g, and fills are Normal with known $$\sigma = 24$$ g. State the hypotheses, compute the test statistic and give the decision at $$\alpha = 0.05$$, using $$Z_{0.05} = 1.645$$.
+**Topic:** 5g–i Hypothesis tests about μ  **Lec:** 27  **Type:** apply  **Id:** 27a3c917
+**A:** Key:
+1. $$Z = \frac{507 - 500}{24 / \sqrt{64}} = \frac{7}{3} = 2.33$$.
+2. $$H_0: \mu \le 500$$ against $$H_a: \mu > 500$$.
+3. $$2.33 > 1.645$$, so reject $$H_0$$: the mean fill is more than 500 g.
+
+"More than 500" is what the test tries to establish, so it is the alternative, and the test is upper-tail. $$\sigma$$ is known, so the statistic is Z.
+
+### Q: An upper-tail Z test of $$H_0: \mu \le 500$$ against $$H_a: \mu > 500$$ gives $$Z = 2.33$$. Find the p-value, and give the decision at $$\alpha = 0.05$$ and at $$\alpha = 0.005$$. The table gives $$P(Z \le 2.33) = 0.9901$$.
+**Topic:** 5g–i Hypothesis tests about μ  **Lec:** 27  **Type:** apply  **Id:** 2e869da2
+**A:** Key:
+1. The p-value is $$P(Z \ge 2.33) = 1 - 0.9901 = 0.0099$$.
+2. At $$\alpha = 0.05$$: $$0.0099 < 0.05$$, so reject $$H_0$$.
+3. At $$\alpha = 0.005$$: $$0.0099 > 0.005$$, so do not reject $$H_0$$.
+
+For an upper-tail test the p-value is the area above the observed statistic. The same data can reject at one significance level and not at a smaller one.
+
+### Q: A test of $$H_0: \mu \le 500$$ against $$H_a: \mu > 500$$ at $$\alpha = 0.05$$ uses $$n = 64$$ and known $$\sigma = 24$$. Write the rejection region in terms of the sample mean $$\bar{x}$$.
+**Topic:** 5n–o Power and the probability of a Type II error  **Lec:** 27  **Type:** apply  **Id:** e6f07548
+**A:** Key:
+1. Solve $$\frac{\bar{x} - 500}{24 / \sqrt{64}} > 1.645$$ for $$\bar{x}$$.
+2. $$\bar{x} > 500 + 1.645 \times 3 = 504.94$$.
+
+The cut-off is built from the value in $$H_0$$, because the rejection rule is set assuming $$H_0$$ is true. This is the first step of every $$\beta$$ or power calculation.
+
+### Q: A test rejects $$H_0: \mu \le 500$$ when $$\bar{x} > 504.94$$. The standard error of $$\bar{x}$$ is 3. Find the probability of a Type II error and the power when the true mean is 510. The table gives $$P(Z < -1.69) = 0.0455$$.
+**Topic:** 5n–o Power and the probability of a Type II error  **Lec:** 27  **Type:** apply  **Id:** d8fa20fe
+**A:** Key:
+1. $$\beta = P(\bar{x} < 504.94 \mid \mu = 510) = P\left(Z < \frac{504.94 - 510}{3}\right) = P(Z < -1.69)$$.
+2. $$\beta = 0.0455$$.
+3. The power is $$1 - 0.0455 = 0.9545$$.
+
+A Type II error is not rejecting, which means landing below the cut-off. Standardise with the true mean, 510, not with the 500 from $$H_0$$.
+
+## Lec 28 — Ch 8: a two-tailed t test done three ways, and the clicker review (prepared 2026-11-28 from the after-class deck and the clicker file; Canvas calls it Lecture 29; numbers changed)
+
+### Q: A filling machine should put a mean of 250 ml in each bottle. A random sample of 9 bottles from a Normal population has $$\bar{x} = 243.4$$ ml and $$s = 8.1$$ ml. State the hypotheses and test whether the requirement is met at $$\alpha = 0.05$$, using $$t_{0.025, 8} = 2.306$$.
+**Topic:** 5g–i Hypothesis tests about μ  **Lec:** 28  **Type:** apply  **Id:** 5c00dd13
+**A:** Key:
+1. $$t = \frac{243.4 - 250}{8.1 / \sqrt{9}} = \frac{-6.6}{2.7} = -2.444$$ with $$df = 8$$.
+2. $$H_0: \mu = 250$$ against $$H_a: \mu \ne 250$$.
+3. $$|-2.444| > 2.306$$, so reject $$H_0$$: the requirement is not met.
+
+The requirement is one exact value that can be missed on either side, so the test is two-tailed and each tail gets $$\frac{\alpha}{2} = 0.025$$.
+
+### Q: A random sample of 9 bottles from a Normal population has $$\bar{x} = 243.4$$ ml and $$s = 8.1$$ ml. Find the 95% confidence interval for $$\mu$$ with $$t_{0.025, 8} = 2.306$$, and use it to test $$H_0: \mu = 250$$ against $$H_a: \mu \ne 250$$ at $$\alpha = 0.05$$.
+**Topic:** 5j Confidence intervals and two-tailed tests  **Lec:** 28  **Type:** apply  **Id:** 0ed1d6ad
+**A:** Key:
+1. $$243.4 \pm 2.306 \times \frac{8.1}{\sqrt{9}} = 243.4 \pm 6.23 = (237.17, 249.63)$$.
+2. 250 is outside the interval, so reject $$H_0$$.
+
+The 95% interval holds every value of $$\mu_0$$ that a two-tailed test at $$\alpha = 0.05$$ would not reject, so a value outside it is rejected.
+
+### Q: A two-tailed t test with 8 degrees of freedom gives $$t = -2.444$$. The table row for 8 degrees of freedom has $$t_{0.025} = 2.306$$ and $$t_{0.01} = 2.896$$. Bracket the p-value, and give the decision at $$\alpha = 0.05$$.
+**Topic:** 5g–i Hypothesis tests about μ  **Lec:** 28  **Type:** apply  **Id:** ef7ad6cc
+**A:** Key:
+1. The one-tail area is between 0.01 and 0.025, so the p-value, which is twice that, is between 0.02 and 0.05.
+2. The p-value is below 0.05, so reject $$H_0$$.
+
+2.444 lies between 2.306 and 2.896, so the area beyond it lies between their tail areas. A two-tailed p-value doubles the one-tail area. The t table cannot give the exact value, only a bracket.
+
+### Q: State the rule for testing $$H_0: \mu = \mu_0$$ against $$H_a: \mu \ne \mu_0$$ at level $$\alpha$$ with a confidence interval, and say which confidence level matches $$\alpha = 0.01$$.
+**Topic:** 5j Confidence intervals and two-tailed tests  **Lec:** 28  **Type:** recall  **Id:** bf28b2a8
+**A:** Key:
+1. Reject $$H_0$$ when the $$(1 - \alpha)100\%$$ confidence interval for $$\mu$$ does not include $$\mu_0$$.
+2. The 99% interval.
+
+### Q: A 99% confidence interval for a population mean is $$(40, 46)$$. Based on the same data, would a two-sided test reject $$H_0: \mu = 47$$ (a) at $$\alpha = 0.01$$ and (b) at $$\alpha = 0.05$$? Say why for each.
+**Topic:** 5j Confidence intervals and two-tailed tests  **Lec:** 28  **Type:** apply  **Id:** 75acb2f2
+**A:** Parts:
+1. (a) Yes: 47 is outside the 99% interval, which matches a two-sided test at $$\alpha = 0.01$$.
+2. (b) Yes: rejecting at 0.01 means the p-value is at most 0.01, which is also below 0.05.
+
+Another way to see (b): the 95% interval is narrower than the 99% interval, so 47 is outside it too. Both were clicker questions in class.
+
+### Q: A 95% confidence interval for $$\mu$$ is $$(40, 46)$$. Based on the same data, can you tell whether a two-sided test of $$H_0: \mu = 47$$ rejects at $$\alpha = 0.01$$? Answer yes, no or cannot tell, and say why.
+**Topic:** 5j Confidence intervals and two-tailed tests  **Lec:** 28  **Type:** critique  **Id:** 35fea86c
+**A:** Key:
+1. Cannot tell.
+2. The matching interval is the 99% one, which is wider than $$(40, 46)$$ and might or might not include 47.
+
+A value outside the 95% interval is rejected at 0.05 only. The rule carries over to a larger $$\alpha$$, never to a smaller one.
+
+### Q: For a test of $$H_0: \mu \le 30$$ against $$H_a: \mu > 30$$, classify each outcome as a correct decision, a Type I error or a Type II error: (a) the test rejects $$H_0$$ and the true mean is 34; (b) the test rejects $$H_0$$ and the true mean is 29; (c) the test does not reject $$H_0$$ and the true mean is 33.
+**Topic:** 5l–m Type I and Type II errors  **Lec:** 28  **Type:** apply  **Id:** 6984f9e3
+**A:** Parts:
+1. (a) Correct decision.
+2. (b) Type I error.
+3. (c) Type II error.
+
+First decide whether $$H_0$$ is true for the given mean, then match it with the decision. In (a) $$H_0$$ is false and was rejected. In (b) $$H_0$$ is true and was rejected. In (c) $$H_0$$ is false and was kept.
+
+### Q: A cereal box label lists a content weight of 500 g. A random sample of 64 boxes has a mean of 494 g, and $$\sigma = 16$$ g is known. To test whether the label is correct, (a) name the parameter of interest, (b) state the hypotheses, and (c) compute the test statistic.
+**Topic:** 5g–i Hypothesis tests about μ  **Lec:** 28  **Type:** apply  **Id:** 96cc2079
+**A:** Parts:
+1. (a) The mean content weight $$\mu$$ of all boxes of this cereal.
+2. (b) $$H_0: \mu = 500$$ against $$H_a: \mu \ne 500$$.
+3. (c) $$Z = \frac{494 - 500}{16 / \sqrt{64}} = \frac{-6}{2} = -3$$.
+
+The parameter describes the population, so it is neither 500, a claimed value, nor 494, a sample statistic. Hypotheses are about the population mean, never about the sampled boxes. "Correct" can fail in either direction, so the test is two-tailed.
+
+### Q: A two-tailed Z test of $$H_0: \mu = 500$$ gives $$Z = -3$$ and a p-value of 0.0027. Which conclusion is right at the 5% level? (A) Reject $$H_0$$. (B) Do not reject $$H_0$$. (C) We have proved that $$H_0$$ is false. (D) Both A and C. Choose one, and say why "proved" is wrong.
+**Topic:** 5g–i Hypothesis tests about μ  **Lec:** 28  **Type:** critique  **Id:** bb383554
+**A:** Key:
+1. A.
+2. A test gives evidence against $$H_0$$ from one sample; the rejection could still be a Type I error, so nothing is proved.
+
+This was a clicker question in class.
+
+### Q: Test scores are believed to be Normal. Twelve randomly chosen students have a mean of 68 and an SD of 9. Which model gives the critical value for a confidence interval for the population mean? (A) The standard Normal. (B) t with 11 degrees of freedom. (C) t with 12 degrees of freedom. (D) None, because 12 is too small a sample. Choose one, and say why D is wrong.
+**Topic:** 5k t-distribution and the confidence interval for μ with σ unknown  **Lec:** 28  **Type:** apply  **Id:** 9aea3f11
+**A:** Key:
+1. B.
+2. The population is Normal, so the t interval is valid for any sample size.
+
+The SD comes from the sample, so $$\sigma$$ is unknown and the model is t with $$n - 1 = 11$$ degrees of freedom. A large sample is only needed when the population is not Normal.
+
+### Q: The sample standard deviation of a random sample is 12, and the standard error of the sample mean is 1.5. How many observations are in the sample?
+**Topic:** 5k t-distribution and the confidence interval for μ with σ unknown  **Lec:** 28  **Type:** apply  **Id:** e428b553
+**A:** Key:
+1. $$\frac{s}{\sqrt{n}} = 1.5$$ gives $$\sqrt{n} = \frac{12}{1.5} = 8$$.
+2. $$n = 64$$.
+
+The standard error of the mean is the standard deviation divided by $$\sqrt{n}$$, so remember to square at the end.
+
+## Lec 29 — Ch 8: comparing two means with a pooled variance (prepared 2026-11-28 from the after-class deck and the More Examples file; Canvas calls it Lecture 30; numbers changed)
+
+### Q: List the four assumptions of the pooled two-sample t test.
+**Topic:** 6c Difference of two means with a pooled variance  **Lec:** 29  **Type:** recall  **Id:** 188f8ab5
+**A:** Parts:
+1. A random sample is drawn from each population.
+2. The sampled individuals are independent of each other.
+3. Both populations are Normal, or both samples are large enough for the Central Limit Theorem.
+4. The two populations have equal variances.
+
+### Q: For the pooled two-sample t test, give the pooled variance, the test statistic and its degrees of freedom.
+**Topic:** 6c Difference of two means with a pooled variance  **Lec:** 29  **Type:** recall  **Id:** 861a79f5
+**A:** Parts:
+1. $$s_p^2 = \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}$$.
+2. $$t = \frac{(\bar{x}_1 - \bar{x}_2) - \Delta_0}{s_p \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}$$.
+3. $$df = n_1 + n_2 - 2$$.
+
+$$\Delta_0$$ is the hypothesised difference, which is 0 when the question asks whether the means are equal. The confidence interval uses the same standard error and degrees of freedom: $$(\bar{x}_1 - \bar{x}_2) \pm t_{\alpha/2} \, s_p \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}$$.
+
+### Q: Sample 1 has $$n_1 = 6$$ and $$s_1^2 = 9$$. Sample 2 has $$n_2 = 11$$ and $$s_2^2 = 4$$. Find the pooled variance, and say which sample's variance it sits closer to and why.
+**Topic:** 6c Difference of two means with a pooled variance  **Lec:** 29  **Type:** apply  **Id:** 048b6043
+**A:** Key:
+1. $$s_p^2 = \frac{5 \times 9 + 10 \times 4}{15} = \frac{85}{15} = 5.67$$.
+2. It is closer to sample 2's variance, 4, because each variance is weighted by its degrees of freedom and sample 2 has 10 against 5.
+
+The pooled variance always lies between the two sample variances. It is their plain average only when the sample sizes are equal.
+
+### Q: Two glues are compared on bond strength, assumed Normal with equal variances. Glue A: 8 joints, mean 30.6. Glue B: 10 joints, mean 28.6. The pooled standard deviation is $$s_p = 2.4$$. Test $$H_0: \mu_A = \mu_B$$ against $$H_a: \mu_A \ne \mu_B$$ at $$\alpha = 0.05$$, using $$t_{0.025, 16} = 2.120$$.
+**Topic:** 6c Difference of two means with a pooled variance  **Lec:** 29  **Type:** apply  **Id:** b8b6aa88
+**A:** Key:
+1. $$t = \frac{30.6 - 28.6}{2.4 \sqrt{\frac{1}{8} + \frac{1}{10}}} = \frac{2.0}{1.138} = 1.76$$ with $$df = 16$$.
+2. $$|1.76| < 2.120$$, so do not reject $$H_0$$: there is no evidence that the mean bond strengths differ.
+
+The degrees of freedom are $$8 + 10 - 2 = 16$$, and the two-tailed test puts 0.025 in each tail.
+
+### Q: A pooled two-sample analysis gives a 95% confidence interval for $$\mu_A - \mu_B$$ of $$(0.8, 3.6)$$. (a) What does a two-tailed test of $$H_0: \mu_A = \mu_B$$ at $$\alpha = 0.05$$ decide, and why? (b) Which population has the larger mean?
+**Topic:** 6c Difference of two means with a pooled variance  **Lec:** 29  **Type:** apply  **Id:** 862cdfc0
+**A:** Parts:
+1. (a) Reject $$H_0$$, because the hypothesised difference 0 is outside the interval.
+2. (b) Population A, because every value in the interval for $$\mu_A - \mu_B$$ is positive.
+
+The interval rule from one-sample tests carries over: reject when the interval does not contain $$\Delta_0$$.
+
+### Q: A new coating is claimed to raise mean hardness by more than 5 units over the old coating. With $$\mu_1$$ for the new coating and $$\mu_2$$ for the old, write $$H_0$$ and $$H_a$$, name the tail of the test, and give $$\Delta_0$$.
+**Topic:** 6c Difference of two means with a pooled variance  **Lec:** 29  **Type:** apply  **Id:** 72bdc194
+**A:** Key:
+1. $$H_0: \mu_1 - \mu_2 \le 5$$ against $$H_a: \mu_1 - \mu_2 > 5$$.
+2. It is a right-tailed test.
+3. $$\Delta_0 = 5$$.
+
+The claim to establish goes in $$H_a$$. $$\Delta_0$$ is the hypothesised difference, and it is subtracted in the numerator of the t statistic.
+
+### Q: A student computes a 95% confidence interval for $$\mu_A - \mu_B$$ as $$(\bar{x}_A - \bar{x}_B) \pm s_p \sqrt{\frac{1}{n_A} + \frac{1}{n_B}}$$. What is missing, and is the student's interval too wide or too narrow?
+**Topic:** 6c Difference of two means with a pooled variance  **Lec:** 29  **Type:** critique  **Id:** 8989dc0e
+**A:** Key:
+1. The table value $$t_{\alpha/2, \, n_A + n_B - 2}$$ that multiplies the standard error.
+2. Too narrow, because the t value for 95% is about 2 or more.
+
+The margin of error is the table value times the standard error. The lecture's own brick example printed the interval this way, as $$1.2 \pm 0.33$$; the correct margin is $$2.12 \times 0.3295 = 0.70$$.
+
+### Q: A cable's design strength is 1200. A sample of $$n = 12$$ cables from a Normal population has $$\bar{x} = 1164$$ and $$s = 60$$. At $$\alpha = 0.01$$, is there evidence that the true mean is below the design value? State the hypotheses and use $$t_{0.01, 11} = 2.718$$.
+**Topic:** 5g–i Hypothesis tests about μ  **Lec:** 29  **Type:** apply  **Id:** 6e900efb
+**A:** Key:
+1. $$t = \frac{1164 - 1200}{60 / \sqrt{12}} = \frac{-36}{17.32} = -2.078$$ with $$df = 11$$.
+2. $$H_0: \mu \ge 1200$$ against $$H_a: \mu < 1200$$.
+3. $$-2.078$$ is not below $$-2.718$$, so do not reject $$H_0$$: the evidence is not strong enough at this level.
+
+A lower-tail test rejects only when $$t \le -t_{\alpha, \, n-1}$$. The sample mean is below 1200, but with $$\alpha$$ this small the statistic is not extreme enough.
+
+### Q: A test of $$H_0: \mu \le 10$$ against $$H_a: \mu > 10$$ at $$\alpha = 0.05$$ uses $$n = 49$$ and known $$\sigma = 2.1$$. (a) Find the rejection region for $$\bar{x}$$. (b) Find the power when $$\mu = 10.4$$. The table gives $$P(Z \le 0.31) = 0.6217$$.
+**Topic:** 5n–o Power and the probability of a Type II error  **Lec:** 29  **Type:** apply  **Id:** a7d310b8
+**A:** Key:
+1. (a) The standard error is $$\frac{2.1}{7} = 0.3$$, so reject when $$\bar{x} \ge 10 + 1.645 \times 0.3 = 10.4935$$.
+2. (b) The power is $$P(\bar{x} \ge 10.4935 \mid \mu = 10.4) = P\left(Z \ge \frac{10.4935 - 10.4}{0.3}\right) = P(Z \ge 0.31)$$.
+3. (b) $$1 - 0.6217 = 0.3783$$.
+
+Build the cut-off with the value in $$H_0$$, then find the chance of landing in the rejection region with the true mean. The power is low here because the true mean, 10.4, is below the cut-off.
+
+### Q: A test of $$H_0: \mu \le 10$$ against $$H_a: \mu > 10$$ at $$\alpha = 0.05$$ with known $$\sigma = 2.1$$ has power 0.3783 at $$\mu = 10.4$$ when $$n = 49$$. Find the rejection region and the power at $$\mu = 10.4$$ when $$n = 196$$, and say what the larger sample does to $$\beta$$. The table gives $$P(Z \le 1.02) = 0.8461$$.
+**Topic:** 5n–o Power and the probability of a Type II error  **Lec:** 29  **Type:** apply  **Id:** 629de4db
+**A:** Key:
+1. The standard error is $$\frac{2.1}{14} = 0.15$$, so reject when $$\bar{x} \ge 10 + 1.645 \times 0.15 = 10.2468$$.
+2. The power is $$P\left(Z \ge \frac{10.2468 - 10.4}{0.15}\right) = P(Z \ge -1.02) = 0.8461$$.
+3. The larger sample raises the power, so $$\beta$$ falls, from 0.6217 to 0.1539.
+
+Four times the sample size halves the standard error. The cut-off moves closer to 10 and now sits below the true mean, with $$\alpha$$ unchanged at 0.05.
+
+## Lec 30 — Ch 10: one-way ANOVA, from the hypotheses to the F test and the ANOVA table (prepared 2026-11-28 from the deck; Canvas calls it Lecture 31; numbers changed)
+
+### Q: For each study, say whether one-way ANOVA is the method to use, and if not, why not: (a) mean fuel efficiency compared across five brands of gasoline; (b) mean sales compared between two websites; (c) whether exam score rises with hours studied, both measured as numbers; (d) mean bacterial growth compared across three sugar solutions.
+**Topic:** 7a When one-way ANOVA fits and its hypotheses  **Lec:** 30  **Type:** apply  **Id:** f9c5b38d
+**A:** Parts:
+1. (a) Yes.
+2. (b) No: with two groups the pooled two-sample t test is the method.
+3. (c) No: the explanatory variable is quantitative, so this is regression.
+4. (d) Yes.
+
+One-way ANOVA compares the means of three or more groups. It needs a quantitative response and one categorical factor that defines the groups.
+
+### Q: State $$H_0$$ and $$H_a$$ for a one-way ANOVA with $$k$$ groups, and say what rejecting $$H_0$$ does and does not tell you.
+**Topic:** 7a When one-way ANOVA fits and its hypotheses  **Lec:** 30  **Type:** recall  **Id:** b475ef46
+**A:** Key:
+1. $$H_0: \mu_1 = \mu_2 = \cdots = \mu_k$$ against $$H_a$$: at least one of the means is different from the others.
+2. Rejecting says at least two of the population means differ.
+3. It does not say which means differ, or that all of them do.
+
+The hypotheses are about the population means, never the sample means.
+
+### Q: A lab measures the drying time of 6 panels painted with each of 3 brands of paint. Name the response, the factor, the number of levels $$k$$ and the total sample size $$n$$.
+**Topic:** 7a When one-way ANOVA fits and its hypotheses  **Lec:** 30  **Type:** apply  **Id:** a0e778a4
+**A:** Parts:
+1. The response is drying time.
+2. The factor is the brand of paint.
+3. $$k = 3$$.
+4. $$n = 18$$.
+
+The response is the quantitative variable that is measured. The factor is the categorical variable that defines the groups, and its values are the levels or treatments.
+
+### Q: Write the one-way ANOVA model equation, say what each of its two terms is, and say what is assumed about the random term.
+**Topic:** 7b ANOVA modelling assumptions  **Lec:** 30  **Type:** recall  **Id:** ba70f1dc
+**A:** Key:
+1. $$Y_{ij} = \mu_i + \epsilon_{ij}$$.
+2. $$\mu_i$$ is the unknown true mean of group $$i$$.
+3. $$\epsilon_{ij}$$ is the random deviation of observation $$j$$ in group $$i$$ from that mean.
+4. The $$\epsilon_{ij}$$ are independent $$N(0, \sigma^2)$$ with the same $$\sigma^2$$ in every group.
+
+That one line carries all three assumptions: Normal responses, a common variance and independence.
+
+### Q: ANOVA tests whether means are equal by comparing variation. Say what the between-group variation looks like, relative to the within-group variation, when $$H_0$$ is true and when $$H_0$$ is false.
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 30  **Type:** derive  **Id:** 9687bb21
+**A:** Parts:
+1. $$H_0$$ true: the sample means come from one sampling distribution, so they are close together and the between-group variation is small relative to the within-group variation.
+2. $$H_0$$ false: the sample means come from different sampling distributions, so they are spread out and the between-group variation is large relative to the within-group variation.
+
+The F ratio $$\frac{\text{MSTr}}{\text{MSE}}$$ puts this into one number. It is near 1 when $$H_0$$ is true and large when it is false, which is why the rejection region is the upper tail.
+
+### Q: An ANOVA compares 5 groups with 8 observations in each. Give the degrees of freedom for treatments, for error and for the total.
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 30  **Type:** apply  **Id:** 17df1953
+**A:** Parts:
+1. Treatments: $$k - 1 = 4$$.
+2. Error: $$n - k = 40 - 5 = 35$$.
+3. Total: $$n - 1 = 39$$.
+
+The degrees of freedom add up the same way the sums of squares do: $$4 + 35 = 39$$.
+
+### Q: Four groups of 6 observations have sample standard deviations 1, 2, 2 and 3. Find SSE and MSE.
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 30  **Type:** apply  **Id:** 61d58417
+**A:** Key:
+1. $$\text{SSE} = \sum (n_i - 1) s_i^2 = 5(1 + 4 + 4 + 9) = 90$$.
+2. $$\text{MSE} = \frac{90}{24 - 4} = 4.5$$.
+
+Square the standard deviations first. MSE is the pooled variance from the two-sample test extended to four groups, and it estimates the common variance $$\sigma^2$$.
+
+### Q: Define MSTr and MSE, and say what MSE estimates.
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 30  **Type:** recall  **Id:** 3ef5d775
+**A:** Parts:
+1. $$\text{MSTr} = \frac{\text{SSTr}}{k - 1}$$.
+2. $$\text{MSE} = \frac{\text{SSE}}{n - k}$$.
+3. MSE estimates the common within-group variance $$\sigma^2$$.
+
+The test uses mean squares instead of sums of squares because SSE grows with the sample size and SSTr grows with the number of groups. Dividing by the degrees of freedom gives a statistic that works for any sample size and any number of groups.
+
+### Q: A one-way ANOVA has $$k = 4$$ groups and $$n = 24$$ observations. Give the distribution of the test statistic under $$H_0$$, the rejection rule at $$\alpha = 0.05$$ using $$F_{3, 20, 0.05} = 3.10$$, and the tail the rejection region is in.
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 30  **Type:** apply  **Id:** c5d182e6
+**A:** Key:
+1. $$F = \frac{\text{MSTr}}{\text{MSE}}$$ follows the F distribution with $$(3, 20)$$ degrees of freedom.
+2. Reject $$H_0$$ when $$F_{\text{obs}} \ge 3.10$$.
+3. The upper tail only.
+
+The numerator degrees of freedom are $$k - 1$$ and the denominator degrees of freedom are $$n - k$$. The F distribution is not symmetric and takes only positive values.
+
+### Q: True or false, and say why: in a one-way ANOVA, SSE can be larger than SST.
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 30  **Type:** critique  **Id:** 80faa9c6
+**A:** Key:
+1. False.
+2. $$\text{SST} = \text{SSTr} + \text{SSE}$$, and SSTr is a sum of squares, so it is never negative.
+
+An SSE above SST in a table means an arithmetic slip, usually a wrong correction term.
+
+## Lec 31 — Ch 10: ANOVA examples, ANOVA in R, and multiple comparisons (prepared 2026-11-28 from the after-class deck, before the Nov 30 class; Canvas calls it Lecture 32; numbers changed)
+
+### Q: An ANOVA on four groups rejects $$H_0$$ at $$\alpha = 0.05$$. (a) What does the ANOVA not tell you? (b) What method comes next? (c) With the Bonferroni correction, at what significance level is each pairwise test run?
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 31  **Type:** apply  **Id:** 58020589
+**A:** Parts:
+1. (a) Which groups differ.
+2. (b) Multiple comparisons: a set of pairwise t tests done after the ANOVA.
+3. (c) Four groups make 6 pairs, so each test runs at $$\frac{0.05}{6} = 0.0083$$.
+
+With $$k$$ groups there are $$\frac{k(k - 1)}{2}$$ pairs. The instructor's suggested-problems list says to skip multiple comparisons of treatment means, so the slides' idea is what to know.
+
+### Q: After an ANOVA, pairwise t tests compare the groups two at a time. (a) Which variance estimate do those t tests use? (b) Why is a correction needed when several tests are run? (c) What does the Bonferroni correction guarantee?
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 31  **Type:** recall  **Id:** 81225547
+**A:** Parts:
+1. (a) The within-group mean square, MSE, as the pooled variance.
+2. (b) Every test can make a Type I error, so the chance of at least one across several tests grows above $$\alpha$$.
+3. (c) Running each of $$h$$ tests at $$\frac{\alpha}{h}$$ keeps the chance of at least one Type I error at no more than $$\alpha$$.
+
+### Q: An ANOVA with $$(3, 20)$$ degrees of freedom gives $$F_{\text{obs}} = 9.7$$. The F table gives $$F_{3, 20, 0.05} = 3.10$$, $$F_{3, 20, 0.01} = 4.94$$ and $$F_{3, 20, 0.001} = 8.10$$. What can you say about the p-value, and what is the decision at $$\alpha = 0.01$$?
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 31  **Type:** apply  **Id:** 91689296
+**A:** Key:
+1. The p-value is below 0.001, because 9.7 is beyond 8.10.
+2. Reject $$H_0$$ at $$\alpha = 0.01$$.
+
+The F table gives critical values for a few tail areas only, so a p-value is bracketed, not computed. An $$F_{\text{obs}}$$ of 4.0 would give a p-value between 0.01 and 0.05.
+
+### Q: R's summary of a one-way ANOVA prints a row `machine` with Df 3 and Sum Sq 84.0, and a row `Residuals` with Df 16 and Sum Sq 64.0. (a) How many machines and how many observations were there? (b) Find both Mean Sq values and the F value. (c) Give the decision at $$\alpha = 0.05$$, using $$F_{3, 16, 0.05} = 3.24$$.
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 31  **Type:** apply  **Id:** 5d0295bc
+**A:** Parts:
+1. (a) $$k = 3 + 1 = 4$$ machines and $$n = 16 + 4 = 20$$ observations.
+2. (b) Mean Sq is $$\frac{84.0}{3} = 28.0$$ for machine and $$\frac{64.0}{16} = 4.0$$ for Residuals, so $$F = \frac{28.0}{4.0} = 7.0$$.
+3. (c) $$7.0 > 3.24$$, so reject $$H_0$$: at least one machine's mean differs.
+
+R names the treatment row after the factor and calls the error row Residuals. The final has no R coding, but it can ask about output like this. R also prints the p-value, in a column headed `Pr(>F)`.
+
+### Q: Which formulas give SSTr and SSE when a question gives (a) the group means, the grand mean and the group standard deviations, and (b) the group totals, the grand total and the sum of all the squared observations?
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 31  **Type:** recall  **Id:** 7d1e83fd
+**A:** Parts:
+1. (a) $$\text{SSTr} = \sum n_i (\bar{y}_{i\cdot} - \bar{y}_{\cdot\cdot})^2$$ and $$\text{SSE} = \sum (n_i - 1) s_i^2$$.
+2. (b) $$\text{SSTr} = \sum \frac{y_{i\cdot}^2}{n_i} - \frac{y_{\cdot\cdot}^2}{n}$$, $$\text{SST} = \sum \sum y_{ij}^2 - \frac{y_{\cdot\cdot}^2}{n}$$ and $$\text{SSE} = \text{SST} - \text{SSTr}$$.
+
+Both forms in (b) subtract the same correction term, the grand total squared over $$n$$. The two worked examples in the lecture use one route each.
 
 ## Long problems — need paper: steps only in a normal quiz, worked in full in the Friday set
 
@@ -6470,3 +6861,104 @@ SSE &= 3(0.4158) + 4(0.552) \\
 $$
 
 The grand mean is $$\frac{102.8}{14} = 7.343$$, and SST is the sum of every value's squared distance from it. The degrees of freedom split as $$k - 1 = 2$$, $$N - k = 11$$ and $$N - 1 = 13$$. Keep at least six decimals in MSF and MSE before dividing, or F can round to the wrong first decimal.
+
+### Q: A supplier claims its rope has a mean breaking strength of at least 80 kg. A buyer tests a random sample of 36 ropes and finds a mean of 75 kg; strengths are Normal with known $$\sigma = 15$$ kg. Use $$\alpha = 0.05$$. (a) Test whether the mean is below 80. (b) Describe a Type I and a Type II error in this context. (c) Find the rejection region for $$\bar{x}$$. (d) Find the probability of a Type II error when the true mean is 74. (e) Find the power at 74. The table gives $$P(Z \le -2.00) = 0.0228$$ and $$P(Z \le 0.76) = 0.7764$$.
+**Topic:** 5n–o Power and the probability of a Type II error  **Lec:** 27  **Type:** apply  **Id:** d0d14052
+**A:** Steps:
+1. (a) $$H_0: \mu \ge 80$$ against $$H_a: \mu < 80$$, and $$Z = \frac{75 - 80}{15 / \sqrt{36}} = -2.00 < -1.645$$, so reject $$H_0$$ (p-value 0.0228).
+2. (b) Type I: concluding the mean is below 80 when it is at least 80. Type II: not concluding it is below 80 when it really is.
+3. (c) Reject when $$\bar{x} < 80 - 1.645 \times 2.5 = 75.89$$.
+4. (d) $$\beta = P(\bar{x} > 75.89 \mid \mu = 74) = P\left(Z > \frac{75.89 - 74}{2.5}\right) = P(Z > 0.76) = 0.2236$$.
+5. (e) The power is $$1 - 0.2236 = 0.7764$$.
+
+This is the lecture's billing example turned into a lower-tail test, so every inequality flips. The standard error is $$\frac{15}{6} = 2.5$$ throughout.
+
+$$
+\begin{aligned}
+\bar{x} &< \mu_0 - Z_{0.05} \times SE \\
+&= 80 - 1.645 \times 2.5 \\
+&= 75.89
+\end{aligned}
+$$
+
+For a lower-tail test, not rejecting means landing above the cut-off, so $$\beta$$ is an upper-tail area. The cut-off uses 80, the value in $$H_0$$, and $$\beta$$ uses 74, the true mean.
+
+### Q: Two alloys are compared on strength, assumed Normal with equal variances. Alloy A: 10 specimens, mean 52.4, standard deviation 2.0. Alloy B: 12 specimens, mean 50.1, standard deviation 2.5. (a) Find the pooled standard deviation. (b) Test whether the mean strengths are equal at $$\alpha = 0.05$$, using $$t_{0.025, 20} = 2.086$$. (c) Find the 95% confidence interval for $$\mu_A - \mu_B$$ and say whether it agrees with the test.
+**Topic:** 6c Difference of two means with a pooled variance  **Lec:** 29  **Type:** apply  **Id:** ca894064
+**A:** Steps:
+1. (a) $$s_p^2 = \frac{9 \times 2.0^2 + 11 \times 2.5^2}{20} = \frac{104.75}{20} = 5.2375$$, so $$s_p = 2.289$$.
+2. (b) $$H_0: \mu_A - \mu_B = 0$$ against $$H_a: \mu_A - \mu_B \ne 0$$, with $$df = 10 + 12 - 2 = 20$$.
+3. (b) $$SE = 2.289 \sqrt{\frac{1}{10} + \frac{1}{12}} = 0.980$$, so $$t = \frac{52.4 - 50.1}{0.980} = 2.35$$.
+4. (b) $$|2.35| > 2.086$$, so reject $$H_0$$: the mean strengths differ.
+5. (c) $$2.3 \pm 2.086 \times 0.980 = 2.3 \pm 2.04 = (0.26, 4.34)$$, which excludes 0 and agrees with the test.
+
+Square the standard deviations before pooling, and weight each by its degrees of freedom, 9 and 11.
+
+$$
+\begin{aligned}
+SE &= s_p \sqrt{\frac{1}{n_A} + \frac{1}{n_B}} \\
+&= 2.289 \times \sqrt{0.1833} \\
+&= 0.980
+\end{aligned}
+$$
+
+The margin of error is the table value times the standard error. Leaving the table value out gives an interval that is too narrow.
+
+### Q: Three teaching methods are compared with 5 students each. The treatment sum of squares is $$\text{SSTr} = 24.6$$ and the total sum of squares is $$\text{SST} = 40.2$$. (a) Complete the ANOVA table (df, SS, MS, F). (b) Test whether the mean scores are equal at $$\alpha = 0.05$$, using $$F_{2, 12, 0.05} = 3.89$$. (c) Estimate the common variance.
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 30  **Type:** apply  **Id:** d0e0b5db
+**A:** Steps:
+1. (a) $$\text{SSE} = 40.2 - 24.6 = 15.6$$.
+2. (a) The degrees of freedom are $$k - 1 = 2$$, $$n - k = 12$$ and $$n - 1 = 14$$.
+3. (a) $$\text{MSTr} = \frac{24.6}{2} = 12.3$$ and $$\text{MSE} = \frac{15.6}{12} = 1.3$$, so $$F = \frac{12.3}{1.3} = 9.46$$.
+4. (b) $$9.46 > 3.89$$, so reject $$H_0$$: at least one method's mean score differs.
+5. (c) The estimate of the common variance is $$\text{MSE} = 1.3$$.
+
+| Source | df | SS | MS | F |
+|---|---|---|---|---|
+| Treatment | 2 | 24.6 | 12.3 | 9.46 |
+| Error | 12 | 15.6 | 1.3 | |
+| Total | 14 | 40.2 | | |
+
+Two of the three sums of squares are enough, because the column adds up. Final practice set 1 has a question of this shape.
+
+### Q: Three groups of 5 observations have sample means 10, 12 and 17 and sample standard deviations 2, 3 and 2.5. (a) Find the grand mean. (b) Find SSTr and SSE. (c) Compute the F statistic. (d) Give the decision at $$\alpha = 0.05$$, using $$F_{2, 12, 0.05} = 3.89$$.
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 30  **Type:** apply  **Id:** ad40690a
+**A:** Steps:
+1. (a) The grand mean is $$\frac{10 + 12 + 17}{3} = 13$$, because the groups are the same size.
+2. (b) $$\text{SSTr} = 5\left[(10 - 13)^2 + (12 - 13)^2 + (17 - 13)^2\right] = 5 \times 26 = 130$$.
+3. (b) $$\text{SSE} = 4(2^2 + 3^2 + 2.5^2) = 4 \times 19.25 = 77$$.
+4. (c) $$\text{MSTr} = \frac{130}{2} = 65$$ and $$\text{MSE} = \frac{77}{12} = 6.417$$, so $$F = \frac{65}{6.417} = 10.13$$.
+5. (d) $$10.13 > 3.89$$, so reject $$H_0$$: at least one population mean differs.
+
+With means and standard deviations given, SSTr comes from the means and SSE from the standard deviations.
+
+$$
+\begin{aligned}
+\text{SSTr} &= \sum n_i (\bar{y}_{i\cdot} - \bar{y}_{\cdot\cdot})^2 \\
+\text{SSE} &= \sum (n_i - 1) s_i^2
+\end{aligned}
+$$
+
+When the groups are different sizes, the grand mean is the grand total over $$n$$, not the plain average of the group means.
+
+### Q: Parts from three suppliers are tested, with sample sizes 6, 6 and 4. The sample totals are 150, 168 and 92, and the sum of all the squared observations is 10600. (a) Find SST, SSTr and SSE. (b) Complete the ANOVA table. (c) Test whether the mean measurements are equal at $$\alpha = 0.01$$, using $$F_{2, 13, 0.01} = 6.70$$.
+**Topic:** 7d–h One-way ANOVA table and the F test  **Lec:** 31  **Type:** apply  **Id:** 28dc8655
+**A:** Steps:
+1. (a) The grand total is 410 and $$n = 16$$, so the correction term is $$\frac{410^2}{16} = 10506.25$$.
+2. (a) $$\text{SST} = 10600 - 10506.25 = 93.75$$.
+3. (a) $$\text{SSTr} = \frac{150^2}{6} + \frac{168^2}{6} + \frac{92^2}{4} - 10506.25 = 63.75$$, so $$\text{SSE} = 93.75 - 63.75 = 30$$.
+4. (b) The degrees of freedom are 2, 13 and 15; $$\text{MSTr} = 31.875$$, $$\text{MSE} = 2.308$$ and $$F = 13.81$$.
+5. (c) $$13.81 > 6.70$$, so reject $$H_0$$: at least one supplier's mean differs.
+
+With totals given, both SST and SSTr subtract the same correction term.
+
+$$
+\begin{aligned}
+\sum \frac{y_{i\cdot}^2}{n_i} &= 3750 + 4704 + 2116 \\
+&= 10570 \\
+\text{SSTr} &= 10570 - 10506.25 \\
+&= 63.75
+\end{aligned}
+$$
+
+Each total is squared and divided by its own sample size, which matters here because the third group is smaller.

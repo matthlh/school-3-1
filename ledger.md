@@ -102,7 +102,7 @@ _91 topics due as of Sat Nov 28. Say **quiz me**._
 
 _Readiness · PHIL 385 Final 15:30 · Fri Dec 11 · 1% of 475 in-scope questions likely recalled · 11% asked · 23% right last time._
 
-_Readiness · STAT 251 Final 15:30 · Mon Dec 14 · 5% of 375 in-scope questions likely recalled · 18% asked · 67% right last time._
+_Readiness · STAT 251 Final 15:30 · Mon Dec 14 · 4% of 425 in-scope questions likely recalled · 16% asked · 67% right last time._
 
 _Readiness · CPSC 310 Final 12:00 · Fri Dec 18 · 2% of 229 in-scope questions likely recalled · 10% asked · 40% right last time._
 
@@ -155,8 +155,12 @@ _Readiness · CPSC 310 Final 12:00 · Fri Dec 18 · 2% of 229 in-scope questions
 | STAT 251 | 5k t-distribution and the confidence interval for μ with σ unknown (s replaces σ · (X̄ − μ)/(s/√n) ~ t with n − 1 df · x̄ ± t_{α/2, n−1} s/√n · symmetric, thicker tails than Z, approaches Z as n grows · Z allowed when n ≥ 30 · random sample and a Normal population unless n is large) | 25 | — | — | 0 | not studied |
 | STAT 251 | 5g–i Hypothesis tests about μ (H0 holds the equality, Ha is what the test tries to establish · lower-tail, upper-tail and two-tailed forms · test statistic Z with σ known, t with n − 1 df with s · p-value: as extreme or more toward Ha, assuming H0 · reject when p ≤ α · critical values ±1.96 two-tailed, −1.645 lower tail at α = 0.05 · p-value and critical value steps) | 26 | — | — | 0 | 2026-11-18 |
 | STAT 251 | 5l–m Type I and Type II errors (Type I rejects a true H0, probability α · Type II keeps a false H0, probability β · the decision table · describe each in the problem's context) | 26 | — | — | 0 | 2026-11-18 |
-| STAT 251 | 7b ANOVA modelling assumptions (independent observations within and across groups · each group's population Normal · equal population variances · equal means is H0, never an assumption) | WW9 | — | — | 0 | not studied |
-| STAT 251 | 7d–h One-way ANOVA table and the F test (SST = SSF + SSE · df k − 1, N − k, N − 1 · MS = SS/df · F = MSF/MSE · MSE estimates the common variance · reject when F > F_{k−1, N−k, α}) | WW9 | — | — | 0 | not studied |
+| STAT 251 | 5n–o Power and the probability of a Type II error (power is P(reject H0 when H0 is false), which is 1 − β · the rejection region for x̄ is built from μ0 · β is the chance of landing outside it at the true mean · a larger n, effect size or α raises power) | 27 | — | — | 0 | not studied |
+| STAT 251 | 5j Confidence intervals and two-tailed tests (reject H0: μ = μ0 at level α when the (1 − α)100% interval excludes μ0 · 95% pairs with α 0.05 and 99% with 0.01 · a rejection at 0.01 carries to 0.05, never the reverse) | 28 | — | — | 0 | not studied |
+| STAT 251 | 6c Difference of two means with a pooled variance (independent random samples, Normal populations, equal variances · s_p² weights each s² by n − 1 · t = ((x̄1 − x̄2) − Δ0)/(s_p√(1/n1 + 1/n2)) with n1 + n2 − 2 df · interval (x̄1 − x̄2) ± t s_p√(1/n1 + 1/n2) · reject when it excludes Δ0) | 29 | — | — | 0 | not studied |
+| STAT 251 | 7a When one-way ANOVA fits and its hypotheses (three or more group means · a quantitative response and one categorical factor with k levels · H0 all means equal, Ha at least one differs · rejecting does not say which) | 30 | — | — | 0 | not studied |
+| STAT 251 | 7b ANOVA modelling assumptions (independent observations within and across groups · each group's population Normal · equal population variances · equal means is H0, never an assumption) | 30 | — | — | 0 | not studied |
+| STAT 251 | 7d–h One-way ANOVA table and the F test (SST = SSF + SSE · df k − 1, N − k, N − 1 · MS = SS/df · F = MSF/MSE · MSE estimates the common variance · reject when F > F_{k−1, N−k, α}) | 30–31 | — | — | 0 | not studied |
 | CPSC 310 | What SE is ("managing what a change costs" · changing requirements · code vs software · analytical code design) | 1 | 2026-10-09 | ~ | 0 | 2026-09-19 |
 | CPSC 310 | Three fluencies (decomposition · requirements · validation) | 1 | 2026-11-01 | X | 0 | 2026-10-13 |
 | CPSC 310 | Lab 1 HTTP & PUT (status codes · 400 vs 422 · PUT idempotence vs POST) | Lab 1 | 2026-09-19 | ~ | 0 | 2026-09-22 |

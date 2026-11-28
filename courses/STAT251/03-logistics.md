@@ -44,6 +44,16 @@
 - There is no make-up final; a missed final goes to Science Advising within 72 hours for deferred standing.
 - The module has six practice problem sets with separate solutions, and a formula sheet to model yours on.
 - Extra office hours for Dec 8–14 will be posted by Dec 7.
+- Only practice set 1 is a full final-style paper. Sets 2 to 6 are shorter and each covers a block of chapters.
+
+| Practice set | Chapters | What is in it | When to use it |
+|---|---|---|---|
+| 6 | 1–4 | Histogram and boxplot multiple choice, independence, a conditional pmf, mean and variance of a sum, the pdf of a function, total probability and Bayes, the minimum of two Uniforms | After reviewing chapters 1–4 |
+| 5 | 1–5 | Histogram and boxplot multiple choice, probability with Venn diagrams, the exponential, a Normal calculation, the pdf of a maximum | After reviewing chapter 5 |
+| 4 | 5–7 | Multiple choice on the Binomial, Geometric and CLT, a Poisson process with its exponential wait, Normal approximations, Normal sums and differences | After reviewing chapters 6–7 |
+| 3 | 6–8 | An interval with a known standard deviation and its sample size, multiple choice on errors and what an interval means, a Poisson waiting time, a one-sample t test, the CLT | After reviewing chapter 8 |
+| 2 | 5–8 | Normal calculations, an unbiased estimator, multiple choice on intervals and Type I error, the Normal approximation to the Binomial, a one-sample test | After reviewing chapter 8 |
+| 1 | 3–11 | Ten pages: true or false, then long questions that include a one-sample t test, an ANOVA table to complete, the CLT, regression and the pooled two-sample test | Last, as the timed 2.5-hour mock |
 
 ## Textbook, solutions and suggested problems (Canvas module "Textbook & Suggested Problems", as of 2026-09-11)
 - The course textbook is `textBook_coursenotes.pdf` on Canvas (file 47723417). There are no solutions for chapters 1 and 2. Other chapters have partial solution PDFs on the same page.

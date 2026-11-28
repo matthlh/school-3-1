@@ -77,31 +77,30 @@ review. An outcome without a code, such as 1+, is found by its words instead.
 | 5b–d | Point and interval estimation and unbiased estimators *(lec 23: inference from a sample to a population, point estimate as one number and interval estimate as a range, estimator as the formula and estimate as its value, unbiased when $$E(\hat{\theta}) = \theta$$, bias $$E(\hat{\theta}) - \theta$$, $$\bar{X}$$ unbiased for $$\mu$$ and $$S^2$$ for $$\sigma^2$$, and of two unbiased estimators the one with the smaller standard error; ledger row 5b–d)* |
 | 5e–f | Confidence interval for μ with σ known *(lec 24: $$\bar{X}$$ Normal when n is large (CLT) or the population is Normal, the interval $$\bar{x} \pm Z_{\alpha/2} \frac{\sigma}{\sqrt{n}}$$ derived from the standard Normal, $$Z_{\alpha/2}$$ 1.645, 1.96 and 2.575 for 90%, 95% and 99%, wider with a higher level and narrower with a larger n, point estimate plus or minus margin of error; ledger row 5e–f)* |
 | 5g–i | Hypothesis tests about μ: components of a hypothesis test, using normality or the CLT for testing, and the p-value approach **and** critical value approach *(lec 26: $$H_0$$ holds the equality and $$H_a$$ is what the test tries to establish, the three forms, $$Z$$ with $$\sigma$$ known and $$t_{n-1}$$ with $$s$$, the p-value as the chance of a result as extreme or more toward $$H_a$$ assuming $$H_0$$, reject when the p-value is at most $$\alpha$$, critical values and rejection regions; ledger row 5g–i; 5h is folded in)* |
-| 5j | Relationship between CIs and hypothesis tests |
+| 5j | Confidence intervals and two-tailed tests: relationship between CIs and hypothesis tests *(lec 28: reject $$H_0: \mu = \mu_0$$ at level $$\alpha$$ when the $$(1 - \alpha)100\%$$ interval excludes $$\mu_0$$, 95% pairs with 0.05 and 99% with 0.01, a rejection at 0.01 carries to 0.05 but never the reverse; ledger row 5j)* |
 | 5k | t-distribution family and its link to the Normal *(lec 25: $$s$$ replaces $$\sigma$$, so $$\frac{\bar{X} - \mu}{s / \sqrt{n}} \sim t_{n-1}$$, the interval $$\bar{x} \pm t_{\alpha/2, \, n-1} \frac{s}{\sqrt{n}}$$, symmetric about 0 with thicker tails than the Normal, approaches Z as n grows, Z allowed when $$n \ge 30$$, needs a random sample and a Normal population unless n is large; ledger row 5k)* |
 | 5l–m | Type I and Type II errors, in context *(lec 26: Type I rejects a true $$H_0$$ with probability $$\alpha$$, Type II keeps a false $$H_0$$ with probability $$\beta$$, the decision table; ledger row 5l–m)* |
-| 5n | Interpret **and calculate** power |
-| 5o | Effect of n, effect size, α on power and β |
+| 5n–o | Power and the probability of a Type II error: interpret **and calculate** power, and the effect of n, effect size and α on power and β *(lec 27 and lec 29: power is $$1 - \beta$$, the rejection region for $$\bar{x}$$ is built from $$\mu_0$$ and $$\beta$$ is found at the true mean, a larger n, effect size or $$\alpha$$ raises power; ledger row 5n–o)* |
 
 ## 6. Inference on Normal means · Ch 8
 | # | Outcome |
 |---|---|
 | 6a | Definition of the t statistic |
 | 6b | Inference for one mean, $$\sigma^2$$ known and unknown; CIs + 1/2-sided tests |
-| 6c | Difference of two means, equal variances assumed |
+| 6c | Difference of two means with a pooled variance, equal variances assumed *(lec 29: independent random samples from Normal populations with equal variances, $$s_p^2$$ weights each sample variance by $$n - 1$$, the t statistic has $$n_1 + n_2 - 2$$ degrees of freedom, the interval for $$\mu_1 - \mu_2$$ uses the same standard error; ledger row 6c)* |
 
 ## 7. One-way ANOVA · Ch 10
 | # | Outcome |
 |---|---|
-| 7a | When ANOVA is / isn't appropriate |
-| 7b | Modeling assumptions *(ANOVA modelling assumptions, WW9: independent observations, a Normal population per group, equal population variances; equal means is H0, not an assumption; ledger row 7b)* |
-| 7c | Null and alternative hypotheses |
-| 7d | Partition of total SS into within / between *(with 7e–7h: the one-way ANOVA table and the F test, WW9: SST = SSF + SSE, df k − 1 and N − k, F = MSF/MSE, MSE estimates the common variance; ledger row 7d–h)* |
+| 7a | When one-way ANOVA fits and its hypotheses: when ANOVA is / isn't appropriate *(lec 30, with 7c: three or more group means, a quantitative response and one categorical factor, $$H_0$$ all means equal against at least one differs, rejecting does not say which; ledger row 7a)* |
+| 7b | Modeling assumptions *(ANOVA modelling assumptions, lec 30 and WW9: the model $$Y_{ij} = \mu_i + \epsilon_{ij}$$, independent observations, a Normal population per group, equal population variances; equal means is H0, not an assumption; ledger row 7b)* |
+| 7c | Null and alternative hypotheses *(lec 30, with 7a; ledger row 7a)* |
+| 7d | Partition of total SS into within / between *(with 7e–7h: the one-way ANOVA table and the F test, lec 30, lec 31 and WW9: SST = SSTr + SSE in the deck and SST = SSF + SSE in WeBWorK, df k − 1 and N − k, F = MSF/MSE, MSE estimates the common variance; ledger row 7d–h)* |
 | 7e | Degrees of freedom for each SS |
 | 7f | Interpret an ANOVA table |
 | 7g | Perform the F test |
 | 7h | Estimate within-group variance |
-| 7i | Read software ANOVA output |
+| 7i | Read software ANOVA output *(lec 31: R's table has the factor's row and a Residuals row; questions sit in ledger row 7d–h)* |
 
 ## 8. Bivariate data & simple linear regression · Ch 2, 11
 | # | Outcome |
@@ -161,3 +160,7 @@ Topics that are easy to mix up. When a quiz picks a question from one, a questio
 | 4c Normal approximation to the Poisson | 4b Normal approximation to the Binomial | Both replace a count by a Normal and take the continuity correction, but the Poisson needs λ ≥ 20 and uses N(λ, λ), while the Binomial needs np ≥ 5 and n(1 − p) ≥ 5 and uses N(np, np(1 − p)). |
 | 5e–f Confidence interval for μ with σ known | 5k t-distribution and the confidence interval for μ with σ unknown | Both intervals are point estimate plus or minus a table value times a standard error, but the Z interval needs σ known and uses σ/√n, while the t interval uses s/√n and a t-value at n − 1 degrees of freedom, so the choice turns on whether σ is known, not on the sample size. |
 | 5l–m Type I and Type II errors | 5g–i Hypothesis tests about μ | The significance level α is both the rejection cut-off for the p-value and the probability of a Type I error, while β, the Type II probability, is not set by the tester; a Type I error needs H0 true and rejected, a Type II error needs H0 false and kept. |
+| 5n–o Power and the probability of a Type II error | 5l–m Type I and Type II errors | Both are about the two errors, but 5l–m names and describes them in context, while power is a calculation: the cut-off for x̄ comes from the value in H0 and β is then found at the true mean, so standardising with the wrong mean is the usual slip. |
+| 5j Confidence intervals and two-tailed tests | 5g–i Hypothesis tests about μ | The interval method is a third way to run the same two-tailed test, but it pairs a (1 − α)100% interval only with a two-tailed test at level α, so a 95% interval cannot settle a test at 0.01 and it does not replace a one-tailed test. |
+| 6c Difference of two means with a pooled variance | 5k t-distribution and the confidence interval for μ with σ unknown | Both use a t table value and an estimated standard deviation, but the one-sample method uses s/√n with n − 1 degrees of freedom, while the two-sample method pools two variances, uses s_p√(1/n1 + 1/n2) and has n1 + n2 − 2 degrees of freedom. |
+| 7d–h One-way ANOVA table and the F test | 6c Difference of two means with a pooled variance | Both pool the groups' variances under an equal-variance assumption, but the two-sample test compares two means with a t statistic on n1 + n2 − 2 degrees of freedom, while ANOVA compares three or more with F = MSTr/MSE on (k − 1, n − k) degrees of freedom and rejects in the upper tail only. |
