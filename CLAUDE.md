@@ -396,6 +396,11 @@ its Component cell with `(replaced by <Component> if higher)`, naming the other 
 the two in both the projection and the average needed. A misspelt mark, an unknown or bonus component or a chain of
 replacements shows an error, and a row that says "must pass" or "scaled" gets one sentence saying the panel does not
 check or model it.
+**Final review pages** (2026-11-28): a course with a final has `09-final-review.md`, the whole scope of its final in
+plain words (short sentences, one idea per line, a small example before any formula), listed as the first card on the
+Study tab. While a final is ahead, Today shows a **Finals review** panel (`Finals.tsx`): each final from the term calendar
+in date order with its date and time, its review page and its prep page; the Coming up link for such a final opens the
+review page, and its prep page links to it too. Update a review page when a late lecture is logged.
 A course may add `04-ask-kraal.md` (PHIL 385 has one, 2026-09-14): the running list of questions to put to
 the instructor plus an Answered table; add the file to `MAIN` and `MAIN_TAB` in `notes-app/src/files.ts` to give it a card on Study, Materials or Progress (Materials when `MAIN_TAB` leaves it out). Conventions the
 site relies on (Matt, 2026-09-11): syllabus = grading, exam format, project, one schedule, then a `## To verify`
