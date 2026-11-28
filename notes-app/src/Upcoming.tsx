@@ -1,6 +1,8 @@
 import { courseLabel, slug, type Deadline } from './markdown'
 import { hrefAnchor, hrefExam } from './routes'
 import { examName } from './examScope'
+import { hrefFor } from './files'
+import { finalReviewPath } from './Finals'
 import { calendarChip } from './ui'
 import { daysBetween, formatDate } from './dates'
 
@@ -8,6 +10,12 @@ import { daysBetween, formatDate } from './dates'
 const CALENDAR_HEADING = 'Term calendar — hard dates'
 
 const when = (n: number) => (n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`)
+
+/** Where an exam row leads: a final with a review page opens that page, any other exam its prep page. */
+function examLink(d: Deadline): { href: string; label: string } {
+  const review = finalReviewPath(d)
+  return review ? { href: hrefFor(review), label: `${examName(d)} review` } : { href: hrefExam(d.course, d.date), label: `${examName(d)} prep` }
+}
 
 /**
  * The next few hard dates from the ledger's term calendar: seven, or `limit`. `compact` (Today) cuts each row's text to
@@ -31,7 +39,7 @@ export function Upcoming({ items, today, limit = 7, compact = false }: { items: 
                 <td className="tag">{calendarChip(d.course)}</td>
                 <td className="what">
                   {d.exam
-                    ? <a className={compact ? 'clamp' : undefined} href={hrefExam(d.course, d.date)} title={d.what}>{examName(d)} prep</a>
+                    ? <a className={compact ? 'clamp' : undefined} href={examLink(d).href} title={d.what}>{examLink(d).label}</a>
                     : compact ? <div className="clamp" title={d.what}>{d.what}</div> : d.what}
                 </td>
                 <td className="meta">
@@ -48,7 +56,7 @@ export function Upcoming({ items, today, limit = 7, compact = false }: { items: 
         <div className="row upcoming-exams">
           <span className="muted small">More exams</span>
           {otherExams.map(d => (
-            <a className="btn" key={d.course + d.date} href={hrefExam(d.course, d.date)}>
+            <a className="btn" key={d.course + d.date} href={examLink(d).href}>
               {courseLabel(d.course)} {examName(d)} · {formatDate(d.date)}
             </a>
           ))}

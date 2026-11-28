@@ -88,6 +88,7 @@ const MAIN: [string, string][] = [
   ['00-syllabus.md', 'Syllabus'],
   ['03-logistics.md', 'Logistics'],
   ['01-topics.md', 'Topics'],
+  ['09-final-review.md', 'Final review'],
   ['02-questions.md', 'Question bank'],
   ['04-ask-kraal.md', 'Ask Kraal'],
   ['05-exam-review.md', 'Exam review'],
@@ -99,7 +100,7 @@ const MAIN: [string, string][] = [
 /** Which course tab each main file sits under: study content, reference material, or progress. */
 const MAIN_TAB: Record<string, CourseTab> = {
   '02-questions.md': 'study', '05-exam-review.md': 'study', '06-cheat-sheet.md': 'study',
-  '07-exam-4-summary.md': 'study', '08-exam-4-mock.md': 'study',
+  '07-exam-4-summary.md': 'study', '08-exam-4-mock.md': 'study', '09-final-review.md': 'study',
   '00-syllabus.md': 'materials', '03-logistics.md': 'materials', '04-ask-kraal.md': 'materials',
   '01-topics.md': 'progress',
 }

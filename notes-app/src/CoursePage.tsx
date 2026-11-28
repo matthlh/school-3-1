@@ -34,6 +34,7 @@ function PageCards({ entries, all }: { entries: Entry[]; all: Texts }) {
 
 /** What each main file is for, under its name on a Study or Materials card. */
 const BLURB: Record<string, string> = {
+  'Final review': 'Everything on the final, in plain words.',
   'Question bank': 'Every question, filterable by topic and lecture.',
   'Exam review': 'Notes for exam preparation.',
   'Exam 4 summary': 'The two letters and the key arguments.',

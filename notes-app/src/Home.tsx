@@ -6,6 +6,7 @@ import { readingPlace, resumeHref } from './readingPlace'
 import { toneStyle } from './tone'
 import { todayISO, formatDate } from './dates'
 import { Upcoming } from './Upcoming'
+import { FinalsReview } from './Finals'
 import { DueBody, DueDetail, type Due } from './DueNow'
 import { ReviewEntry } from './Review'
 
@@ -44,8 +45,8 @@ export function pageKind(path: string): string {
 }
 
 /**
- * Today (2026-11-07, Matt: "a shorter Home page"): one next step first, a review session; then the hard dates coming up;
- * then where each course's notes continue. The due list folds away under its count; course cards and links moved to
+ * Today (2026-11-07, Matt: "a shorter Home page"): one next step first, a review session; then, while a final is ahead,
+ * each final with its review page; then the hard dates coming up; then where each course's notes continue. The due list folds away under its count; course cards and links moved to
  * Courses.
  */
 export function Home({ tree, all, loaded, calendar, due }: {
@@ -56,6 +57,7 @@ export function Home({ tree, all, loaded, calendar, due }: {
     <>
       <h1 className="today-title">Today <span className="muted light">{formatDate(today)}</span></h1>
       <ReviewEntry all={all} loaded={loaded} hero />
+      <FinalsReview items={calendar} today={today} />
       <Upcoming items={calendar} today={today} limit={5} compact />
       <section className="panel">
         <div className="panel-head"><span>Continue</span></div>

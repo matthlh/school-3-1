@@ -472,6 +472,16 @@ ul.continue .what { display: flex; flex-direction: column; min-width: 0; flex: 1
 ul.continue .kind { font-size: 12px; color: var(--muted); }
 ul.continue .title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 ul.continue .arrow { color: var(--muted2); }
+/* Today's Finals review panel: one row per final, the date beside the course chip and the two links at the right. On a
+   phone the links wrap under the date. */
+ul.finals-list { list-style: none; margin: 2px 0; padding: 0; }
+ul.finals-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 9px 2px; }
+ul.finals-list li + li { border-top: 1px solid var(--hair); }
+ul.finals-list .chip { flex: none; min-width: 74px; text-align: center; }
+ul.finals-list .date { flex: 1 1 11em; min-width: 0; font-weight: 500; }
+ul.finals-list .rel { color: var(--muted); font-weight: 400; }
+ul.finals-list .links { display: flex; gap: 8px; }
+ul.finals-list .btn.main { background: var(--accent-bg); color: var(--accent); border-color: transparent; font-weight: 500; }
 details.queue > summary { cursor: pointer; list-style: none; min-height: 32px; align-items: center; margin: 0; }
 details.queue > summary::-webkit-details-marker { display: none; }
 details.queue > summary > span::before { content: '▸'; display: inline-block; width: 1.1em; color: var(--muted2); }

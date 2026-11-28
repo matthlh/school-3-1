@@ -9,6 +9,7 @@ import { useEvents, type ReviewPlan } from './review/state'
 import { usePager } from './Pager'
 import { Md } from './Md'
 import { examName, examTopics, weakExamTopics } from './examScope'
+import { finalReviewPath } from './Finals'
 
 const MATERIALS: Record<string, { summary: string; mock?: string; scope?: string }> = {
   'PHIL385|Exam 1': { summary: 'courses/PHIL385/05-exam-review.md' },
@@ -28,6 +29,7 @@ export function ExamPrep({ exam, loaded, topics, due, plan }: {
   const syllabus = `courses/${course}/00-syllabus.md`
   const bank = loaded.texts[`courses/${course}/02-questions.md`]
   const material = MATERIALS[`${course}|${name}`]
+  const review = finalReviewPath(exam)
   const scope = useMemo(() => examTopics(plan, course, date), [plan, course, date])
   const inScope = useMemo(() => topics.filter(r => r.course === course && scope.has(r.topic)), [topics, course, scope])
   const events = useEvents()
@@ -47,6 +49,7 @@ export function ExamPrep({ exam, loaded, topics, due, plan }: {
       {details && <Md text={details} />}
       <div className="row resource-links">
         {bank && scope.size > 0 && <a className="btn primary" href={hrefExamBank(course, date)}>Practice in-scope questions</a>}
+        {review && <a className="btn" href={hrefFor(review)}>Final review</a>}
         {material?.summary && loaded.texts[material.summary] && <a className="btn" href={hrefFor(material.summary)}>Exam summary</a>}
         {material?.mock && loaded.texts[material.mock] && <a className="btn" href={hrefFor(material.mock)}>Take the mock</a>}
         {loaded.texts[syllabus] && <a className="btn" href={hrefAnchor(syllabus, 'exam-format')}>Exam format</a>}
