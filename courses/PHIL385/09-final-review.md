@@ -4,7 +4,7 @@
 - **What it covers.** The whole course. The final is cumulative and worth 40% of the grade.
 - **Format.** Not announced yet. Exams 2, 3 and 4 each had 7 multiple-choice questions, marked on factual accuracy alone.
 - **Guessing.** On those exams each question had one right answer and a wrong answer cost nothing. Answer every question.
-- **How this page is organised.** There is one section per text, in course order. Every text section has the same parts: who wrote it, when, the main claim, the argument, key terms, facts to know, and what is easy to confuse. The last two sections list what is easy to mix up and what has no notes yet.
+- **How this page is organised.** There is one section per text, in course order. Every text section has the same parts in the same order. The last two sections list what is easy to mix up and what has no notes yet.
 - **The habit that saves marks.** Always ask who is speaking. A, B, Victor Eremita and Kraal say different things, and the exam checks which one said it.
 
 More detail is on these pages: [Exam 1 review](05-exam-review.md), [Exam 4 summary](07-exam-4-summary.md), [Exam 4 mock](08-exam-4-mock.md) and the [question bank](02-questions.md).
@@ -130,7 +130,7 @@ A **sphere** is a way of living. Three spheres run through the whole authorship.
 - *Stages on Life's Way* is the one book that presents all three spheres in one volume.
 - "Aesthetic" has two senses. The narrow sense is the artistic category, as in "aesthetic validity". The wide sense is the aesthetic life-view in the table.
 - B's definitions: the aesthetic is how a person immediately is. The ethical is how a person becomes what he becomes. He calls the aesthetic, the ethical and the religious "the three great allies".
-- In "Ancient Tragedy" A says the tragic is like motherly love, the ethical is strict and hard, and the religious is like fatherly love.
+- In "Ancient Tragedy" A compares the three. The tragic is like motherly love. The ethical is strict and hard. The religious is like fatherly love.
 
 ## Preface
 
@@ -426,7 +426,12 @@ This recipe is Kraal's summary, not A's. The aim is life satisfaction.
 - A pictures duty as a corporal's cane. B pictures it as a conductor's baton.
 - Husbands who wish they were still engaged are B's real traitors to marriage.
 - B closes with *Dixi et animam meam liberavi* and the story of the cottager and the giant.
-- Kraal's five steps in lecture 19: marriage is defined by love, love is not lust, love is not without the sensuous, love has a stamp of the eternal, and the change comes through ethical will.
+- Kraal's five steps in lecture 19:
+  1. Marriage is defined by love.
+  2. Love is not lust.
+  3. Love is not without the sensuous.
+  4. Love has a stamp of the eternal.
+  5. The change comes through ethical will.
 - Kraal ties "the ethical is the more aesthetic" to Plato's *Republic*: the beautiful gets its value from the good.
 
 **Easy to confuse.**

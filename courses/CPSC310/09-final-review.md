@@ -18,7 +18,7 @@ Every question about a fragment is asking what the next change would cost. Use t
 1. Read what the question wants: a name, a comparison, a change or a reason.
 2. Name the problem with the course's term. Example: "connascence of value".
 3. Point at the line that shows it. Quote it or give its number.
-4. Say what it costs. Say which future change gets harder, how many places need an edit, and whether a missed place fails when compiling or only when running.
+4. Say what it costs. Say which future change gets harder. Say how many places need an edit. Say whether a missed place fails when compiling or only when running.
 5. Give the change. Write a few lines of TypeScript, or one sentence.
 6. Say what the change costs. Most fixes add an interface, a class or one more layer to read.
 
@@ -71,7 +71,7 @@ function read(t: Ticket, key: keyof Ticket) {
 ```
 
 - **The reader's term.** An **explicit dependency** is one the compiler can see. An **implicit dependency** shows up only at run time.
-- **How to spot it.** Look for a field name inside a string, a `switch` on a string, `obj[key]`, a row read by position, or a literal inside a test.
+- **How to spot it.** Look for a field name inside a string, or a `switch` on a string. Look for `obj[key]`, a row read by position, or a literal inside a test.
 - **Trap.** Ask "if I change this, what tells me?" If the answer is "nothing until it runs", it is implicit, however small it looks.
 
 ### The three axes of coupling
@@ -178,7 +178,7 @@ This section comes from [lecture 3](lectures/03-cohesion-refactoring.md) and [le
 6. Repeat until the change you want lands in one place.
 
 - **The reader's term.** **Refactoring** is a predictable, meaning-preserving transformation of code. It adds no feature and fixes no bug.
-- **Do not refactor** when tests are failing, when the code should be rewritten, when a deadline is close, while fixing a bug, or on a fixed schedule.
+- **Do not refactor** when tests are failing or a deadline is close. Do not refactor code that should be rewritten. Do not refactor while fixing a bug, or only because a schedule says so.
 - **Do refactor** when you see a warning sign, just before or after adding a feature, and during code review.
 - **Names to recognise.** Rename, move, extract method, extract class, extract interface, pull up, push down, replace magic number with a constant, replace inheritance with delegation.
 - **Trap.** "Refactor while fixing the bug, since the file is open" is false. A bug fix changes behaviour on purpose. Mixing the two hides which change did what.
@@ -269,7 +269,7 @@ abstract class Export {
 
 - **The reader's term.** **Almost-duplicate code** is **connascence of algorithm**. Moving shared code to the parent is **pull up**. A parent method that fixes the sequence and calls one abstract step is a **template method**.
 - **How to spot it.** Two methods with the same first and last lines and a different middle.
-- **Trap.** Giving the parent only helper methods is not enough. If each child still calls start, body and end itself, the sequence is still copied and a new child can forget a step.
+- **Trap.** Giving the parent only helper methods is not enough. Suppose each child still calls start, body and end itself. Then the sequence is still copied, and a new child can forget a step.
 
 ### Words about when to refactor
 
@@ -279,7 +279,7 @@ abstract class Export {
 | **Rule of three** | The first time, do it simply. The second time, note the copy. The third time, refactor. |
 | **Emergent design** | You learn which abstractions fit as the system grows, and refactoring adds them. |
 
-- Three signs a change will be hard: the same edit is needed in several places, it will collide with a teammate's work, or the code is too hard to understand.
+- There are three signs a change will be hard. The same edit is needed in several places. The edit will collide with a teammate's work. The code is too hard to understand.
 
 ## 4. Testability
 
@@ -461,7 +461,7 @@ Any code that calls `box.put("a long message")` on a `Mailbox` now throws when t
 | **Postcondition** (what the method promises) | **Violation.** The child does less than the parent promised. | Fine. The child promises more. |
 
 - **The reader's term.** The **Liskov substitution principle (LSP)**: a subclass must not break the expectations set by its superclass. The table is the **LSP methods rule**.
-- **How to spot it.** `extends`, and a child method with an extra `if (...) throw`, or a child that skips something the parent did.
+- **How to spot it.** `extends`, plus a child method with an extra `if (...) throw`. Or a child that skips something the parent did.
 - **Trap.** Compiling proves nothing here. The compiler checks the shape, not the contract. A test double is a subtype of its interface, so the same rule decides whether a double is valid.
 
 ## 6. Strong tests
@@ -470,7 +470,7 @@ This section comes from [lecture 7](lectures/07-test-robustness.md) and [lecture
 
 ### Equivalence classes and boundary values
 
-**In plain words.** You cannot test every input. Group the inputs the spec treats the same way, test one from each group, then test the values at each edge.
+**In plain words.** You cannot test every input. Group the inputs the spec treats the same way. Test one from each group. Then test the values at each edge.
 
 ```ts
 /** Ages 0 to 12 pay "child". Ages 13 to 64 pay "adult".
@@ -521,7 +521,7 @@ Take one test, `price(100, true, true)`.
 - **The reader's term.** Coverage is **glass-box**: it looks at the code. ECP says what to test. Coverage says what ran.
 - **How to spot it.** "How many tests for full branch coverage?" Count the `if`s and check whether they are separate or one `else if` chain.
 - **An `else if` chain is different.** One test goes down one branch only. So every kind of coverage needs one test per branch.
-- **Trap.** High coverage does not mean correct code. Coverage ignores wrong answers, is fooled by tests with no assertion, ignores the input space, and can be gamed to meet a threshold.
+- **Trap.** High coverage does not mean correct code. Coverage ignores wrong answers. It is fooled by tests with no assertion. It ignores the input space. It can be gamed to meet a threshold.
 
 ### What makes a suite strong
 
@@ -592,7 +592,7 @@ function totalStock(sources: StockSource[]): number {
 
 ### Composite
 
-**In plain words.** Some things are single items and some are groups of items, and every operation has to ask which one it has.
+**In plain words.** Some things are single items. Some are groups of items. Every operation has to ask which one it has.
 
 **Problem.**
 
@@ -723,7 +723,7 @@ This section comes from [lecture 11](lectures/11-boundaries.md).
 
 ### Core, edge, port and adapter
 
-**In plain words.** The rules of the business should not sit in the same function as the file reading, so each can change without touching the other.
+**In plain words.** The rules of the business should not sit in the same function as the file reading. Kept apart, each can change without touching the other.
 
 **Problem.**
 
@@ -777,7 +777,7 @@ This section comes from [lecture 12](lectures/12-api-design-evolution.md).
 
 ### The four design principles
 
-An **API** is how two programs talk to each other. Once it is published, many clients depend on it, so the surface should change rarely and the insides should change freely.
+An **API** is how two programs talk to each other. Once it is published, many clients depend on it. So the surface should change rarely, and the insides should change freely.
 
 **Problem.**
 
@@ -828,7 +828,7 @@ class Playlist {
 - **Semantic versioning** writes a version as Major.Minor.Patch. Bump the number for the most severe change and reset the numbers after it.
 - From 2.4.3, a MAJOR change gives 3.0.0, a MINOR change gives 2.5.0 and a PATCH gives 2.4.4.
 - A release with several changes takes the most severe one.
-- **Trap.** A bug fix is MAJOR when clients have come to rely on the bug. A change that keeps the signature and changes the meaning is the worst kind, because clients find out only at run time.
+- **Trap.** A bug fix is MAJOR when clients have come to rely on the bug. The worst kind of change keeps the signature and changes the meaning. Clients find out only at run time.
 - The deck puts performance improvements under PATCH. The reader puts them under minor. Use the definitions given in the question.
 
 ### Turning a breaking change into a safe one
@@ -1162,7 +1162,7 @@ The examples keep the vet clinic from section 11.
 | Then: the vet has one more visit that day. | `GET /visits?vet=v4&day=2026-12-01` |
 
 - **How to spot it.** A scenario beside blank request lines, or "write the requests that check this scenario".
-- **Trap.** Only the When line changes data. If a Given or Then line is written as a POST or a PUT, the check itself changes the state it is checking.
+- **Trap.** Only the When line changes data. Do not write a Given or Then line as a POST or a PUT. The check would then change the state it is checking.
 
 ### Simulating a change by hand
 
@@ -1312,7 +1312,7 @@ This section comes from lecture 21 (Thu Nov 26). Its lecture page is not written
 | View | Made of | Plain meaning |
 |---|---|---|
 | **Static view** | **Modules** joined by **dependencies** | A module is a unit of code: a file, a class or a namespace. A dependency is one module using another, such as an import or a call. |
-| **Dynamic view** | **Components** joined by **connectors** | A component is a piece of the running system with one responsibility and its own state, used only through its interface. A connector is how two components interact while running: a call, a read or a write. |
+| **Dynamic view** | **Components** joined by **connectors** | A component is a piece of the running system. It has one responsibility and its own state, and it is used only through its interface. A connector is how two components interact while running: a call, a read or a write. |
 
 - In a dynamic diagram the boxes are components and the arrows are connectors. The arrows trace the path of one request, such as client, routes, scheduler, store.
 - **Trap.** Do not mix the views. An import is a dependency in the static view. A call that happens while the system runs is a connector in the dynamic view.

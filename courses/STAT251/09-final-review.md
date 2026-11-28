@@ -40,7 +40,7 @@ Written answers are marked for the method, not only for the number.
 2. Name its distribution with its numbers. Example: "$$X$$ is Binomial with $$n = 20$$ and $$p = 0.1$$."
 3. Write the formula first. Then put the numbers in.
 4. Write the check for any approximation. Example: "$$np = 6$$, which is at least 5."
-5. Write the reason beside the step. Write "by independence" beside a product of probabilities, "continuity correction" beside a 0.5, and "by CLT" when you use the Central Limit Theorem.
+5. Write the reason beside the step. Write "by independence" beside a product of probabilities. Write "continuity correction" beside a 0.5. Write "by CLT" when you use the Central Limit Theorem.
 6. Finish with one sentence that answers the question in its own words.
 
 A multiple-choice question needs none of this.
@@ -719,7 +719,7 @@ $$
 
 **When to use it.** Events follow a Poisson process, and the question asks about the time until the next one. Cue words: "time until the next", "how long before", "wait more than".
 
-- A **Poisson process** is events arriving at random at a steady rate, where separate stretches of time do not affect each other.
+- A **Poisson process** is events arriving at random at a steady rate. Separate stretches of time do not affect each other.
 - The wait is exponential with the same rate $$\lambda$$ as the count.
 
 **Steps.**
@@ -1178,7 +1178,7 @@ $$
 
 ### Comparing two means
 
-**When to use it.** There are two separate groups, and the question asks whether their means differ, or asks for an interval for the difference. Cue words: "two brands", "treatment and control", "difference between the means", "equal variances".
+**When to use it.** There are two separate groups. The question asks whether their means differ. Or it asks for an interval for the difference. Cue words: "two brands", "treatment and control", "difference between the means", "equal variances".
 
 - The method assumes two independent random samples, Normal populations and equal population variances.
 - The **pooled variance**, $$s_p^2$$, is one combined estimate of that common variance.
@@ -1231,7 +1231,7 @@ $$
 
 ### When ANOVA fits, and what it assumes
 
-**When to use it.** There are three or more separate groups, one number measured on each item, and the question asks whether the group means differ.
+**When to use it.** There are three or more separate groups. One number is measured on each item. The question asks whether the group means differ.
 
 | Hypothesis | In symbols | In words |
 |---|---|---|
@@ -1266,7 +1266,7 @@ The model assumes three things.
 **Steps.**
 
 1. Find each group's mean and the overall mean of all the data.
-2. Between-groups SS: for each group, take the group mean minus the overall mean, square it and multiply by the group's size. Add these up.
+2. Between-groups SS: take one group. Find its mean minus the overall mean. Square it. Multiply by the group's size. Do this for every group and add the results.
 3. Within-groups SS: for each group, multiply its sample variance by its size minus 1. Add these up.
 4. Degrees of freedom: $$k - 1$$ between groups and $$n - k$$ within groups.
 5. Divide each SS by its df to get the mean squares.
@@ -1459,7 +1459,7 @@ $$
 
 **When to use it.** The question asks for the line that predicts $$y$$ from $$x$$, or asks what the slope and intercept mean.
 
-- The **least squares line** is the line that makes the sum of the squared vertical distances from the points as small as possible.
+- The **least squares line** is the line closest to the points. "Closest" means the squared vertical distances from the points add up to the smallest total.
 - A **residual** is one of those vertical distances: the observed $$y$$ minus the predicted $$y$$.
 
 **Steps.**
@@ -1474,7 +1474,7 @@ $$
 - Intercept: $$4 - 0.6 \times 3 = 2.2$$.
 - Line: predicted score $$= 2.2 + 0.6 \times \text{hours}$$.
 - Prediction for 3.5 hours: $$2.2 + 0.6 \times 3.5 = 4.3$$.
-- Residual for the student with 3 hours: the observed score is 5 and the predicted score is 4.0, so the residual is $$5 - 4.0 = 1.0$$.
+- Residual for the student with 3 hours: the observed score is 5. The predicted score is 4.0. So the residual is $$5 - 4.0 = 1.0$$.
 
 **Formula.** With $$\hat{\beta}_1$$ for the slope, $$\hat{\beta}_0$$ for the intercept and $$\hat{y}$$ for the predicted value:
 
@@ -1592,7 +1592,7 @@ Multiple R-squared:  0.6
 | `Multiple R-squared` | $$R^2$$. |
 
 - The slope's p-value is 0.124, which is above 0.05, so do not reject $$H_0: \beta_1 = 0$$.
-- To build the interval for the slope, take the estimate and standard error from the `hours` row and the t value from the t table with 3 degrees of freedom.
+- To build the interval for the slope, use the `hours` row. Take its estimate and its standard error. The t value comes from the t table with 3 degrees of freedom.
 
 **Trap.** Use the row named after $$x$$ for the slope. The `(Intercept)` row is about the intercept.
 
