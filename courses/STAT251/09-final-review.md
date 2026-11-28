@@ -1116,6 +1116,11 @@ $$
 | Larger sample | Same | Down | Up |
 | True mean further from $$\mu_0$$ | Same | Down | Up |
 
+- The distance between the true mean and $$\mu_0$$ is called the **effect size**. A bigger effect is easier to detect.
+- You choose $$\alpha$$. You do not choose $$\beta$$.
+- Both are set by how the test is built, before any data are collected.
+- "Do not reject $$H_0$$" is the safe wording. "Accept $$H_0$$" claims $$H_0$$ is true, and that claim is wrong whenever a Type II error happens.
+
 **Trap.** $$\alpha$$ is not the chance that $$H_0$$ is true. It is the chance of rejecting $$H_0$$ when it is true.
 
 ### Calculating power
@@ -1125,8 +1130,10 @@ $$
 **Steps.**
 
 1. Find the cut-off for $$\bar{x}$$: the value where the test starts to reject $$H_0$$. Use the mean from $$H_0$$ here.
-2. Now use the true mean from the question. Find the chance that $$\bar{x}$$ lands beyond the cut-off. This is the power.
-3. The Type II chance is 1 minus the power.
+2. Now use the true mean from the question. Find the chance that $$\bar{x}$$ lands beyond the cut-off, on the reject side. This is the power.
+3. The Type II chance, $$\beta$$, is the chance of landing on the other side. It is 1 minus the power.
+
+The lecture finds $$\beta$$ first and then takes power as $$1 - \beta$$. Either order gives the same two numbers.
 
 **Example.** Test $$H_0: \mu \le 50$$ against $$H_a: \mu > 50$$ at $$\alpha = 0.05$$, with $$\sigma = 6$$ and $$n = 36$$. The standard error is $$\frac{6}{\sqrt{36}} = 1$$. What is the power when the true mean is 53?
 
@@ -1143,6 +1150,8 @@ c &= \mu_0 + Z_{\alpha}\frac{\sigma}{\sqrt{n}} \\
 \text{power} &= P\left(Z \ge \frac{c - \mu_a}{\sigma / \sqrt{n}}\right)
 \end{aligned}
 $$
+
+- A larger sample makes the standard error smaller. The cut-off moves closer to $$\mu_0$$, so the power goes up while $$\alpha$$ stays the same.
 
 **Trap.** The cut-off uses the mean from $$H_0$$. The power uses the true mean. They are two different Normal curves.
 
@@ -1161,6 +1170,10 @@ $$
 - By the test: $$z = \frac{52 - 50}{6 / \sqrt{36}} = 2.00$$. The area above 2.00 is 0.0228, so the p-value is $$2 \times 0.0228 = 0.0456$$. That is below 0.05, so reject $$H_0$$.
 - By the interval: $$52 \pm 1.96 \times 1$$ is $$(50.04, 53.96)$$. The value 50 is outside, so reject $$H_0$$.
 
+- The interval holds every value of $$\mu_0$$ that the two-tailed test would not reject.
+- A value outside the 99% interval is also outside the 95% interval, which is narrower. So a rejection at $$\alpha = 0.01$$ is also a rejection at $$\alpha = 0.05$$.
+- It does not work the other way. A value outside the 95% interval can still be inside the 99% interval.
+
 **Trap.** Check whether $$\mu_0$$ is inside the interval. The sample mean $$\bar{x}$$ is always inside its own interval, so it tells you nothing.
 
 ### Comparing two means
@@ -1169,19 +1182,20 @@ $$
 
 - The method assumes two independent random samples, Normal populations and equal population variances.
 - The **pooled variance**, $$s_p^2$$, is one combined estimate of that common variance.
+- $$\Delta_0$$ is the difference between the means that $$H_0$$ claims. In most questions it is 0, because the claim is "no difference".
 
 **Steps.**
 
 1. Pool the two sample variances. Weight each by its sample size minus 1. This gives more say to the larger sample.
 2. Find the standard error of the difference: $$s_p$$ times $$\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}$$.
 3. The degrees of freedom are $$n_1 + n_2 - 2$$.
-4. For a test, divide the difference in sample means by the standard error. Compare with the t table.
+4. For a test, take the difference in sample means, subtract $$\Delta_0$$, and divide by the standard error. Compare with the t table.
 5. For an interval, take the difference minus and plus the t value times the standard error.
 
 **Example.** Group 1 has $$n_1 = 10$$, mean 52 and variance 16. Group 2 has $$n_2 = 12$$, mean 48 and variance 20. Test whether the means differ at $$\alpha = 0.05$$.
 
 - Hypotheses: $$H_0: \mu_1 = \mu_2$$ against $$H_a: \mu_1 \ne \mu_2$$.
-- Pooled variance: $$\frac{9 \times 16 + 11 \times 20}{20} = 18.2$$.
+- Pooled variance: $$\frac{9 \times 16 + 11 \times 20}{20} = 18.2$$. Quick check: it lies between the two sample variances, 16 and 20.
 - Standard error: $$\sqrt{18.2 \times \left(\frac{1}{10} + \frac{1}{12}\right)} = 1.827$$.
 - Test statistic: $$t = \frac{52 - 48}{1.827} = 2.19$$, with df $$= 20$$.
 - Critical value: $$t_{0.025, 20} = 2.086$$. Since 2.19 is beyond 2.086, reject $$H_0$$.
@@ -1193,7 +1207,7 @@ $$
 \begin{aligned}
 s_p^2 &= \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2} \\
 SE &= s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}} \\
-t &= \frac{\bar{x}_1 - \bar{x}_2}{SE}
+t &= \frac{(\bar{x}_1 - \bar{x}_2) - \Delta_0}{SE}
 \end{aligned}
 $$
 
@@ -1203,13 +1217,17 @@ $$
 (\bar{x}_1 - \bar{x}_2) \pm t_{\alpha/2,\,n_1 + n_2 - 2}\,SE
 $$
 
+- The one-tailed forms work as they do for one mean. "Group 1 is larger" gives $$H_a: \mu_1 - \mu_2 > 0$$.
+- Pooled is not the same as averaged. The pooled variance is the plain average only when the two samples are the same size.
+
 **Trap.** For "is there a difference", check whether 0 is inside the interval. The observed difference is always inside.
 
 ## Chapter 10 · One-way ANOVA
 
 - **ANOVA** stands for analysis of variance. It tests whether three or more groups have the same mean.
-- A **factor** is the thing that defines the groups, such as shelf height or brand.
-- $$k$$ is the number of groups and $$N$$ is the total number of observations.
+- The **response** is the number that is measured on each item.
+- A **factor** is the thing that defines the groups, such as shelf height or brand. Its values are the **levels**, also called **treatments**.
+- $$k$$ is the number of groups and $$n$$ is the total number of observations. Some questions write the total as $$N$$.
 
 ### When ANOVA fits, and what it assumes
 
@@ -1240,8 +1258,9 @@ The model assumes three things.
 **When to use it.** The question gives group data or group summaries and asks for the ANOVA table, the F statistic or the conclusion.
 
 - A **sum of squares** (SS) measures variation.
-- The **between-groups** SS measures how far the group means are from the overall mean. The course's WeBWorK calls it SSF, for factor.
+- The **between-groups** SS measures how far the group means are from the overall mean. The lectures call it SSTr, for treatment. WeBWorK and R label the same row Factor, Between or Group.
 - The **within-groups** SS measures the spread inside each group. It is called SSE, for error.
+- The **total** SS, called SST, measures how far every value is from the overall mean. It is the sum of the other two.
 - A **mean square** (MS) is a sum of squares divided by its degrees of freedom.
 
 **Steps.**
@@ -1249,12 +1268,12 @@ The model assumes three things.
 1. Find each group's mean and the overall mean of all the data.
 2. Between-groups SS: for each group, take the group mean minus the overall mean, square it and multiply by the group's size. Add these up.
 3. Within-groups SS: for each group, multiply its sample variance by its size minus 1. Add these up.
-4. Degrees of freedom: $$k - 1$$ between groups and $$N - k$$ within groups.
+4. Degrees of freedom: $$k - 1$$ between groups and $$n - k$$ within groups.
 5. Divide each SS by its df to get the mean squares.
 6. $$F$$ is the between-groups mean square divided by the within-groups mean square.
-7. Compare $$F$$ with the F table value for $$k - 1$$ and $$N - k$$ degrees of freedom. A larger $$F$$ means reject $$H_0$$.
+7. Compare $$F$$ with the F table value for $$k - 1$$ and $$n - k$$ degrees of freedom. A larger $$F$$ means reject $$H_0$$.
 
-**Example.** Three groups have three values each, so $$k = 3$$ and $$N = 9$$.
+**Example.** Three groups have three values each, so $$k = 3$$ and $$n = 9$$.
 
 | Group | Values | Mean | Variance |
 |---|---|---|---|
@@ -1283,18 +1302,42 @@ The finished table:
 
 $$
 \begin{aligned}
-SSF &= \sum n_i(\bar{x}_i - \bar{x})^2 \\
-SSE &= \sum (n_i - 1)s_i^2 \\
-SST &= SSF + SSE \\
-MSF &= \frac{SSF}{k - 1} \\
-MSE &= \frac{SSE}{N - k} \\
-F &= \frac{MSF}{MSE}
+\text{SSTr} &= \sum n_i(\bar{x}_i - \bar{x})^2 \\
+\text{SSE} &= \sum (n_i - 1)s_i^2 \\
+\text{SST} &= \text{SSTr} + \text{SSE} \\
+\text{MSTr} &= \frac{\text{SSTr}}{k - 1} \\
+\text{MSE} &= \frac{\text{SSE}}{n - k} \\
+F &= \frac{\text{MSTr}}{\text{MSE}}
 \end{aligned}
 $$
 
 - The total row adds up: the SS column and the df column each sum to the total. Use this to fill in a missing number.
 - MSE is the estimate of the common variance inside the groups. It is the pooled variance for $$k$$ groups.
 - The F test is always upper-tail. Only a large $$F$$ is evidence against $$H_0$$.
+- When the means are equal, the two mean squares estimate the same variance, so $$F$$ is near 1.
+- The F table gives values for a few tail areas only. If your $$F$$ is beyond the value for 0.001, write "the p-value is below 0.001".
+
+Some questions give group totals in place of group means. Then use the shortcut forms.
+
+| The question gives | SSTr | SSE |
+|---|---|---|
+| Group means and standard deviations | The formula above. | The formula above. |
+| Group totals and the sum of all the squared values | See below. | SST minus SSTr. |
+| Two of SST, SSTr and SSE | Add or subtract. | Add or subtract. |
+
+Here $$T_i$$ is the total of group $$i$$ and $$T$$ is the total of all the values. The lectures write these as $$y_{i\cdot}$$ and $$y_{\cdot\cdot}$$.
+
+$$
+\begin{aligned}
+\text{SST} &= \sum y^2 - \frac{T^2}{n} \\
+\text{SSTr} &= \sum \frac{T_i^2}{n_i} - \frac{T^2}{n}
+\end{aligned}
+$$
+
+- Check with the example. The totals are 6, 12 and 18, so $$T = 36$$ and $$\frac{T^2}{n} = \frac{1296}{9} = 144$$.
+- The squared values add to 174, so SST is $$174 - 144 = 30$$.
+- SSTr is $$\frac{36}{3} + \frac{144}{3} + \frac{324}{3} - 144 = 24$$.
+- SSE is $$30 - 24 = 6$$. These match the table.
 
 **Trap.** Rejecting $$H_0$$ says at least one mean is different. It does not say that all the means are different, and it does not say which one.
 
@@ -1321,7 +1364,29 @@ Residuals    6      6       1
 - Here the p-value is 0.008, which is below 0.05, so reject $$H_0$$.
 - The residual mean square, 1, is the estimate of the common variance.
 
+- R makes this table with `aov()` or with `lm()`. The final has no R coding, so you only need to read the output.
+
 **Trap.** R does not print the total row. Add the two rows yourself if the question needs the total.
+
+### After ANOVA rejects: which groups differ
+
+**When to use it.** ANOVA rejected $$H_0$$, and the question asks which groups are different. The instructor's suggested problems skip this topic, so know the idea only.
+
+- ANOVA says that at least one mean differs. It does not say which.
+- **Multiple comparisons** means testing the groups two at a time after ANOVA rejects.
+- Each pair is compared with a t test. It uses MSE as the pooled variance.
+- Running many tests raises the chance of at least one Type I error.
+- The **Bonferroni correction** fixes this. Run each test at $$\frac{\alpha}{h}$$, where $$h$$ is the number of pairs.
+
+**Example.** With 4 groups there are $$\frac{4 \times 3}{2} = 6$$ pairs. For an overall level of 0.05, each test uses $$\frac{0.05}{6} = 0.0083$$.
+
+**Formula.**
+
+$$
+h = \frac{k(k - 1)}{2}
+$$
+
+**Trap.** Do not run plain t tests at 0.05 on every pair. With 6 tests the chance of at least one false rejection is much more than 5%.
 
 ## Chapter 11 · Scatter plots, correlation and regression
 
@@ -1578,7 +1643,7 @@ Find the row that matches the question. Then go to that method's section above.
 |---|---|---|
 | One sample, and a claim about its mean | One-sample test or interval | Z, or t with $$n - 1$$ |
 | Two independent groups | Comparing two means | t with $$n_1 + n_2 - 2$$ |
-| Three or more independent groups | One-way ANOVA | F with $$k - 1$$ and $$N - k$$ |
+| Three or more independent groups | One-way ANOVA | F with $$k - 1$$ and $$n - k$$ |
 | Two numbers measured on each item, $$x$$ and $$y$$ | Regression | t for the slope with $$n - 2$$ |
 
 ### Pairs that get swapped
