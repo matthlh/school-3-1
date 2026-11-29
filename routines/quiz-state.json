@@ -398,6 +398,15 @@
     [
      "2026-09-17",
      "X"
+    ],
+    [
+     "2026-11-28",
+     "~",
+     {
+      "conf": 2,
+      "event_id": "f1d67be0f798ca22",
+      "session_id": "web-821cfce4a38a3e0f"
+     }
     ]
    ]
   },
@@ -3711,6 +3720,21 @@
      "X"
     ]
    ]
+  },
+  {
+   "id": "web-821cfce4a38a3e0f",
+   "date": "2026-11-28",
+   "mode": "web",
+   "n": 1,
+   "note": "",
+   "results": [
+    [
+     1,
+     "23ab1ecf",
+     "PHIL385",
+     "~"
+    ]
+   ]
   }
  ],
  "topic_baselines": {
@@ -3749,6 +3773,12 @@
    "grade": "",
    "streak": 0,
    "next": "2026-11-17"
+  },
+  "PHIL385|Pseudonymity and the 18 discourses (perspectives ≠ his views · own-name discourses)": {
+   "last": "2026-09-19",
+   "grade": "X",
+   "streak": 0,
+   "next": "2026-09-18"
   }
  }
 }
