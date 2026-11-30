@@ -21,11 +21,11 @@
 | WeBWorK 4 | Opened Tue Oct 6; due **Thu Oct 15, 23:59** (read off WeBWorK on Oct 6) | Done: 6/6 problems at 100%, verified 2026-10-15 |
 | WeBWorK 5 | Opened Tue Oct 13; due **Thu Oct 22, 23:59** (read off WeBWorK 2026-10-15) | 8 problems, 21 points, banked 2026-10-15 |
 | WeBWorK 5–10 | Open Tue Oct 13 · Oct 20 · Nov 3 · Nov 17 · Nov 24 · Dec 1 (from WeBWorK). Sets 1 and 2 closed seven days after opening and sets 3 and 4 nine days after (the Canvas calendar now shows set 5 due Thu Oct 22, the same pattern), so each due date is confirmed inside WeBWorK on its open day | |
-| Pre-lab quizzes, Labs 2–8 | Fri Oct 9 · Oct 16 · Oct 23 · Nov 13 · Nov 27 · Dec 4 · Dec 11, 23:59 | 4 · 2 · 4 · 4 · 4 · 3 · 5 |
+| Pre-lab quizzes, Labs 2–8 | Fri Oct 9 · Oct 16 · Oct 23 · Nov 6 · Nov 20 · Nov 27 · Dec 4, 23:59 | 4 · 2 · 4 · 4 · 4 · 3 · 5 |
 | In-lab quiz + follow-up (L1K) | In every Friday lab, about a 20-minute window. No lab in week 8 (Oct 26–30), per the syllabus schedule | 3 + 3 per lab |
 | Post-lab survey | Deleted from Canvas (seen 2026-11-17); nothing to submit | 0 |
 | Written Assignment 1 | **Sat Oct 24** (confirmed 2026-09-11; ignore the Oct 31 Canvas calendar entry) | 52 |
-| Written Assignment 2 | Wed Dec 2 | 40 |
+| Written Assignment 2 | Fri Dec 4, 23:59 (extended from Wed Dec 2 on Nov 30) | 40 |
 | Midterm | **Fri Oct 30, 08:00–08:50**, regular classroom (confirmed 2026-09-11; ignore the Nov 4 Canvas entry) | 29 |
 | Labs 1–8 | in lab | 10 each |
 | Final | **Mon Dec 14, 15:30–18:00**, OSB1 A, 2.5 hours, closed book | 84 |
