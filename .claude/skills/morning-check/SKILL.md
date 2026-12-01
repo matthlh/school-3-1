@@ -58,8 +58,8 @@ Prints Today (with project/area/due/tags), Inbox count, Upcoming ≤14 days, ope
 
 #### 1b. Daily plan — the Today list IS the plan (Matt, 2026-09-11)
 Matt has ~6 h of work time a day outside class. Flexible work is ordered **Career > School > Personal > other**
-(Matt, 2026-11-19), in both daily and weekly plans, except that school work due within 2 days (`URGENT_SCHOOL_DAYS`)
-goes before Career; overdue school catch-up ranks with the rest of School. No hours are reserved. Preserve fixed external events
+(Matt, 2026-11-19), in both daily and weekly plans, except that school or Personal work due within 2 days (`URGENT_DAYS`; Personal
+since 2026-12-01, a daily habit never counts) goes before Career; overdue catch-up ranks with the rest of its area. No hours are reserved. Preserve fixed external events
 on the calendar; an urgent Career alert does not change this work order. Every to-do carries two tags: an **estimate**
 (`15m` `30m` `1h` `2h` `3h`, or `event` for a fixed slot that costs no planning time) and a
 **priority** (`P1` must — deadline- or grade-bound · `P2` should this week · `P3` whenever).
@@ -86,7 +86,7 @@ schedule in `PHIL_READINGS`, from a week before the reading's first class (`Read
 the title; `Log PHIL385 reading: <title>` 15m P1, due the last class; both are completed once
 `courses/PHIL385/readings/<slug>.md` exists, and one still open 21 days after the last class is cancelled)
 — then (2) scores every candidate within its area (deadline urgency → P-tag → was already planned → rollover count),
-(3) keeps fixed events and fills the budget with school work due within 2 days, then Career, the rest of School, Personal, then other, with a 1.5 h cap on P3 filler,
+(3) keeps fixed events and fills the budget with school and Personal work due within 2 days, then Career, the rest of School, the rest of Personal, then other, with a 1.5 h cap on P3 filler,
 (4) gives the plan a clock
 (below), and (5) applies it: picked items are scheduled Today, anything that was in Today and
 lost is scheduled Tomorrow (counted as a rollover in `routines/plan-state.json`, which bumps it
@@ -433,7 +433,7 @@ applying is a separate session he starts himself.
    the alumni filter. If the emails are thin, the fix is his LinkedIn notification settings (messages and
    connections by email on), not browsing the site.
 5. **Career > School > Personal > other** (Matt, 2026-11-19, replacing the Nov 6 School-first order), except that
-   school work due within 2 days goes before Career. A booked external event keeps its calendar slot; report a conflict
+   school or Personal work due within 2 days goes before Career. A booked external event keeps its calendar slot; report a conflict
    instead of moving or cancelling it. Interviews, assessments and offers retain their first-line alert and push.
 6. **Applying is allowed without asking, with one hold** (Matt, 2026-10-09). Companies worth applying to that turn
    up in the Substack newsletters, in email or in his LinkedIn notes are applied to straight away in a Career

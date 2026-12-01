@@ -3,7 +3,8 @@
 Matt is a UBC CS student, Term 3-1 (Sep–Dec 2026). Goal: highest grades per hour spent.
 **Time efficiency is a hard constraint. Priority is Career > School > Personal > other** (Matt, 2026-11-19, replacing
 the 2026-11-06 School-first order), with one exception: school work due within 2 days (today, tomorrow or the day
-after, exam prep steps included) still goes before Career. Overdue school catch-up ranks with the rest of School.
+after, exam prep steps included) still goes before Career, and so does a Personal to-do due within 2 days (Matt,
+2026-12-01, after Groceries lost every day; a daily habit never counts). Overdue catch-up ranks with the rest of its area.
 Apply that order to flexible work in both daily and weekly plans (`area_rank` in `things_plan.py`), with no reserved hours.
 Keep fixed external events on the calendar; do not cancel or move them to resolve a planning conflict.
 An interview, assessment or offer still gets the first alert line and a push notification (morning-check SKILL §4b);

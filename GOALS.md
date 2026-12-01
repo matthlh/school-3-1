@@ -7,7 +7,8 @@ The four goals below are in priority order. Use them to decide what to work on t
 Matt set the priority on Nov 19, replacing the Nov 6 order. For flexible work in daily and weekly plans, put Career first, School second, Personal third and other work last.
 
 - School work due within 2 days, exam prep steps included, still goes before Career.
-- Overdue school catch-up ranks with the rest of School.
+- A Personal to-do due within 2 days, such as the weekly groceries, goes before Career too (Dec 1). A daily habit does not.
+- Overdue catch-up ranks with the rest of its area.
 - The plan reserves no hours for either.
 
 Keep fixed external events in their calendar slots. Flag any conflict for Matt instead of moving or cancelling an event.

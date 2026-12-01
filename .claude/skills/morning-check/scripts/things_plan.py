@@ -50,8 +50,9 @@ Steps:
      one week ahead; `--seed` pre-creates the term's ASIA 250 watch+quiz to-dos.
   3. Candidates: when ≤ today, OR undated in Anytime, OR deadline ≤ today+PULL_IN_DAYS (a future
      when-date he set by hand is respected otherwise).
-  4. Keep fixed events, then fill school work due within URGENT_SCHOOL_DAYS → Career → other School →
-     Personal → other (Matt, 2026-11-19, replacing the 2026-11-06 School-first order).
+  4. Keep fixed events, then fill school and Personal work due within URGENT_DAYS → Career → other School →
+     other Personal → other (Matt, 2026-11-19, replacing the 2026-11-06 School-first order; Personal joined the
+     urgent group on 2026-12-01, after Groceries lost every day to Career and School).
      Within each group use deadline urgency → P-tag → was-planned → rollovers. Habits compete in
      their group; a missed habit is cancelled next time rather than rolled. No Career hours are reserved.
      P3 items are capped at P3_CAP_H so the day isn't padded with fluff.
@@ -407,18 +408,22 @@ def exams_on(d):
     return [k for k in term.key_dates() if k.kind == "exam" and k.date == d]
 
 RANK_DAY = dt.date.today()   # main() sets it to the planned day
-URGENT_SCHOOL_DAYS = 2        # school work due from RANK_DAY to RANK_DAY + this still goes before Career
+URGENT_DAYS = 2               # school or Personal work due from RANK_DAY to RANK_DAY + this still goes before Career
 
 def is_school(t):
     """Project membership also identifies school items without an area."""
     return t.area in ("UBC", "School") or t.project in PROJECT_OF.values()
 
 def area_rank(t):
-    """Career first (Matt, 2026-11-19), except school work due within URGENT_SCHOOL_DAYS:
-    urgent School, Career, other School, Personal, other. Overdue school work ranks as other School."""
+    """Career first (Matt, 2026-11-19), except school and Personal work due within URGENT_DAYS (Personal: Matt,
+    2026-12-01): urgent School and Personal, Career, other School, other Personal, other. Overdue work ranks with the
+    rest of its area. A habit's deadline is only its day stamp, so a Personal habit is never urgent."""
+    urgent = bool(t.due) and RANK_DAY <= t.due <= RANK_DAY + dt.timedelta(days=URGENT_DAYS)
     if is_school(t):
-        return 0 if t.due and RANK_DAY <= t.due <= RANK_DAY + dt.timedelta(days=URGENT_SCHOOL_DAYS) else 2
-    return {"Career": 1, "Personal": 3}.get(t.area, 4)
+        return 0 if urgent else 2
+    if t.area == "Personal":
+        return 0 if urgent and not t.is_habit else 3
+    return 1 if t.area == "Career" else 4
 
 def task_order(t):
     """Area order, then daily urgency; shared by daily selection and printed plans."""

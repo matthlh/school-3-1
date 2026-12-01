@@ -37,7 +37,7 @@ class PlannerTests(unittest.TestCase):
             self.addCleanup(mock.stop)
 
     def test_school_due_within_two_days_uses_full_six_hours_before_career(self):
-        due = DAY + dt.timedelta(days=planner.URGENT_SCHOOL_DAYS)
+        due = DAY + dt.timedelta(days=planner.URGENT_DAYS)
         school = [todo("School A", estimate="3h", due=due), todo("School B", estimate="3h", due=due)]
         career = todo("Career deadline", area="Career", due=DAY)
         selected, rolled, warnings, _ = planner.plan(DAY, 6, [career, *school], {})
@@ -47,7 +47,7 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(planner.budget_for(DAY, {}), 6)
 
     def test_career_goes_before_school_due_later(self):
-        later = todo("School later", estimate="3h", due=DAY + dt.timedelta(days=planner.URGENT_SCHOOL_DAYS + 1))
+        later = todo("School later", estimate="3h", due=DAY + dt.timedelta(days=planner.URGENT_DAYS + 1))
         undated = todo("School undated", estimate="3h")
         career = todo("Career", area="Career", estimate="3h")
         selected, rolled, *_ = planner.plan(DAY, 6, [later, undated, career], {})
@@ -56,7 +56,7 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(len(rolled), 1)
 
     def test_area_order_overrides_priority_and_deadline(self):
-        items = [todo("Other", area="Other", due=DAY), todo("Personal", area="Personal", due=DAY),
+        items = [todo("Other", area="Other", due=DAY), todo("Personal", area="Personal", due=DAY + dt.timedelta(days=3)),
                  todo("Career", area="Career", priority="P2"), todo("School", due=DAY),
                  todo("Overdue school", due=DAY - dt.timedelta(days=1)),
                  todo("Urgent school", priority="P3", due=DAY + dt.timedelta(days=2))]
@@ -65,6 +65,17 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual([t.name for t in selected], order)
         rows = planner.plan_rows(selected, DAY, 540)
         self.assertEqual([row[0].name for row in rows], order)
+
+    def test_personal_due_within_two_days_goes_before_career(self):
+        groceries = todo("Groceries", area="Personal", priority="P2", due=DAY + dt.timedelta(days=1))
+        overdue = todo("Overdue errand", area="Personal", due=DAY - dt.timedelta(days=1))
+        career = todo("Career", area="Career", estimate="3h")
+        school = todo("School", estimate="3h")
+        selected, rolled, *_ = planner.plan(DAY, 4, [career, school, overdue, groceries], {})
+        self.assertEqual(selected, [groceries, career])
+        self.assertEqual(set(rolled), {school, overdue})
+        habit = todo(planner.HABITS[0][0] + " (Nov 6)", area="Personal", estimate="15m", due=DAY)
+        self.assertEqual(planner.area_rank(habit), 3)
 
     def test_course_project_counts_as_school_without_area(self):
         t = todo("Course task", area="", project="STAT 251")
