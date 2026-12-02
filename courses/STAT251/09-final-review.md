@@ -1370,6 +1370,9 @@ Residuals    6      6       1
 
 ### After ANOVA rejects: which groups differ
 
+- The instructor said in class on Nov 30, twice, that no exam question will ask about multiple comparisons. Know that it exists and skip the details.
+- In an unbalanced ANOVA (groups of different sizes, as in WeBWorK 9), the grand mean weights each group mean by its group size. It is not the plain average of the group means.
+
 **When to use it.** ANOVA rejected $$H_0$$, and the question asks which groups are different. The instructor's suggested problems skip this topic, so know the idea only.
 
 - ANOVA says that at least one mean differs. It does not say which.
@@ -1425,13 +1428,23 @@ Describe a scatter plot by four things.
 | Strength | Strong (points close to a line) or weak (points spread out). |
 | Unusual points | Any point far from the rest. |
 
-- The **correlation**, $$r$$, is a number that measures the direction and strength of a linear relationship.
+- The **covariance** measures how the two variables move together. It is positive when high $$x$$ goes with high $$y$$, and negative when high $$x$$ goes with low $$y$$.
+- The **correlation**, $$r$$, is the covariance divided by both standard deviations. It measures the direction and strength of a linear relationship.
+
+**Steps.**
+
+1. Covariance: divide $$S_{xy}$$ by $$n - 1$$. If the question gives $$\sum xy$$ and the means, use $$\sum xy - n\bar{x}\bar{y}$$ in place of $$S_{xy}$$.
+2. Standard deviations: $$s_x$$ and $$s_y$$, as in Chapter 1.
+3. Correlation: divide the covariance by $$s_x$$ times $$s_y$$.
 
 **Example.** For the five students:
 
+- Covariance: $$\frac{6}{4} = 1.5$$.
+- Standard deviations: $$s_x = \sqrt{\frac{10}{4}} = 1.581$$ and $$s_y = \sqrt{\frac{6}{4}} = 1.225$$.
+
 $$
 \begin{aligned}
-r &= \frac{6}{\sqrt{10 \times 6}} \\
+r &= \frac{1.5}{1.581 \times 1.225} \\
 &= 0.775
 \end{aligned}
 $$
@@ -1441,7 +1454,12 @@ $$
 **Formula.**
 
 $$
-r = \frac{S_{xy}}{\sqrt{S_{xx}\,S_{yy}}}
+\begin{aligned}
+\operatorname{cov}(x, y) &= \frac{S_{xy}}{n - 1} \\
+&= \frac{\sum xy - n\bar{x}\bar{y}}{n - 1} \\
+r &= \frac{\operatorname{cov}(x, y)}{s_x s_y} \\
+&= \frac{S_{xy}}{\sqrt{S_{xx}\,S_{yy}}}
+\end{aligned}
 $$
 
 | Fact about $$r$$ | Meaning |
@@ -1452,8 +1470,14 @@ $$
 | It has no units. | Changing units, such as cm to m, does not change it. |
 | It is the same if $$x$$ and $$y$$ are swapped. | It does not care which variable is the response. |
 | It is pulled by outliers. | One unusual point can change it a lot. |
+| Both variables must be numbers. | There is no correlation between categories. |
+
+- The covariance does have units, the units of $$x$$ times the units of $$y$$. So its size alone says nothing about strength. Use $$r$$ for that.
 
 **Trap.** A strong correlation does not show that $$x$$ causes $$y$$.
+
+- A **lurking variable** is a third variable, usually not measured, that drives both. Example: fires with more firefighters have more damage, because a bigger fire brings both.
+- Only a well-designed experiment can show causation. An observational study cannot.
 
 ### Fitting the least squares line
 

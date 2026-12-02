@@ -1,6 +1,6 @@
 # STAT 251 — Lec 30 (Fri Nov 27) — Ch 10: one-way ANOVA, from the hypotheses to the F test and the ANOVA table
 
-This page is built from the deck `Lecture_31_Chapter_10_ANOVA_CanvasPost.pdf` (30 slides); the recording was not read for this page. Canvas numbers this class Lecture 31. Slides 8, 10 and 16 to 18 are pictures in the deck. This lecture has no worked numbers; the [lec 31 page](_31-ch10-anova-examples-multiple-comparisons.md) works two full examples. The [question bank](../02-questions.md) lists this lecture under "Lec 30".
+This page is built from the deck `Lecture_31_Chapter_10_ANOVA_CanvasPost.pdf` (30 slides); the recording was not read for this page. Canvas numbers this class Lecture 31. Slides 8, 10 and 16 to 18 are pictures in the deck. This lecture has no worked numbers; the [lec 31 page](31-ch10-anova-examples-multiple-comparisons.md) works two full examples. The [question bank](../02-questions.md) lists this lecture under "Lec 30".
 
 ## What ANOVA is for (slides 3 to 6)
 

@@ -1141,7 +1141,7 @@ The steps for building one:
 
 ## 12. From a data model to a specification
 
-This section comes from lecture 19 (Thu Nov 19). Its lecture page is not written yet, so this is a short version made from the deck.
+This section comes from [lecture 19](lectures/19-specification-validation.md).
 
 **In plain words.** A data model says what information exists. A specification says exactly what the system does to that information. You get one from the other by taking a scenario and writing each of its lines as a check.
 
@@ -1216,7 +1216,7 @@ it("books a visit", () => {
 
 ## 13. Non-functional requirements
 
-This section comes from lecture 20 (Tue Nov 24). Its lecture page is not written yet, so this is a short version made from the deck.
+This section comes from [lecture 20](lectures/20-non-functional-requirements.md).
 
 ### Function and quality
 
@@ -1303,7 +1303,7 @@ it("a booked visit survives a restart", async () => {
 
 ## 14. Designing for qualities
 
-This section comes from lecture 21 (Thu Nov 26). Its lecture page is not written yet, so this is a short version made from the deck.
+This section comes from [lecture 21](lectures/21-architecture.md).
 
 **In plain words.** A non-functional requirement is a reason to shape the design a certain way. You have seen this already: testability led to passing dependencies in, and extensibility led to refactoring and patterns.
 
@@ -1382,6 +1382,45 @@ class CachedStore implements VisitStore {
 - Whether two qualities conflict depends on the designs you have thought of. Look for another option before saying it cannot be done.
 - Some qualities help each other. Faster responses also make the system easier to use.
 - When two qualities do conflict, the stakeholder decides. Your job is to say clearly what each option gives up.
+- **Trap.** The 202 design's pending list lost on a restart has no fix in the deck. A good answer moves that state to disk before answering 202 and restarts pending jobs on start-up, then says it makes the answer slower.
+
+## 15. Software process
+
+This section comes from [lecture 22](lectures/22-modern-software-collaboration-ai.md). Its deck link served the lecture 21 deck, so this section comes from the reader's Process chapter. Check it once the real deck is posted.
+
+**In plain words.** A process says who does what and when. It keeps every stakeholder aware of what is asked of them.
+
+### Waterfall and spiral
+
+| Process | How it runs | Weakness |
+|---|---|---|
+| **Waterfall** | One phase after another. Each phase needs sign-off before the next starts. | Going back is resisted, so requirements are fixed early. Nothing can be checked until the end. |
+| **Spiral** | Repeats planning, risk analysis, engineering and evaluation on every turn. | Risk analysis is heavy, and a turn often takes over a year, so feedback is slow. |
+
+- **Trap.** A client who does not know what they want yet is the case against waterfall.
+
+### Agile
+
+- The manifesto prefers four things.
+    1. Individuals and interactions over processes and tools.
+    2. Working software over comprehensive documentation.
+    3. Customer collaboration over contract negotiation.
+    4. Responding to change over following a plan.
+- **XP** keeps the system always buildable. Its five principles are communication, simplicity, feedback, courage and respect.
+- **TDD** has four steps: add a test, see it fail, write just enough code to pass, refactor. Lecture 5 calls it red, green, refactor.
+
+### Scrum and Kanban
+
+| | Scrum | Kanban |
+|---|---|---|
+| Rhythm | Fixed sprints of one to three weeks. | Continuous flow, no sprints. |
+| Ships | At the end of each sprint. | As soon as an item reaches done. |
+| Controls work by | The sprint backlog chosen at planning. | WiP limits on the doing and review columns. |
+
+- Scrum roles: the **product owner** ranks features, the **scrum lead** runs the process and clears blockers, and the **team** is 5 to 9 people.
+- Scrum meetings: sprint planning, a daily standup, the sprint review and the retrospective.
+- The **product backlog** is everything left to build. The **sprint backlog** is what this sprint will build.
+- **Trap.** The scrum lead is not the team's manager.
 
 ## Look-alikes
 
@@ -1433,9 +1472,10 @@ class CachedStore implements VisitStore {
 | OCP and API design | OCP: new behaviour goes in a new class. | API design: the insides change freely and the surface rarely. |
 | REST and API design | REST is judged by the four constraints. | Any API is judged by the four principles and by change severity. |
 | Test levels | Lecture 11 asks which level should catch a given bug. | Lecture 12 asks what each level costs and how many of each to write. |
+| Scenario and NFR scenario | A scenario says what the system does in one situation. | An NFR scenario puts a broken assumption, such as a restart, into the When to test how well it does it. |
+| Static and dynamic view | Static: modules joined by dependencies, such as imports. | Dynamic: running components joined by connectors, such as a call at run time. |
 
 ## Not on this page yet
 
-- Lecture 22 (Tue Dec 1), Modern Software Collaboration and AI, has not been held yet.
+- Lecture 22 (Tue Dec 1), Modern Software Collaboration and AI, has no deck yet. Section 15 comes from the reader and may not match what was taught.
 - Lecture 23 (Thu Dec 3), Course Review, has not been held yet.
-- Sections 12 to 14 were written from the decks alone. Check them against the lecture pages once those are written.

@@ -4,7 +4,7 @@ This page was prepared before class from the deck `Lecture_32_Chapter_10_ANOVA_C
 
 ## Recap (slides 3 to 9)
 
-- Slides 3 to 9 repeat the sums of squares, degrees of freedom, mean squares, F test, ANOVA table and model equation from the [lec 30 page](_30-ch10-one-way-anova.md).
+- Slides 3 to 9 repeat the sums of squares, degrees of freedom, mean squares, F test, ANOVA table and model equation from the [lec 30 page](30-ch10-one-way-anova.md).
 - The whole method in five lines:
   - $$\text{SST} = \text{SSTr} + \text{SSE}$$, with degrees of freedom $$n - 1 = (k - 1) + (n - k)$$.
   - $$\text{MSTr} = \frac{\text{SSTr}}{k - 1}$$ and $$\text{MSE} = \frac{\text{SSE}}{n - k}$$.

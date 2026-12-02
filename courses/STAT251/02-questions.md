@@ -5274,6 +5274,93 @@ R names the treatment row after the factor and calls the error row Residuals. Th
 
 Both forms in (b) subtract the same correction term, the grand total squared over $$n$$. The two worked examples in the lecture use one route each.
 
+## Lec 32 — Ch 11 and 2: scatter plots, covariance and correlation (prepared 2026-12-02 from the deck, before the recording was posted; Canvas calls it Lecture 33; numbers changed)
+
+### Q: For each pair, name the explanatory variable and the response variable: (a) the amount of fertilizer put on a field and the crop yield, (b) a driver's blood alcohol level and the number of drinks they had, (c) the hours a phone's screen is on and the battery used.
+**Topic:** 8a Scatter plots, explanatory and response variables, and correlation versus causation  **Lec:** 32  **Type:** apply  **Id:** 330b7691
+**A:** Parts:
+1. (a) Fertilizer is explanatory and crop yield is the response.
+2. (b) The number of drinks is explanatory and blood alcohol level is the response.
+3. (c) Screen-on hours is explanatory and battery used is the response.
+
+The explanatory variable $$x$$ is the one fixed or chosen, and the response $$Y$$ is the one that is random for a given $$x$$. Ask which one could explain the other. The explanatory variable goes on the horizontal axis of the scatter plot.
+
+### Q: Would you expect a positive association, a negative association or none between: (a) the age of a laptop and its resale price, (b) the age of a bicycle and the total distance it has been ridden, (c) a student's shoe size and their exam score?
+**Topic:** 8a Scatter plots, explanatory and response variables, and correlation versus causation  **Lec:** 32  **Type:** apply  **Id:** 828b369e
+**A:** Parts:
+1. (a) Negative: older laptops sell for less.
+2. (b) Positive: older bikes have usually been ridden further.
+3. (c) None: shoe size has nothing to do with exam scores.
+
+The deck's version used a car's age against its odometer mileage (positive) and against its resale value (negative). Positive means high values go with high values; negative means high values of one go with low values of the other.
+
+### Q: Name the four features you describe when you read a scatter plot.
+**Topic:** 8a Scatter plots, explanatory and response variables, and correlation versus causation  **Lec:** 32  **Type:** recall  **Id:** af685b38
+**A:** Parts:
+1. Direction: positive, negative or none.
+2. Form: linear, curved or no clear form.
+3. Strength: strong, weak or none.
+4. Outliers: points far from the pattern.
+
+A strong curved pattern can have a correlation near 0, which is why form is read from the plot and not from $$r$$.
+
+### Q: A sample of $$n = 5$$ pairs has $$\bar{x} = 4$$, $$\bar{y} = 10$$, $$\sum x_i y_i = 216$$, $$s_x = 2$$ and $$s_y = 3$$. Find the sample covariance and the correlation coefficient.
+**Topic:** 8b–c Sample covariance and correlation  **Lec:** 32  **Type:** apply  **Id:** 4490ae32
+**A:** Key:
+1. Covariance by the shortcut: $$\frac{216 - 5 \times 4 \times 10}{5 - 1} = \frac{16}{4} = 4$$.
+2. Correlation: $$r = \frac{4}{2 \times 3} = 0.667$$.
+
+$$
+\begin{aligned}
+\operatorname{cov}(x, y) &= \frac{\sum x_i y_i - n\bar{x}\bar{y}}{n - 1} \\
+r &= \frac{\operatorname{cov}(x, y)}{s_x s_y}
+\end{aligned}
+$$
+
+A correlation of 0.667 is a moderately strong positive linear association. Forgetting to subtract $$n\bar{x}\bar{y}$$ gives a covariance of 54 and an impossible $$r$$ of 9, which is a sign of the slip.
+
+### Q: Heights are recorded in centimetres and weights in kilograms, and $$\operatorname{cov}(x, y) = 120$$ with $$r = 0.62$$. The heights are converted to metres. What happens to (a) the covariance and (b) the correlation, and why?
+**Topic:** 8b–c Sample covariance and correlation  **Lec:** 32  **Type:** apply  **Id:** 5b52f41c
+**A:** Parts:
+1. (a) The covariance is divided by 100, to 1.2, because it carries the units of $$x$$ times $$y$$.
+2. (b) The correlation stays 0.62, because $$r$$ has no units.
+
+Dividing every $$x$$ by 100 divides each $$x_i - \bar{x}$$ by 100, so the covariance shrinks by 100. It also divides $$s_x$$ by 100, so in $$r = \frac{\operatorname{cov}}{s_x s_y}$$ the two cancel. This is why the size of a covariance says little about strength.
+
+### Q: True or false, and justify each: (a) swapping which variable is the response changes $$r$$; (b) one outlying point can change $$r$$ a lot; (c) $$r = 1.3$$ means a very strong positive relationship.
+**Topic:** 8b–c Sample covariance and correlation  **Lec:** 32  **Type:** apply  **Id:** fe604c0d
+**A:** Parts:
+1. (a) False: $$r$$ is the same whichever variable is the response.
+2. (b) True: $$r$$ is not resistant to outliers.
+3. (c) False: $$r$$ always lies between $$-1$$ and $$1$$, so 1.3 is an arithmetic error.
+
+The formula is symmetric in $$x$$ and $$y$$, which is why swapping them changes nothing. An outlier far from the pattern can pull $$r$$ toward 0 or create a correlation that the other points do not have.
+
+### Q: A scatter plot of crop yield against temperature forms a clear upside-down U: yield rises up to 25°C and falls after. The correlation is $$r = 0.03$$. A student concludes that temperature and yield are unrelated. Is the student right? Explain.
+**Topic:** 8b–c Sample covariance and correlation  **Lec:** 32  **Type:** critique  **Id:** 65915434
+**A:** Key:
+1. No: there is a strong relationship, but it is curved, not linear.
+2. $$r$$ measures only linear association, so it is near 0 for a U shape.
+
+The rising half gives positive products and the falling half negative ones, so they cancel in the covariance. Always look at the plot: correlation does not describe curved relationships, however strong they are.
+
+### Q: Over one summer, the daily number of ice creams sold at a beach and the daily number of swimmers rescued have a strong positive correlation. (a) Does selling ice cream cause more rescues? (b) Name a lurking variable that could explain the pattern. (c) What kind of study could show causation?
+**Topic:** 8a Scatter plots, explanatory and response variables, and correlation versus causation  **Lec:** 32  **Type:** apply  **Id:** 97ed4b0c
+**A:** Parts:
+1. (a) No: correlation does not show causation.
+2. (b) The temperature, or how busy the beach is: hot days bring more ice cream sales and more swimmers.
+3. (c) An appropriately designed experiment, not an observational study.
+
+A lurking variable is a usually unobserved variable that influences the association between the variables of interest. The deck's version: the number of firefighters at a fire and the damage cost are positively correlated because the intensity of the fire drives both.
+
+### Q: Two variables have a sample covariance of $$-85$$. (a) What does the sign tell you? (b) Can you conclude from the 85 alone that the association is strong? Why or why not?
+**Topic:** 8b–c Sample covariance and correlation  **Lec:** 32  **Type:** apply  **Id:** 8b864a41
+**A:** Parts:
+1. (a) A negative association: high values of one tend to go with low values of the other.
+2. (b) No: the size of a covariance depends on the units, so strength is judged by $$r = \frac{\operatorname{cov}}{s_x s_y}$$.
+
+Large positive covariance goes with a positive association, large negative with a negative one, and small with neither, but "large" only means something relative to $$s_x s_y$$.
+
 ## Long problems — need paper: steps only in a normal quiz, worked in full in the Friday set
 
 ### Q: Build the stem-and-leaf plot for the deck's example 80 85 75 90 62 50 55 65 75 82 70 25 92 57 63 72 81 95 41 69. Why does the procedure say to include empty stems, and what is the median?
@@ -6962,3 +7049,32 @@ $$
 $$
 
 Each total is squared and divided by its own sample size, which matters here because the third group is smaller.
+
+### Q: Five students report hours of sleep before an exam, $$x$$ = 2, 4, 6, 8, 10, and their scores out of 10, $$y$$ = 3, 5, 4, 9, 9. (a) Find the sample covariance. (b) Find $$s_x$$, $$s_y$$ and the correlation coefficient. (c) Describe the association.
+**Topic:** 8b–c Sample covariance and correlation  **Lec:** 32  **Type:** apply  **Id:** 736034fc
+**A:** Steps:
+1. (a) The means are $$\bar{x} = 6$$ and $$\bar{y} = 6$$.
+2. (a) The products $$(x_i - \bar{x})(y_i - \bar{y})$$ are 12, 2, 0, 6 and 12, which add to 32, so $$\operatorname{cov}(x, y) = \frac{32}{4} = 8$$.
+3. (b) $$s_x = \sqrt{\frac{40}{4}} = 3.162$$ and $$s_y = \sqrt{\frac{32}{4}} = 2.828$$.
+4. (b) $$r = \frac{8}{3.162 \times 2.828} = 0.894$$.
+5. (c) A strong positive linear association: more sleep goes with higher scores.
+
+| $$x$$ | $$y$$ | $$x - \bar{x}$$ | $$y - \bar{y}$$ | Product |
+|---|---|---|---|---|
+| 2 | 3 | $$-4$$ | $$-3$$ | 12 |
+| 4 | 5 | $$-2$$ | $$-1$$ | 2 |
+| 6 | 4 | 0 | $$-2$$ | 0 |
+| 8 | 9 | 2 | 3 | 6 |
+| 10 | 9 | 4 | 3 | 12 |
+
+The squared deviations add to 40 for $$x$$ and 32 for $$y$$. The shortcut checks the covariance: $$\sum x_i y_i = 212$$ and $$n\bar{x}\bar{y} = 180$$, so the covariance is $$\frac{212 - 180}{4} = 8$$.
+
+$$
+\begin{aligned}
+r &= \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{40 \times 32}} \\
+&= \frac{32}{35.78} \\
+&= 0.894
+\end{aligned}
+$$
+
+An observational study like this cannot show that sleep causes higher scores; a lurking variable such as how organised a student is could drive both.

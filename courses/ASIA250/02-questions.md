@@ -1662,3 +1662,114 @@ Slides 26 to 31. Vairocana's blue body grows to engulf the universe, so the sens
 2. Zen uses paradox, shouting and hitting to shock the mind open, so antinomian methods are not unique to tantra.
 
 False. Lecture 8 (slide 65) describes Zen antinomianism as masters breaking precepts to cause awakening, and lecture 9 (slides 10 to 15) says Zen agrees with tantra on shock methods, using koans and blows in the gap between two thoughts. The deck's own example is the instructor's 2013 koan practice in Korea.
+
+## Lec 11 — Dzogchen, the view from the top of Mount Meru (prepared 2026-12-02 from the deck and Germano's "Dzogchen")
+
+### Q: What is Dzogchen? Give the meaning of the name, the two traditions that hold it, and the two things its teachings are said to achieve.
+**Topic:** Dzogchen and Buddha nature: the luminous mind, embryo versus womb, and gradual versus sudden paths  **Lec:** 11  **Type:** recall  **Id:** 3b695deb
+**A:** Parts:
+1. "Great Perfection" in Tibetan.
+2. Bon and the Nyingma (Old School) of Tibetan Buddhism.
+3. Complete liberation from samsara in one life.
+4. The rainbow body (ja lu).
+
+The deck calls these the highest and most secret instructions in both traditions, and Bon and Nyingma claim the rainbow body is the ultimate solution to suffering. Germano adds that Dzogchen is also called Atiyoga and is the pinnacle of the Nyingma and Bon systems.
+
+### Q: What does the Aganna Sutta describe, and why does the lecture conclude that returning one's body to the primordial light probably has Bon origins?
+**Topic:** Dzogchen and Buddha nature: the luminous mind, embryo versus womb, and gradual versus sudden paths  **Lec:** 11  **Type:** apply  **Id:** d90cdafe
+**A:** Key:
+1. It describes devolution: beings of light from a higher heaven (the Abhassara Brahma world) come down, eat the tasty earth, grow gross bodies, lose their light and fall into genders and samsara.
+2. Luminous gods of the world of form are still not liberated, so in Buddhism light is not the goal; Bon, unlike Buddhism, has a cosmogony in which the world develops out of the creator's light.
+
+The Bon cosmogony is lecture 10's: Trigyal Khugpa condenses the five primordial lights into a luminous cosmic egg. The Aganna Sutta is a Theravada scripture, and it tells a fall, not a creation.
+
+### Q: Buddha nature is tathagatagarbha in Sanskrit. What do "tathagata" and "garbha" mean, and how do gradual and non-gradual traditions read "garbha" differently?
+**Topic:** Dzogchen and Buddha nature: the luminous mind, embryo versus womb, and gradual versus sudden paths  **Lec:** 11  **Type:** recall  **Id:** 3d700d85
+**A:** Parts:
+1. Tathagata means "thus come", an epithet of the Buddha whose mind dwells in emptiness (thusness).
+2. Garbha means both "embryo" and "womb".
+3. Gradual traditions such as Pure Land read it as embryo: the Buddha's luminous mind develops slowly.
+4. Non-gradual traditions (Zen, Tantra, Dzogchen) read it as womb: the nature of mind is already there and only has to be discovered.
+
+The lecture traces the idea back to Theravada, where the Buddha says "Luminous, monks, is the mind" (Anguttara Nikaya I.8), and luminosity is the bare awareness between two thoughts or two moments of "I". Mahayana develops that luminosity into Buddha nature.
+
+### Q: Gradualists and non-gradualists read the bodhisattva's virtues differently. (a) How does each read the Prince Sattva Jataka? (b) Which bird does the lecture use for becoming a Buddha in Dzogchen, and why that bird?
+**Topic:** Dzogchen and Buddha nature: the luminous mind, embryo versus womb, and gradual versus sudden paths  **Lec:** 11  **Type:** apply  **Id:** 176ba8b2
+**A:** Parts:
+1. (a) Gradualists: the bodhisattva is slowly developing the virtues of wisdom and generosity.
+2. (a) Non-gradualists: he practises these virtues because he has already discovered them within his awakened mind.
+3. (b) The mythical garuda, which comes out of its egg ready to fly, as one becomes a Buddha instantly on discovering the nature of one's mind, unlike the gradualist embryo that develops slowly.
+
+In the story Prince Sattva sees a starving tigress and her cubs and jumps off a cliff so his body feeds them, an abandonment of ego. For non-gradualists the perfections are innate qualities hidden by ignorance, not virtues built up over ages, so a teacher's direct introduction can end samsara at once; the deck compares it to flipping a light switch or waking from a dream. The deck sets the garuda beside the Buddha's birth in the Lalitavistara, where the newborn Siddhartha takes seven steps at once and declares his supremacy. Mahayana gradualists instead picture bodhisattvas developing virtues over eons, becoming Buddhas and creating Pure Lands after their parinirvana.
+
+### Q: The lecture names three ways of combining the gradual and the sudden. Describe the combination in (a) contemporary Chinese Buddhism, (b) the teaching of the Korean master Jinul, and (c) Tibetan Buddhism.
+**Topic:** Dzogchen and Buddha nature: the luminous mind, embryo versus womb, and gradual versus sudden paths  **Lec:** 11  **Type:** recall  **Id:** d8836bc3
+**A:** Parts:
+1. (a) Zen and Pure Land: monks and nuns chant "Hail Amitabha Buddha" most of the day, then sit with the koan "Who is it that chants Hail Amitabha Buddha?"
+2. (b) Jinul (1158 to 1210): sudden enlightenment through a koan, followed by gradual cultivation (chanting, work, helping others) until one dwells in awakened awareness all the time.
+3. (c) A gradual scholastic curriculum of Buddhist philosophy combined with non-gradual tantric initiations and pure-vision practice.
+
+Jinul was a Korean Seon (Zen) master. Pure vision means seeing the sights as the Pure Land, one's body as a deity, sounds as mantras and gestures as mudras.
+
+### Q: What is Mahamudra, which schools hold it as their ultimate teaching, and how does Dzogchen's method differ from Tantra's?
+**Topic:** Dzogchen practice: the three qualities of mind, rigpa, trekcho and thogal, the rainbow body and the four ways with the three poisons  **Lec:** 11  **Type:** apply  **Id:** e1a37ea1
+**A:** Key:
+1. Mahamudra ("great seal") is the ultimate teaching of the three Tibetan schools other than Nyingma.
+2. Its practitioners visualize deities all their lives and dissolve them into light at each sitting, so the world afterwards shows the empty, luminous quality of pure vision and samsara is "sealed" as a Pure Land.
+3. Dzogchen does not visualize the Pure Land, mandala or deities: it explains the three qualities of the nature of mind, without elaborate ritual, because they are already innate.
+
+Tantra and Dzogchen are alike in one way: a Dzogchen teacher may use Tantra's shock therapy to reveal the mind's nature. Germano notes that the relationship is ambiguous, since Dzogchen claims to transcend Tantra but borrows its concepts and practices.
+
+### Q: Name the three characteristics of the nature of mind that a Dzogchen teacher explains, with the image the lecture gives for each.
+**Topic:** Dzogchen practice: the three qualities of mind, rigpa, trekcho and thogal, the rainbow body and the four ways with the three poisons  **Lec:** 11  **Type:** recall  **Id:** 4584db6b
+**A:** Parts:
+1. Purity or spaciousness: like space, or the sky with clouds passing through it; it contains everything and is conditioned by nothing.
+2. Luminosity or clarity: like a mirror, in which good and bad appear clearly and at once but the mirror is never changed.
+3. Energy: like a crystal ball that seems to take on the colour of any surface; mind appears as thoughts and feelings but is pure light energy solidifying as the five elements and the mental constituents.
+
+Dzogchen equates these three with Buddha nature, and finding them in one's own mind is the goal of the direct introduction.
+
+### Q: According to Garab Dorje, what are the only three things a Dzogchen student needs to do?
+**Topic:** Dzogchen practice: the three qualities of mind, rigpa, trekcho and thogal, the rainbow body and the four ways with the three poisons  **Lec:** 11  **Type:** recall  **Id:** 887107d7
+**A:** Parts:
+1. Receive a direct introduction into the nature of mind from an accomplished master.
+2. Dispel all doubt that it is one's own innate potential.
+3. Continue in this state of knowing (vidya in Sanskrit, rigpa in Tibetan).
+
+Garab Dorje (7th century) came from Uddiyana, the Swat Valley, and may also be called Prahevajra. The song of vajra that ends Dzogchen practice is said to be composed in the language of Uddiyana.
+
+### Q: What do trekcho and thogal mean, and how does each relate to the rainbow body?
+**Topic:** Dzogchen practice: the three qualities of mind, rigpa, trekcho and thogal, the rainbow body and the four ways with the three poisons  **Lec:** 11  **Type:** recall  **Id:** 4a8e9498
+**A:** Parts:
+1. Trekcho, "cutting the tension": continuing in rigpa day and night, the foundation for every special practice; only a student who can do this receives the rainbow body teachings.
+2. Thogal, "surpassing the skull": the secret methods for realizing the rainbow body, returning the body to the five primordial lights.
+
+The known thogal-related practices are the five elements visualization (the letter A in a sphere of five lights) and the dark retreat, where the light-starved visual cortex fires on its own. The body of a rainbow-body practitioner is said to shrink at death and sometimes vanish within 7 days; the deck calls this a religious claim with no scientific data yet. Germano calls the two practices breakthrough (khregs chod), the older one, and direct transcendence (thod rgal), the newer one, systematized by Longchenpa (1308 to 1364) in the Seminal Heart.
+
+### Q: From Dzogchen's point of view, what does each of these do with the three poisons: (a) conservative Buddhism, (b) Mahayana, (c) Tantra, (d) Dzogchen?
+**Topic:** Dzogchen practice: the three qualities of mind, rigpa, trekcho and thogal, the rainbow body and the four ways with the three poisons  **Lec:** 11  **Type:** recall  **Id:** 899b3c57
+**A:** Parts:
+1. (a) Renunciation: it gives them up and removes them gradually with antidotes such as corpse meditation.
+2. (b) Transcendence: ignorance is overcome by discovering emptiness, and passion and anger are redirected into tools for leading beings to enlightenment.
+3. (c) Transformation: the poisons become the path as manifestations of the deity's mind.
+4. (d) Self-liberation: resting in its empty, luminous, spontaneous nature, the mind lets the poisons free themselves into those three qualities, like a snake uncoiling itself.
+
+The deck's point is that every tradition aims at discovering the nature of mind. Lecture 9's snake image is the same one: tantra as the coiled snake unwinding.
+
+### Q: What problem does the lecture say every non-gradual path faces, and how do Buddhism and dualist Hindu theology each answer it?
+**Topic:** Dzogchen practice: the three qualities of mind, rigpa, trekcho and thogal, the rainbow body and the four ways with the three poisons  **Lec:** 11  **Type:** apply  **Id:** 1f764a9e
+**A:** Key:
+1. If everything is enlightened from the start, how and why did beings get trapped in samsara?
+2. Buddhism: if you see yourself trapped you are dreaming and must wake up; the Buddha reportedly stayed silent on the question.
+3. Dualist Hindu theology: a benevolent God created the world, and suffering and karma educate the soul back to God through bhakti.
+
+The Shaiva Tantra, Advaita Vedanta and Bon answer is that divine consciousness freely manifests the world as countless individual minds, so samsara is an illusion. The deck says that still leaves open why anyone suffers, which the dualist answer handles better.
+
+### Q: Give the two reasons the lecture gives for Buddhism disappearing from India, with the century, and say where it survives.
+**Topic:** Dzogchen practice: the three qualities of mind, rigpa, trekcho and thogal, the rainbow body and the four ways with the three poisons  **Lec:** 11  **Type:** recall  **Id:** c5affea9
+**A:** Key:
+1. By the 12th century CE dualist bhakti was outperforming Buddhism on all fronts.
+2. The Muslim invasions of the 12th century destroyed the major monastic centres, mistaking temples for fortresses, and Buddhism never recovered.
+3. It survives in the Himalayas, East Asia and Southeast Asia.
+
+Islam brought a radical monotheism that has been in dialogue with Hindus ever since.

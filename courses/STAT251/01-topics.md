@@ -105,9 +105,9 @@ review. An outcome without a code, such as 1+, is found by its words instead.
 ## 8. Bivariate data & simple linear regression · Ch 2, 11
 | # | Outcome |
 |---|---|
-| 8a | Spot a relationship from a scatterplot |
-| 8b–c | Properties of sample correlation; interpret it |
-| 8d | Identify the response variable |
+| 8a | Spot a relationship from a scatterplot *(lec 32: direction, form, strength and outliers, positive and negative association, lurking variables, and correlation is not causation, only a designed experiment shows cause; ledger row 8a)* |
+| 8b–c | Properties of sample correlation; interpret it *(lec 32: the sample covariance with $$n - 1$$ and its shortcut, $$r = \frac{\operatorname{cov}(x, y)}{s_x s_y}$$, $$r$$ between $$-1$$ and $$1$$, no units, the same when $$x$$ and $$y$$ swap, linear only, not resistant to outliers; ledger row 8b–c)* |
+| 8d | Identify the response variable *(lec 32: the explanatory variable $$x$$ is fixed by the experimenter and the response $$Y$$ is random for a fixed $$x$$; questions sit in ledger row 8a)* |
 | 8e | Least squares estimation |
 | 8f | Fit a linear model via software |
 | 8g | Interpret parameter estimates |
@@ -164,3 +164,4 @@ Topics that are easy to mix up. When a quiz picks a question from one, a questio
 | 5j Confidence intervals and two-tailed tests | 5g–i Hypothesis tests about μ | The interval method is a third way to run the same two-tailed test, but it pairs a (1 − α)100% interval only with a two-tailed test at level α, so a 95% interval cannot settle a test at 0.01 and it does not replace a one-tailed test. |
 | 6c Difference of two means with a pooled variance | 5k t-distribution and the confidence interval for μ with σ unknown | Both use a t table value and an estimated standard deviation, but the one-sample method uses s/√n with n − 1 degrees of freedom, while the two-sample method pools two variances, uses s_p√(1/n1 + 1/n2) and has n1 + n2 − 2 degrees of freedom. |
 | 7d–h One-way ANOVA table and the F test | 6c Difference of two means with a pooled variance | Both pool the groups' variances under an equal-variance assumption, but the two-sample test compares two means with a t statistic on n1 + n2 − 2 degrees of freedom, while ANOVA compares three or more with F = MSTr/MSE on (k − 1, n − k) degrees of freedom and rejects in the upper tail only. |
+| 8b–c Sample covariance and correlation | 3j–k Covariance, sums and the sample mean | Both are called covariance, but Chapter 4's Cov(X, Y) = E(XY) − E(X)E(Y) is a property of two random variables worked out from probabilities, while the Chapter 11 sample covariance is computed from n data pairs and divides by n − 1; and only the correlation, which divides by both standard deviations, has no units and can be read as strong or weak. |

@@ -2614,3 +2614,402 @@ function isOverdue(loan: Loan, now: Date): boolean {
 ```
 
 Slide 3 says a model can contain more than any one concrete representation of it, and this is the case here: the types allow a fourth loan for one student, two loans for one camera, and a loan of a camera that is in for repair. The reader says rules become methods, routes or validations in the implementation. The camera id is mine; the deck's Camera box shows only "in for repair".
+
+## Lec 19 — Specification Validation (logged 2026-12-02 from deck 11b-specs.pdf and the reader's Requirements and Specifications chapter; Matt was absent and takes no notes in this course; written in the exam formats: true/false with justification, multiple choice, short answer with handwritten TypeScript)
+
+### Q: Say what a data model describes, what a specification describes, and the two ways the deck writes a specification down.
+**Topic:** Specifications from a data model  **Lec:** 19  **Type:** recall  **Id:** 28ca23f0
+**A:** Key:
+1. A data model describes the data the system needs.
+2. A specification describes exactly how the system behaves with that data.
+3. A specification can be a sequence of REST requests or a test written against a class diagram's types.
+
+Slides 5 and 10. The deck places specifications close to the implementation: they say clearly what has to be built. The reader adds that a specification defines both what the system does and how that behaviour can be tested.
+
+### Q: A library lends laptops. Scenario: given the laptop `L7` is not under maintenance, `L7` is not on loan, and member `m42` has fewer than 2 laptops out; when `m42` borrows `L7`; then `L7` is on loan to `m42` and `m42` has one more laptop out. Write the REST specification: one request per line, saying which request changes data.
+**Topic:** Specifications from a data model  **Lec:** 19  **Type:** apply  **Id:** 7483d020
+**A:** Key:
+1. The three Givens are GETs: `GET /laptop/L7`, `GET /loan?laptopId=L7` and `GET /loan?memberId=m42`.
+2. The When is the one request that changes data: `POST /loan` with the member ID and the laptop ID.
+3. The two Thens are GETs again: `GET /loan?laptopId=L7` shows the loan to `m42`, and `GET /loan?memberId=m42` shows one more loan.
+
+Slide 6 with the names changed; the deck left the POST and the Then GETs blank, so this part of the answer is mine. A Given or Then written as a POST or PUT would change the state it is meant to check.
+
+### Q: Multiple choice. In a REST specification of a scenario, which line becomes a request that changes data? (a) Every Given line. (b) The When line. (c) Every Then line. (d) The Given and the When lines. Say why the others are wrong.
+**Topic:** Specifications from a data model  **Lec:** 19  **Type:** recall  **Id:** 4eb27c32
+**A:** Key:
+1. (b).
+2. Givens and Thens only read state, before and after, so they are GETs.
+
+Slide 6. The scenario has one When, the one action by an actor (lecture 17), so the specification has exactly one changing request.
+
+### Q: Before: member `m42` has no loans; laptop `L7` is not under maintenance; laptop `L3` is under maintenance. Action: `m42` borrows `L7` on Dec 1. Simulate the data change: list what exists after, then name the one rule you would check that involves `L3`.
+**Topic:** Specifications from a data model  **Lec:** 19  **Type:** apply  **Id:** bd094307
+**A:** Key:
+1. One new Loan instance joins `m42` to `L7`, with time lent Dec 1.
+2. Nothing else changes: `L3` is still under maintenance and has no loan.
+3. The condition rule: if a laptop is under maintenance, then it is not on loan.
+
+Slides 7 to 9. Simulating means drawing the instances before, applying only what the Then lines say, and reading every rule against the result. The other rules to check are the bound (at most 2 loans) and that `L7` is now not available.
+
+### Q: True or false, and justify: in the instance diagram after a borrow, the new Loan should carry the due date, "Due: Dec 8", since that is what the Then line mentions.
+**Topic:** Specifications from a data model  **Lec:** 19  **Type:** critique  **Id:** a4e32ecc
+**A:** Key:
+1. False.
+2. The due date is derived from the time lent plus 7 days, so the Loan stores the time lent and the due date is computed.
+
+Slide 8 itself labels the loan with a due date, but the data model (slide 3) stores "time lent" and the class diagram (slide 12) makes `dueAt()` a method. Lecture 18's rule is store facts, not conclusions.
+
+### Q: A class design has `Member { memberId }`, `Loan { member; lentAt; dueAt() }` and `Laptop { underMaintenance; loan: Loan | undefined; isAvailable(); borrow(member) }`. Writing the borrow scenario as a test, which Given line cannot be written, why, and what change does the deck make?
+**Topic:** Specifications from a data model  **Lec:** 19  **Type:** critique  **Id:** 4238fba0
+**A:** Key:
+1. "The member has fewer than 2 laptops out" cannot be written.
+2. No class can list a member's loans: each Laptop knows only its own loan.
+3. Add a class that owns all the laptops, the deck's MediaLab, with `loansFor(member)` and `borrow(member, laptop)`, and move `borrow` there.
+
+Slides 12 to 14. A Given or Then line that cannot be written is a gap in the class design, so the fix is to add the class or method, not to drop the line. `borrow` moves because only the class that sees every loan can enforce the limit.
+
+### Q: Write by hand the TypeScript test for the laptop borrow scenario against `Library` (`constructor(laptops: Laptop[])`, `loansFor(m: Member): Loan[]`, `borrow(m: Member, l: Laptop): void`), `Laptop` (`underMaintenance`, `loan: Loan | undefined`) and `Member`, with the limit of 2. Check the three Givens and the two Thens.
+**Topic:** Specifications from a data model  **Lec:** 19  **Type:** apply  **Id:** 1ec7abd1
+**A:** Key:
+1. Set up a member, a laptop and a library holding the laptop.
+2. Givens: `underMaintenance` is false, `loan` is undefined, and `loansFor(m)` has length below 2.
+3. When: call `lib.borrow(m, l)` once.
+4. Thens: the laptop's loan belongs to the member, and `loansFor(m)` has one more item than before.
+
+```ts
+it("borrow laptop", () => {
+	const m = new Member("m42");
+	const l = new Laptop("L7");
+	const lib = new Library([l]);
+	expect(l.underMaintenance).to.be.false;
+	expect(l.loan).to.be.undefined;
+	const before = lib.loansFor(m).length;
+	expect(before).to.be.below(2);
+	lib.borrow(m, l);
+	expect(l.loan?.member).to.equal(m);
+	expect(lib.loansFor(m)).to.have.length(before + 1);
+});
+```
+
+Slide 15 with the names changed; the deck ends at a comment telling you to assert the Thens, so the last two lines are mine.
+
+### Q: A teammate writes `expect(lib.loansFor(m)).to.be.below(2);` for the Given "the member has fewer than 2 laptops out". Say what is wrong and write the line correctly.
+**Topic:** Specifications from a data model  **Lec:** 19  **Type:** critique  **Id:** 6a212217
+**A:** Key:
+1. `loansFor` returns an array, and `below` compares numbers, so the check is on the wrong thing.
+2. `expect(lib.loansFor(m)).to.have.length.below(2);` or `expect(lib.loansFor(m).length).to.be.below(2);`
+
+Slide 15 writes the line the teammate's way. Chai's `below` throws on an array, so the test errors instead of checking the Given.
+
+### Q: True or false, and justify: if a rule in the data model cannot be checked from the instances after an action, the rule should be dropped from the specification.
+**Topic:** Specifications from a data model  **Lec:** 19  **Type:** critique  **Id:** 6d507956
+**A:** Key:
+1. False.
+2. A rule that cannot be checked from the instances means the model is missing data, so the model is fixed, not the rule.
+
+Slide 9 asks whether the rules can be enforced on the state after the borrow. The same idea runs through lectures 16 to 19: a walkthrough or test that gets stuck points to a gap in the model, or to a requirement that is silent and needs the client.
+
+## Lec 20 — Non-Functional Requirements (logged 2026-12-02 from deck 12a-non-func-reqs.pdf and the reader's Requirements and Specifications chapter; Matt was absent and takes no notes in this course; written in the exam formats: true/false with justification, multiple choice, short answer with handwritten TypeScript)
+
+### Q: A clinic booking system's requirements. Say whether each is functional or non-functional: (a) a receptionist can cancel a visit; (b) the visit list loads in under 300 ms with 5,000 visits stored; (c) a booked visit is still there after the server restarts; (d) the system emails the owner a reminder the day before; (e) a version 1 app can still read the visit list.
+**Topic:** Non-functional requirements  **Lec:** 20  **Type:** apply  **Id:** 68471822
+**A:** Parts:
+1. (a) Functional.
+2. (b) Non-functional.
+3. (c) Non-functional.
+4. (d) Functional.
+5. (e) Non-functional.
+
+Slide 4. A functional requirement says what the system does; a non-functional one says how well it does it. (b) is performance, (c) durability and (e) compatibility.
+
+### Q: The client says "the clinic system should be fast". Name the three parts a non-functional requirement needs, then rewrite the requirement so it has all three.
+**Topic:** Non-functional requirements  **Lec:** 20  **Type:** apply  **Id:** a8bd5883
+**A:** Key:
+1. A measure, a threshold and a specific situation.
+2. A rewrite with all three, for example: with 5,000 visits stored (situation), `GET /visits` responds (measure) in under 300 ms (threshold).
+
+Slides 5 to 11. The numbers are yours to propose, but the stakeholder sets the real threshold (slide 20). The reader's version: a requirement that cannot be validated, such as "the system shall be performant", is restated with a concrete target.
+
+### Q: Name the quality attribute each specific requirement checks: (a) the same booking sent twice creates one visit; (b) a booking can be opened after a restart; (c) a request with a missing field gets a response that says which field; (d) the list of 999 visits returns in under 200 ms.
+**Topic:** Non-functional requirements  **Lec:** 20  **Type:** apply  **Id:** a11219ea
+**A:** Parts:
+1. (a) Fault tolerance.
+2. (b) Durability.
+3. (c) Usability.
+4. (d) Performance.
+
+Slides 6 to 11. Slide 6 labels (a) reliability before the later slides relabel it fault tolerance, so reliability is not wrong, but fault tolerance is the deck's final term.
+
+### Q: The happy path is "given no visits, when the receptionist books a visit, then it is saved and can be viewed later". For each broken assumption, name the quality it tests: (a) the request is sent twice; (b) the request is malformed; (c) the server crashes before the request finishes; (d) another booking for the same slot arrives at the same moment.
+**Topic:** Non-functional requirements  **Lec:** 20  **Type:** apply  **Id:** b1b78d93
+**A:** Parts:
+1. (a) Fault tolerance.
+2. (b) Robustness.
+3. (c) Durability.
+4. (d) Integrity.
+
+Slides 12 and 13. The other three assumptions: a normal size tests performance, someone allowed to make the request tests security, and the current version of the frontend tests compatibility.
+
+### Q: Same happy path. Name the quality each broken assumption tests: (a) the request carries 50,000 visits; (b) the request comes from a user who is not logged in; (c) the request comes from last year's mobile app.
+**Topic:** Non-functional requirements  **Lec:** 20  **Type:** apply  **Id:** ef3b0beb
+**A:** Parts:
+1. (a) Performance.
+2. (b) Security.
+3. (c) Compatibility.
+
+Slides 12 and 13. The method on the deck: list what the happy path quietly assumes, then write a scenario that breaks each assumption.
+
+### Q: Turn the broken assumption "the server stays up" into a non-functional scenario for the clinic, in Given, When, Then form, and say what makes it a non-functional requirement.
+**Topic:** Non-functional requirements  **Lec:** 20  **Type:** apply  **Id:** 452971c1
+**A:** Key:
+1. Given no visits; when the receptionist books a visit and the server restarts; then the visit is saved and can be viewed later.
+2. The broken assumption goes into the When, and that scenario is the non-functional requirement.
+
+Slide 14. It tests durability. The next step on the deck is to write it as a test, which makes it exact.
+
+### Q: Write by hand a test for "a booked visit survives a restart", given helpers `freshDir()` (an empty data folder, async) and `makeApp(dir)` (an app that stores its data in `dir`), the `request` client, and a valid body `VISIT`. Say which line stands for the restart and why it works.
+**Topic:** Non-functional requirements  **Lec:** 20  **Type:** apply  **Id:** d0c92216
+**A:** Key:
+1. Post the visit to an app built on a fresh folder and keep the id it returns.
+2. Build a second app on the same folder: that line is the restart.
+3. GET the visit from the second app and expect status 200.
+4. The second app has nothing in memory, so only what reached the disk can answer.
+
+```ts
+it("a booked visit survives a restart", async () => {
+	const dir = await freshDir();
+	const made = await request(makeApp(dir)).post("/visits").send(VISIT);
+	const restarted = makeApp(dir);
+	const res = await request(restarted).get(`/visits/${made.body.id}`);
+	expect(res.status).to.equal(200);
+});
+```
+
+Slides 15 to 17 with the names changed.
+
+### Q: This test fails with "expected a length of 1 but got 2". Name the quality it tests, say why it fails, and give a fix to the API.
+
+```ts
+it("the same booking twice creates one visit", async () => {
+	const app = makeApp(await freshDir());
+	await request(app).post("/visits").send(VISIT);
+	await request(app).post("/visits").send(VISIT);
+	const res = await request(app).get("/visits");
+	expect(res.body).to.have.length(1);
+});
+```
+
+**Topic:** Non-functional requirements  **Lec:** 20  **Type:** critique  **Id:** 522d8ebe
+**A:** Key:
+1. Fault tolerance: a client on flaky wifi resends.
+2. POST is not idempotent: each POST creates a new resource, so the server cannot tell a retry from a new booking.
+3. Let the client choose the visit's id and send `PUT /visits/:id`, so a repeat replaces the same visit.
+
+Slide 18 shows the failure without a fix; the fix is from lecture 13, where PUT is for anything a client may resend.
+
+### Q: Name the two qualities in tension for each proposal: (a) require a second login factor on every booking; (b) encrypt and permission-check every request; (c) keep every owner's records forever; (d) give each room to whoever submits first, so scheduling is fast.
+**Topic:** Non-functional requirements  **Lec:** 20  **Type:** apply  **Id:** 72093802
+**A:** Parts:
+1. (a) Security and usability.
+2. (b) Performance and security.
+3. (c) Durability and privacy.
+4. (d) Performance and fairness.
+
+Slide 19. More checks mean more user steps; encryption and checks add work to each request; keeping everything conflicts with deleting personal data once it is not needed; a greedy scheduler is fast but unfair.
+
+### Q: True or false, and justify: non-functional requirements are most likely to conflict while they are still vague, so make them specific to remove the conflicts.
+**Topic:** Non-functional requirements  **Lec:** 20  **Type:** critique  **Id:** 67da2a48
+**A:** Key:
+1. False.
+2. Vague requirements rarely conflict; tensions show up as the requirements become specific.
+3. The stakeholders then choose the thresholds and which requirement wins.
+
+Slides 19 and 20. "Fast" and "do not lose work" both sound fine together until there is a number on each.
+
+### Q: Name the reader's four properties of a good specification and give the one-line reason for each.
+**Topic:** Non-functional requirements  **Lec:** 20  **Type:** recall  **Id:** 52e1cfa8
+**A:** Parts:
+1. Complete: anything left out lets stakeholders read it differently.
+2. Consistent: contradicting requirements make the right behaviour impossible to know.
+3. Precise: natural language is vague, while code must be exact.
+4. Concise: more text gives more room for imprecision and inconsistency.
+
+The reader's Requirements and Specifications chapter, not the deck.
+
+### Q: True or false, and justify: "the visit list shall be sorted with quicksort" is a well-written requirement.
+**Topic:** Non-functional requirements  **Lec:** 20  **Type:** critique  **Id:** 1bb8b530
+**A:** Key:
+1. False.
+2. A requirement says what the system must do, not how; this one fixes the implementation.
+
+The reader's Requirements section uses this contrast. A proper version states the observable property, such as sorted in $$O(n \log n)$$ time.
+
+## Lec 21 — Architecture: Designing for Qualities (logged 2026-12-02 from deck 12b-arch.pdf; no reader chapter covers it; Matt was absent and takes no notes in this course; written in the exam formats: true/false with justification, multiple choice, short answer with handwritten TypeScript)
+
+### Q: For each item, say whether it belongs to the static view or the dynamic view of a design, and give the view's term for it: (a) `import { Store } from "./Store"`; (b) the file `Scheduler.ts`; (c) the running scheduler that assigns rooms and keeps its own queue; (d) the routes calling the scheduler while a request is handled.
+**Topic:** Designing for qualities  **Lec:** 21  **Type:** apply  **Id:** 53af1718
+**A:** Parts:
+1. (a) Static view: a dependency.
+2. (b) Static view: a module.
+3. (c) Dynamic view: a component.
+4. (d) Dynamic view: a connector.
+
+Slides 4 to 7. The static view is modules joined by dependencies (imports, function calls in the code); the dynamic view is components joined by connectors (a call, a read or a write at run time).
+
+### Q: Give the deck's definition of a component and of a connector.
+**Topic:** Designing for qualities  **Lec:** 21  **Type:** recall  **Id:** 935cc4a5
+**A:** Key:
+1. A component is a piece of the running system with one responsibility and its own state, used only through its interface.
+2. A connector is how components interact at run time: a call, a read or a write.
+
+Slide 6. In the deck's diagram the components are Client, Routes, Scheduler and Store, and the arrows trace the path of one request.
+
+### Q: Name the design move the term used for each quality: (a) testability; (b) extensibility; (c) a read that must answer in under 10 ms when data changes rarely; (d) work that takes longer than a client will wait.
+**Topic:** Designing for qualities  **Lec:** 21  **Type:** recall  **Id:** 34d59810
+**A:** Parts:
+1. (a) Pass dependencies in.
+2. (b) Refactoring and design patterns.
+3. (c) A cache in memory.
+4. (d) Answer 202 Accepted with an id, do the work in the background, and let the client GET the id.
+
+Slides 3, 10 and 14. The deck's point is that qualities drive design.
+
+### Q: The clinic needs `GET /visits` in under 10 ms, and a saved visit must appear afterwards. Visits are read about 500 times for every change. Propose a design, say why it meets the speed requirement, and say what it must do to keep the durability one.
+**Topic:** Designing for qualities  **Lec:** 21  **Type:** apply  **Id:** c9d625e7
+**A:** Key:
+1. Put a cache in memory between the routes and the store on disk.
+2. Reads are served from memory, and reads far outnumber writes, so the disk is rarely touched.
+3. The cache must be refreshed or cleared after every write, with the disk kept as the real record.
+
+Slides 9 and 10. The deck's path becomes Client, Routes, Cache, Store, with the cache going to the disk only after an update.
+
+### Q: This cache passes the speed test but fails "a saved visit appears afterwards". Say why, and write the fix by hand.
+
+```ts
+class CachedStore implements VisitStore {
+	private copy: Visit[] | undefined;
+	constructor(private disk: VisitStore) {}
+	all(): Visit[] {
+		if (this.copy === undefined) this.copy = this.disk.all();
+		return this.copy;
+	}
+	save(v: Visit): void {
+		this.disk.save(v);
+	}
+}
+```
+
+**Topic:** Designing for qualities  **Lec:** 21  **Type:** critique  **Id:** 6a9cfba5
+**A:** Key:
+1. `save` writes to the disk but never refreshes the copy, so `all()` keeps returning the old list.
+2. In `save`, clear the copy after writing (`this.copy = undefined;`) or add the visit to it.
+
+The trade-off from slide 9: the cache was added for performance, and forgetting to refresh it breaks durability. The disk stays the real record either way. The class has the shape of a Decorator: the same interface, holding one object of it.
+
+### Q: Building a timetable takes about two minutes, and the client sends `PUT /timetables/t1` and waits. Say what goes wrong and give the deck's fix.
+**Topic:** Designing for qualities  **Lec:** 21  **Type:** apply  **Id:** d0e5df20
+**A:** Key:
+1. HTTP makes the client wait with the connection open, and browsers and load balancers time out, often after 30 to 60 seconds.
+2. A client that gives up and retries starts the work again.
+3. Fix: answer 202 Accepted with an id straight away, build in the background, and let the client GET the id to check on it.
+
+Slides 13 to 15. The server remembers which ids are still being worked on in a pending set and removes each id when its timetable is written to the store.
+
+### Q: After the 202 design, the "huge timetable" test passes but "restart while building" now fails. Say why, name the decision that caused it, and suggest a change.
+**Topic:** Designing for qualities  **Lec:** 21  **Type:** critique  **Id:** 3681802d
+**A:** Key:
+1. The pending set lives in memory, so a restart loses which timetables were still being built.
+2. The cause is the decision about where the pending state lives.
+3. Keep the pending state where it survives a restart, such as a "pending" record written to disk before answering 202, and resume those jobs on start-up.
+
+Slide 16: designing for performance had a side effect on durability. The deck stops at the failed test, so point 3 is my reading of slide 17's advice to change where the work or state lives.
+
+### Q: True or false, and justify: performance and durability always conflict, so once the first cache design fails a durability test the team should pick one quality and drop the other.
+**Topic:** Designing for qualities  **Lec:** 21  **Type:** critique  **Id:** 541a7ac5
+**A:** Key:
+1. False.
+2. Whether two qualities conflict depends on the designs you have thought of, so look for more options first.
+3. Better options often change when or where the work happens: earlier, less often, or closer to the user.
+
+Slide 17. Only when they really conflict does the stakeholder decide, and your job is to say clearly what each option gives up. The first fix you think of usually trades one quality for the other.
+
+### Q: Multiple choice. Which pair of qualities does the deck give as helping each other rather than competing? (a) Security and usability. (b) Performance and usability. (c) Durability and privacy. (d) Performance and security. Say why.
+**Topic:** Designing for qualities  **Lec:** 21  **Type:** recall  **Id:** c85e9a23
+**A:** Key:
+1. (b).
+2. Faster requests are also a better user experience.
+
+Slide 8. The other three are the competing pairs from lecture 20: more checks mean more user steps, keeping everything conflicts with deleting personal data, and checks add work to every request.
+
+### Q: In a design review, two options are on the table: (1) keep the pending set in memory, fast but lost on restart; (2) write every pending id to disk first, slower to answer but safe. The team disagrees. Say who decides and what your job is.
+**Topic:** Designing for qualities  **Lec:** 21  **Type:** recall  **Id:** 8de022b5
+**A:** Key:
+1. The stakeholder decides.
+2. Your job is to say clearly what each option gives up.
+
+Slide 17, also lecture 20's slide 20: stakeholders set thresholds and prioritise requirements in tension. Before that, look for a third option that changes when or where the work happens.
+
+## Lec 22 — Modern Software Collaboration & AI (logged 2026-12-02 from the reader's Process chapter; the schedule's deck link served the lecture 21 deck, so there is no deck yet; Matt was absent and takes no notes in this course; rebuild from the deck once it is posted)
+
+### Q: State the four tenets of the agile manifesto, each as "X over Y".
+**Topic:** Software process  **Lec:** 22  **Type:** recall  **Id:** 8fa789b8
+**A:** Parts:
+1. Individuals and interactions over processes and tools.
+2. Working software over comprehensive documentation.
+3. Customer collaboration over contract negotiation.
+4. Responding to change over following a plan.
+
+The reader's Process chapter. The aim is less time spent building the wrong thing, with the system always buildable so it can be deployed often.
+
+### Q: A startup's client cannot say exactly what they want until they see something working. True or false, and justify: waterfall is a good fit.
+**Topic:** Software process  **Lec:** 22  **Type:** critique  **Id:** 1ef255eb
+**A:** Key:
+1. False.
+2. Waterfall fixes the requirements once their phase is signed off and resists going back, but these requirements are not understood at the start.
+3. The system's value cannot be checked until the whole process has run, so the client sees nothing working until the end.
+
+The reader's Process chapter. An agile process, or at least the spiral model, keeps the customer involved on each iteration.
+
+### Q: Name the spiral model's four phases in order, and give its main weakness.
+**Topic:** Software process  **Lec:** 22  **Type:** recall  **Id:** 2930332f
+**A:** Key:
+1. Planning, risk analysis, engineering, evaluation.
+2. Risk analysis and review are heavy, and one turn often takes over a year, so customer feedback comes late.
+
+The reader's Process chapter. Its strength against waterfall is that each phase is revisited on every turn and customers stay involved.
+
+### Q: Put TDD's four steps in order, and say why the second step matters.
+**Topic:** Software process  **Lec:** 22  **Type:** recall  **Id:** ea6787b9
+**A:** Key:
+1. Add a test, run the tests and see them fail, write the code until they pass, refactor.
+2. Seeing them fail first shows the only failures are the expected ones, before any code is written or refactored.
+
+The reader's Process chapter; lecture 5 calls the same cycle red, green, refactor. Step 3 writes nothing extra: anything needed would have a test asking for it.
+
+### Q: Match each Scrum role to its job: (a) product owner; (b) scrum lead; (c) team. Jobs: (1) runs the process, shields the team and clears blockers, but is not the manager; (2) defines the features and ranks them by value; (3) a cross-functional group of about 5 to 9 people.
+**Topic:** Software process  **Lec:** 22  **Type:** recall  **Id:** 65e4ab42
+**A:** Parts:
+1. (a) Product owner: (2).
+2. (b) Scrum lead: (1).
+3. (c) Team: (3).
+
+The reader's Process chapter. The scrum lead was formerly called the scrum master.
+
+### Q: Name the Scrum meeting for each situation: (a) the team decides which top-ranked user stories fit the next two weeks; (b) each morning, a developer says a failing build is blocking her; (c) the team shows the finished features to the product owner; (d) the team agrees to stop merging without review.
+**Topic:** Software process  **Lec:** 22  **Type:** apply  **Id:** f0db72d8
+**A:** Parts:
+1. (a) Sprint planning.
+2. (b) Standup.
+3. (c) Sprint review.
+4. (d) Retrospective.
+
+The reader's Process chapter. The retrospective decides what to start, stop and continue doing.
+
+### Q: A team wants to ship each feature as soon as it is reviewed, without waiting for a sprint to end, and keeps leaving work half-finished. Which process fits, and what mechanism stops the half-finished work?
+**Topic:** Software process  **Lec:** 22  **Type:** apply  **Id:** 78867dfd
+**A:** Key:
+1. Kanban.
+2. WiP (Work in Progress) limits on the doing and review columns of the board.
+
+The reader's Process chapter. A Kanban board has at least backlog, doing, review and done columns, and an item can ship as soon as it reaches done. Scrum instead ships at the end of fixed sprints of one to three weeks.

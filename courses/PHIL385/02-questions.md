@@ -3756,6 +3756,167 @@ B says recent philosophy begins speculation with doubt but never says how doubt 
 
 The page has only the two labels, so the glosses are reconstructed from B. His own word is in the duty passage: if duty were external, "the difference between good and evil is incommensurate with an abstract relation" (PDF p. 483). For B the lack of a proof is not a weakness: good and evil are posited by the choice, which is their absolute validity.
 
+## Lec 24 — The Sermon's last sentence: only the truth that edifies is truth for you (Mon Nov 23, written 2026-12-02 from Kraal's handouts)
+
+### Q: What is the last sentence of *Either/Or*, and who is its author within the book?
+**Topic:** The Sermon's last sentence: only the truth that edifies is truth for you  **Lec:** 24  **Type:** recall  **Id:** 133c8bc6
+**A:** Key:
+1. "Only the truth that edifies is truth for you."
+2. The unnamed Jutland pastor whose sermon B forwards to A in the Ultimatum.
+
+The sermon's title is "The Edifying in the Thought That Against God We Are Always in the Wrong". Neither A nor B wrote it, and it is the only place in the book where a religious view speaks.
+
+### Q: In the last sentence of *Either/Or*, what is it that convinces you that what you have recognized belongs to you?
+- (a) Recognizing and acknowledging it many times.
+- (b) Willing and attempting it many times.
+- (c) The deep inner movement, the indescribable motion of the heart.
+- (d) None of these options.
+**Topic:** The Sermon's last sentence: only the truth that edifies is truth for you  **Lec:** 24  **Type:** recall  **Id:** f3576417
+**A:** Key:
+1. (c): only the deep inner movement of the heart convinces you that it belongs to you and that no power can take it from you.
+
+The sentence grants that one can recognize a thing many times, (a), and will it many times, (b), and says that neither is enough.
+
+### Q: Kraal's handout gives the closing words in three translations. Which translator renders them "only the truth that builds up is truth for you", and why does that wording differ?
+**Topic:** The Sermon's last sentence: only the truth that edifies is truth for you  **Lec:** 24  **Type:** recall  **Id:** 004f44ac
+**A:** Key:
+1. Hong and Hong (1987).
+2. The Danish verb *opbygge* literally means to build up; Lowrie (1944) and Hannay (1992) translate it "edifies".
+
+The Danish of 1843 ends "thi kun den Sandhed, der opbygger, er Sandhed for Dig". The same root gives the *Upbuilding Discourses*, so "edifying" and "upbuilding" are one Danish word.
+
+### Q: According to Johannes Climacus in the *Postscript*, how does the edifying truth "for you" differ from all objective knowledge?
+**Topic:** The Sermon's last sentence: only the truth that edifies is truth for you  **Lec:** 24  **Type:** recall  **Id:** e0d9441f
+**A:** Key:
+1. In it the subjectivity itself becomes the mark of the truth.
+
+Climacus calls the last sentence "an essential predicate in relation to truth as inwardness". Kraal's margin note: "truth subjectivity", true for you only if it edifies, or grips, you.
+
+### Q: True or false: according to Climacus, every edifying truth is Christian. Say why.
+**Topic:** The Sermon's last sentence: only the truth that edifies is truth for you  **Lec:** 24  **Type:** recall  **Id:** ca5f890f
+**A:** Key:
+1. False.
+2. Christian truth as inwardness is edifying, but the edifying is a wider category than the Christian.
+
+Kraal's margin note: not everyone has the Christian as what edified them; some have the ethical. Climacus also says he was struck that *Either/Or* ends with the edifying truth without even italicizing it, let alone lecturing.
+
+### Q: The T. S. Eliot handout for the Sermon class comes from which text and year, and what does Eliot say happens to all of us who attach ourselves to created objects?
+**Topic:** The Sermon's last sentence: only the truth that edifies is truth for you  **Lec:** 24  **Type:** recall  **Id:** a3c83232
+**A:** Parts:
+1. His introduction to Djuna Barnes's *Nightwood*.
+2. 1937.
+3. We are "eaten by the same worm".
+
+Eliot says the misery in the novel is universal and mostly concealed, often from the sufferer most of all. He sets the Puritan belief that prudent people deserve a happy, successful life beside the newer belief that misery is the fault of "society", and says the two are fundamentally the same.
+
+### Q: In Kraal's summary of the authorship, what does the Preacher Man tell William about people who make all the "right life choices", and what does he advise instead?
+**Topic:** The Sermon's last sentence: only the truth that edifies is truth for you  **Lec:** 24  **Type:** recall  **Id:** 618ef91e
+**A:** Key:
+1. Many of them end up miserable: they did what was right and ended up crucified, losing jobs, friends or family.
+2. Make life decisions on what you feel is right deep down in your soul, whether or not it makes you happy.
+
+He also says we should not base life choices on hasty, unjustified assumptions about what makes us happy. That answers William's claim that the right choices made him successful.
+
+## Lec 25 — Climacus on Either/Or, and the step to Fear and Trembling (Wed Nov 25, written 2026-12-02 from Kraal's handout)
+
+### Q: The handout "Kierkegaard The Religious" reprints Kierkegaard on *Either/Or* from which book, in whose voice?
+**Topic:** Climacus on Either/Or and the step to Fear and Trembling  **Lec:** 25  **Type:** recall  **Id:** d1d44888
+**A:** Parts:
+1. The *Concluding Unscientific Postscript* (Hannay's translation, 2009, pp. 211–222).
+2. Johannes Climacus.
+
+Climacus is the pseudonym of the *Crumbs* and the *Postscript*, looking back on the books before his.
+
+### Q: What does Climacus call the indirect polemic of *Either/Or*, and against what is it directed?
+**Topic:** Climacus on Either/Or and the step to Fear and Trembling  **Lec:** 25  **Type:** recall  **Id:** 787cd40a
+**A:** Key:
+1. Letting the existence-relation between the aesthetic and the ethical come about in an existing individual.
+2. Against speculation, which is indifferent to existence.
+
+Kraal's margin note: the book vindicates concrete reality over speculation.
+
+### Q: According to Climacus, why does *Either/Or* reach no result and have no author?
+**Topic:** Climacus on Either/Or and the step to Fear and Trembling  **Lec:** 25  **Type:** recall  **Id:** 6d8bd342
+**A:** Key:
+1. Having no result or final decision is an indirect expression of truth as inwardness, perhaps a polemic against truth as knowledge.
+2. Having no author is "a vehicle for distancing".
+
+Kraal's notes: no conclusion, because truth is subjective and not objective knowledge; and no author underscores subjectivity. Climacus says the Preface makes the point only in jest and hypothesis, not by teaching it.
+
+### Q: Which of A and B does Climacus call the better dialectician?
+- (a) A.
+- (b) B.
+- (c) Neither: he says they are equal.
+- (d) None of these options.
+**Topic:** Climacus on Either/Or and the step to Fear and Trembling  **Lec:** 25  **Type:** recall  **Id:** 3e17dcff
+**A:** Key:
+1. (a): as a thinker A is advanced, and as a dialectician far superior to B.
+
+Climacus says A has all the seductive gifts of understanding and intellect, which makes it clearer how B differs from him.
+
+### Q: With B, Climacus says, "now the stage is set". What replaces A's world, and how is truth defined in B?
+**Topic:** Climacus on Either/Or and the step to Fear and Trembling  **Lec:** 25  **Type:** recall  **Id:** a3ae792c
+**A:** Key:
+1. Instead of a world of possibility fired by imagination, there is an individual: a concrete human life.
+2. Truth is inwardness, the inwardness of existence, defined there as ethical.
+
+B is a married man who treats marriage as the deepest form of life's revelation, and the possibility of gaining a history is continuity's ethical victory over concealment, melancholy, illusory passion and despair. Kraal's note: truth is not defined the same way for everyone.
+
+### Q: According to Climacus, what is the merit of *Either/Or*, and what does each part contribute?
+**Topic:** Climacus on Either/Or and the step to Fear and Trembling  **Lec:** 25  **Type:** recall  **Id:** 39deb7df
+**A:** Key:
+1. It gives no result but turns everything into inwardness.
+2. Part I: imaginative inwardness that draws out the possibilities and ends in despair.
+3. Part II: ethical pathos, the quiet infinite resolve to take on the modest ethical task.
+
+Kraal's note: there is no lecturing and no conviction handed over, because a conviction imparted might not be edifying.
+
+### Q: Why does Climacus say inwardness has to be communicated indirectly rather than by lecturing?
+**Topic:** Climacus on Either/Or and the step to Fear and Trembling  **Lec:** 25  **Type:** recall  **Id:** 7d28b9e4
+**A:** Key:
+1. Saying it directly is externality, so inwardness cannot be told directly.
+2. The age already has too much knowledge and has forgotten what it is to exist and what inwardness means.
+
+Kraal's margin note: inwardness requires indirect communication.
+
+### Q: In the step after *Either/Or*, what does the ethical become, and how does Climacus contrast the tragic hero with the religious paradigm?
+**Topic:** Climacus on Either/Or and the step to Fear and Trembling  **Lec:** 25  **Type:** recall  **Id:** d66e9706
+**A:** Key:
+1. The ethical becomes the temptation, what hinders instead of what helps.
+2. The tragic hero expresses the universal; the religious paradigm is the irregular and the particular.
+
+Climacus says no horror in heaven, on earth or in the abyss compares with a collision in which the ethical becomes the temptation. Kraal's notes: the religious paradigm is the very opposite of the universal, and this is what happens with Abraham.
+
+### Q: "A book comes out: *Fear and Trembling*." Name the things Climacus says have happened in it.
+**Topic:** Climacus on Either/Or and the step to Fear and Trembling  **Lec:** 25  **Type:** recall  **Id:** 81b477e4
+**A:** Parts:
+1. The ethical is the temptation.
+2. The God-relationship has come about.
+3. The immanence of ethical despair has been broken.
+4. The leap is posited.
+5. The absurd is the notification.
+
+Kraal's note: *Fear and Trembling* is the next step, where the God-relationship becomes everything and the ethical as the absolute is suspended.
+
+### Q: In his 1852 journal entry on what his "Or" means, what does Kierkegaard say his own Or is?
+- (a) Marriage.
+- (b) Gratification with an admixture of the ethico-religious.
+- (c) Suffering, renunciation, the religious, becoming less than nothing in this world.
+- (d) None of these options.
+**Topic:** Climacus on Either/Or and the step to Fear and Trembling  **Lec:** 25  **Type:** recall  **Id:** 25376a14
+**A:** Key:
+1. (c): the last Or, the religious, in which alone a dialectician can rest, because only then is the Either/Or exhausted.
+
+The entry is JP 6:6823. He marked out marriage as the Or, (a), but it was not his own life's Or, and the in-between positions, such as (b), are not it either. Kraal's margin label: "Either/Or/Or".
+
+### Q: In the 1852 journal entry JP 4:4998, what does Kierkegaard say the New Testament commands, and what has Christianity become instead?
+**Topic:** Climacus on Either/Or and the step to Fear and Trembling  **Lec:** 25  **Type:** recall  **Id:** 79b86772
+**A:** Key:
+1. Give up the trifles of business, marriage, children and being something in the world, and live for loving God: "Be salt!"
+2. A divine blessing on finitude's trifling and temporal enjoyment, as when lovers summon the priest to bless them.
+
+Kraal labelled the entry "the religious sphere".
+
 ## Lec 26 — After Fear and Trembling: the religious as risk, and truth is subjectivity (Fri Nov 27, logged 2026-11-27 from a recording)
 
 ### Q: In which work does the phrase "the 70,000 fathoms" appear, and what does it stand for?
@@ -3894,6 +4055,94 @@ Kraal dated postmodernism's rise to the 1980s and 90s and said one of Derrida's 
 3. Plato's doubt, whether the divine spark in him is not a many-headed monster, shows the second possibility cannot be refuted.
 
 Plato and Aristotle hold the first, and on it no saviour is needed. Kraal associated the second with the religious. Philosophy cannot tell you which situation is yours. Plato's doubt is *Phaedrus* 230a, which Climacus quotes.
+
+## Lec 27 — Concluding the authorship: Kraal's dialogue, and the second authorship (Mon Nov 30, written 2026-12-02 from Kraal's Authorship summary)
+
+### Q: In what form did Kraal write his summary of "The Authorship", and where does it end?
+**Topic:** Kraal's dialogue of the authorship  **Lec:** 27  **Type:** recall  **Id:** c7732e8d
+**A:** Key:
+1. As a conversation in which each voice of the first authorship speaks in turn.
+2. It ends with the first authorship and opens the second with *Works of Love*.
+
+He posted it on Sun Nov 29 as "A summary I once wrote of 5000 pages of The Authorship". The voices have plain names, such as John or the Silent One, rather than pseudonyms.
+
+### Q: Match each voice in Kraal's summary to its pseudonym: John, William, the Silent One, the Anxious One, the Ladder Climber.
+**Topic:** Kraal's dialogue of the authorship  **Lec:** 27  **Type:** recall  **Id:** 768c0b61
+**A:** Parts:
+1. John: A.
+2. William: B, Judge William.
+3. The Silent One: Johannes de silentio.
+4. The Anxious One: Vigilius Haufniensis.
+5. The Ladder Climber: Johannes Climacus.
+
+The other voices are the Preacher Man (the Jutland pastor of the Ultimatum), the Young Man (*Repetition*), the Preface Writer (Nicolaus Notabene) and the Bookbinder (Hilarius Bookbinder).
+
+### Q: In Kraal's summary, what does William admit he cannot do, and what does he tell John to do anyway?
+**Topic:** Kraal's dialogue of the authorship  **Lec:** 27  **Type:** recall  **Id:** a0409e0e
+**A:** Key:
+1. He cannot prove there is such a thing as the "right" thing.
+2. John can still choose to believe there is, and without that choice he will end up miserable.
+
+William points to his own job, house, wife and children, and ends: it is so much more "aesthetic" to be like him than like John.
+
+### Q: Why does the Silent One find William's view too simple, and which story does he use?
+**Topic:** Kraal's dialogue of the authorship  **Lec:** 27  **Type:** recall  **Id:** 830e89d1
+**A:** Key:
+1. What William thinks is right may not be what is really right; the meaning of life may lie in the God-relationship rather than in a rule, command or ideal.
+2. Abraham, whose main thing in life was God rather than his family.
+
+Abraham seemed willing to do morally very dubious things to keep his God-relationship. People call this religious fanaticism, which is why the Silent One keeps quiet.
+
+### Q: What experience makes the Young Man doubt that his happiness is in his own hands?
+- (a) Making the right choices freed him from guilt.
+- (b) He was freed from guilt over a former girlfriend only when he learned she had married and was happy.
+- (c) He married the girl he had wronged.
+- (d) None of these options.
+**Topic:** Kraal's dialogue of the authorship  **Lec:** 27  **Type:** recall  **Id:** 0e905983
+**A:** Key:
+1. (b): right decisions and choices did not free him; her happy marriage did, so his happiness was not in his hands.
+
+(a) is what William would predict, and the Young Man says it did not work. He is the young man of *Repetition*, by Constantin Constantius.
+
+### Q: What does the Preface Writer call the belief that the modern world has proven the religious view outdated?
+**Topic:** Kraal's dialogue of the authorship  **Lec:** 27  **Type:** recall  **Id:** e417d499
+**A:** Key:
+1. One big massive prejudice, since there has never been such a proof.
+
+People treat him as stuck in the Middle Ages, and he says their certainties are fake certainties. He is Nicolaus Notabene of *Prefaces*.
+
+### Q: Which story has the Anxious One spent his life on, and what do people call his sense of sin?
+**Topic:** Kraal's dialogue of the authorship  **Lec:** 27  **Type:** recall  **Id:** 9b187751
+**A:** Key:
+1. Adam and Eve and how they fell into sin; he feels it is the story of him.
+2. A religious neurosis, perhaps from growing up too close to religious people.
+
+He asks why they think they stand on the side of objective, enlightened rationality. He is Vigilius Haufniensis of *The Concept of Anxiety*.
+
+### Q: In Kraal's summary the Bookbinder gives the 70,000 fathoms. Who writes that passage in the book itself, and in which book?
+**Topic:** Kraal's dialogue of the authorship  **Lec:** 27  **Type:** recall  **Id:** e46a0855
+**A:** Key:
+1. Frater Taciturnus.
+2. In the last part of *Stages on Life's Way* (1845), which Hilarius Bookbinder edits.
+
+The summary gives the image to the editor of the whole volume. For a question on who writes the passage, the answer is Frater Taciturnus.
+
+### Q: How does the Ladder Climber extend the Bookbinder's point, and what does he call the biggest prejudice of all?
+**Topic:** Kraal's dialogue of the authorship  **Lec:** 27  **Type:** derive  **Id:** 0e47e249
+**A:** Key:
+1. Science and proof too rest on an unprovable assumption, that what our minds rationally perceive is true, so even there we make a "leap of faith".
+2. Whether we take the leap depends on our subjectivity, so everything rests on subjective grounds: truth is subjectivity.
+3. The biggest prejudice is the belief that some of us are exempt from this subjectivity.
+
+He is Johannes Climacus. The name comes from John Climacus's *The Ladder of Divine Ascent*.
+
+### Q: How does Kraal's summary mark the end of the first authorship and the start of the second?
+**Topic:** Kraal's dialogue of the authorship  **Lec:** 27  **Type:** recall  **Id:** 02feacfd
+**A:** Key:
+1. The voices call on the author behind them all, Kierkegaard, to express his own subjectivity: "The first authorship ends here."
+2. In the second authorship Kierkegaard speaks in his own name, starting with a book with no pseudonym, *Works of Love*.
+
+*Works of Love* came out in 1847. Later in the second authorship he used the pseudonym Anti-Climacus for *The Sickness unto Death* and *Practice in Christianity*.
 
 ## Exam 3 — the real questions (Fri Oct 30, from Kraal's answer key)
 

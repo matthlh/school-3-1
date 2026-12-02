@@ -494,6 +494,29 @@ This recipe is Kraal's summary, not A's. The aim is life satisfaction.
 - The mystic repents out of himself. Ethical repentance brings a person into himself.
 - Sartre's bad faith and Nietzsche's *Beyond Good and Evil* are Kraal's comparisons, not B's.
 
+## The Sermon in the Ultimatum
+
+- **Who wrote it.** An unnamed pastor from Jutland. B forwards the sermon to A in the Ultimatum. Neither A nor B wrote it.
+- **When.** It ends Part II of *Either/Or* (1843), so its last sentence is the last sentence of the whole book.
+- **Main claim.** Knowing or willing a thing many times does not make it yours. Only the heart's inner movement does. "Only the truth that edifies is truth for you."
+- **Read more.** [lecture 24](lectures/24-the-sermons-last-sentence-only-the-truth-that-edifies.md). It comes from Kraal's handouts, not from a record of the class.
+
+**Key terms.**
+- **Edify** translates the Danish *opbygge*, which means to build up. It is the same word as in the *Upbuilding Discourses*.
+- **Truth as inwardness** is Climacus's name for what the last sentence says.
+
+**Names and facts to know.**
+- The sermon's title is "The Edifying in the Thought That Against God We Are Always in the Wrong".
+- Three translations of the last sentence are on Kraal's handout: Lowrie (1944), Hong and Hong (1987, "builds up") and Hannay (1992, "edifies").
+- Climacus says that in the edifying truth "for you" the subjectivity itself becomes the mark of the truth. That is how it differs from objective knowledge.
+- Climacus says every Christian truth is edifying, but not every edifying truth is Christian. The edifying is a wider category.
+- In Kraal's summary the Preacher Man tells William that people who make the right choices can end up crucified. Choose by what feels right in your soul, not by what makes you happy.
+- The second handout was T. S. Eliot's 1937 introduction to Djuna Barnes's *Nightwood*. Eliot says all who attach themselves to created objects are "eaten by the same worm".
+
+**Easy to confuse.**
+- The last sentence is the pastor's, not B's, even though B sends it.
+- "Only the truth that edifies is truth for you" is in *Either/Or*. "Truth is subjectivity" is the *Postscript*'s claim. Climacus connects them.
+
 ## After Fear and Trembling: the religious and "truth is subjectivity"
 
 - **Who wrote it.** Several pseudonyms. The table names each one.
@@ -543,6 +566,61 @@ This recipe is Kraal's summary, not A's. The aim is life satisfaction.
 - The recording says "140,000 fathoms" once. The image is 70,000.
 - The "young men" passage (Hannay p. 487) is in "Equilibrium", not in the first letter.
 
+## Climacus looks back on *Either/Or*
+
+- **Who wrote it.** Johannes Climacus, in the *Concluding Unscientific Postscript* (1846). Kraal's handout uses Hannay's 2009 translation, pp. 211–222.
+- **When.** The handout was posted for Wed Nov 25, with two journal entries from 1852.
+- **Main claim.** *Either/Or* has no result and no author on purpose, because truth is inwardness. Then the ethical itself becomes the temptation, and *Fear and Trembling* takes the next step.
+- **Read more.** [lecture 25](lectures/25-climacus-on-either-or-and-the-step-to-fear-and-trembling.md). It comes from Kraal's annotated handout, not from a record of the class.
+
+**Key terms.**
+- **Speculation** is philosophy that is indifferent to existence. *Either/Or* is an indirect polemic against it.
+- **Indirect communication** is the only way to pass on inwardness, because saying it directly is externality.
+- **The religious paradigm** is the irregular and the particular. The tragic hero expresses the universal.
+
+**Names and facts to know.**
+- Having no author is "a vehicle for distancing". Having no result expresses truth as inwardness.
+- Climacus calls A the better thinker and far the better dialectician.
+- With B "now the stage is set": an individual instead of a world of possibility. Truth is inwardness, "defined here as ethical".
+- The book's merit is that it gives no result and turns everything into inwardness.
+- In the next step the ethical becomes the temptation. No horror compares with a collision in which that happens.
+- *Fear and Trembling*: the God-relationship has come about, the leap is posited, and the absurd is the notification.
+- Journal JP 6:6823 (1852): Kierkegaard's own Or is the religious, suffering and renunciation. Kraal labels it "Either/Or/Or".
+- Journal JP 4:4998 (1852): the New Testament says "Be salt!", but Christianity now blesses temporal enjoyment.
+
+**Easy to confuse.**
+- Lecture 2 explains the missing verdict as life-views speaking for themselves. Climacus explains it as truth being inwardness.
+
+## Kraal's summary of the authorship
+
+- **Who wrote it.** Kraal. He posted it on Sun Nov 29 as "A summary I once wrote of 5000 pages of The Authorship".
+- **When.** It was posted for Mon Nov 30, the class on concluding the authorship and the second authorship.
+- **Main claim.** The first authorship is a conversation between its voices. It ends when the Ladder Climber says truth is subjectivity, and Kierkegaard then speaks in his own name.
+- **Read more.** [lecture 27](lectures/27-concluding-the-authorship-kraals-dialogue-and-the-second-authorship.md). It comes from the summary, not from a record of the class.
+
+| Voice | Pseudonym | What the voice says |
+|---|---|---|
+| John | A | He has no idea what life means and leaves when things get serious. |
+| William | B | Choose the right thing even without proof. |
+| Preacher Man | The Jutland pastor | The right choices can end in crucifixion. |
+| The Silent One | Johannes de silentio | The God-relationship comes first, as for Abraham. |
+| The Young Man | The young man of *Repetition* | His happiness was not in his own hands. |
+| The Preface Writer | Nicolaus Notabene | "Modern" certainty is a massive prejudice. |
+| The Anxious One | Vigilius Haufniensis | Adam and Eve is his story: sin and anxiety. |
+| The Bookbinder | Hilarius Bookbinder | The religious is the 70,000 fathoms. |
+| The Ladder Climber | Johannes Climacus | Even science rests on a leap, so truth is subjectivity. |
+
+**Names and facts to know.**
+- William admits he cannot prove there is a "right" thing. He says being like him is more "aesthetic".
+- The Young Man was freed from guilt only when his former girlfriend married and was happy.
+- People call the Anxious One's sense of sin a religious neurosis.
+- The biggest prejudice, says the Ladder Climber, is thinking some of us are exempt from subjectivity.
+- "The first authorship ends here." The second begins in Kierkegaard's own name with *Works of Love* (1847).
+
+**Easy to confuse.**
+- The summary gives the 70,000 fathoms to the Bookbinder. In the book Frater Taciturnus writes it, and Hilarius Bookbinder edits the volume.
+- The Ladder Climber is Climacus, not Anti-Climacus. Anti-Climacus belongs to the second authorship.
+
 ## Look-alikes
 
 ### The same thing in two texts
@@ -579,6 +657,9 @@ This recipe is Kraal's summary, not A's. The aim is life satisfaction.
 | "Despair!" and choosing oneself | B |
 | The 70,000 fathoms | Frater Taciturnus |
 | Truth is subjectivity | Johannes Climacus |
+| "Only the truth that edifies is truth for you" | The Jutland pastor, in the Sermon |
+| "Either/Or/Or" | Kraal, labelling a journal entry |
+| The voices John, William and the Ladder Climber | Kraal, in his summary |
 
 ### Names that get swapped
 
@@ -597,13 +678,11 @@ This recipe is Kraal's summary, not A's. The aim is life satisfaction.
 
 These parts of the course have no lecture page yet. Nothing about them is written here from memory.
 
-- Lecture 24 (Mon Nov 23) has no page.
-- Lecture 25 (Wed Nov 25) has no page.
-- Lecture 26 starts after *Fear and Trembling*, so that book was covered in one of those two classes.
-- The sermon in the Ultimatum has only its title and author on this page. The syllabus lists "The 'Sermon' and later writings" for Nov 23 to 27.
-- The second authorship has only the lecture 1 overview. Lecture 26 says the next class moves on to it.
+- Lectures 24, 25 and 27 come from Kraal's handouts and summary, not from records of the classes. What he said in those classes is not known.
+- *Fear and Trembling* itself was probably covered on Nov 25. Only Climacus's account of it is on this page.
+- Lecture 28 (Wed Dec 2, the political, cultural and religious articles) has no page.
+- The second authorship has only the lecture 1 overview and the last page of Kraal's summary.
 - Jaspers and Marcel (Nov 30 in the syllabus) have no page.
 - Heidegger (Dec 2) has no page.
 - Sartre and de Beauvoir (Dec 4) have no page.
 - Camus (Dec 7) has no page.
-

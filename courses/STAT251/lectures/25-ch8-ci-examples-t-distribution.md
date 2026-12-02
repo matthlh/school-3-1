@@ -1,6 +1,6 @@
 # STAT 251 — Lec 25 (Mon Nov 16) — Ch 8: confidence interval examples, the t-distribution and the interval for μ when σ is unknown
 
-This page is built from the after-class deck `Lecture_26_Chapter_8_CanvasPost_AL.pdf` (16 slides); the recording was not read for this page. Canvas numbers this class Lecture 26. Slide 3 recaps the interval from the [lec 24 page](_24-ch8-confidence-interval-for-mu.md). The [question bank](../02-questions.md) lists this lecture under "Lec 25".
+This page is built from the after-class deck `Lecture_26_Chapter_8_CanvasPost_AL.pdf` (16 slides); the recording was not read for this page. Canvas numbers this class Lecture 26. Slide 3 recaps the interval from the [lec 24 page](24-ch8-confidence-interval-for-mu.md). The [question bank](../02-questions.md) lists this lecture under "Lec 25".
 
 ## Worked example: zinc in a river (slides 4 to 8)
 

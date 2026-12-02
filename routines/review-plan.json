@@ -190,6 +190,12 @@
   "STAT251|7d–h One-way ANOVA table and the F test (SST = SSF + SSE · df k − 1, N − k, N − 1 · MS = SS/df · F = MSF/MSE · MSE estimates the common variance · reject when F > F_{k−1, N−k, α})": [
    "2026-12-14"
   ],
+  "STAT251|8a Scatter plots, explanatory and response variables, and correlation versus causation (x explanatory, fixed by the experimenter · Y the response, random for a fixed x · describe direction, form, strength and outliers · positive when high goes with high, negative when high goes with low · a lurking variable can drive both · correlation is not causation; only a designed experiment shows cause)": [
+   "2026-12-14"
+  ],
+  "STAT251|8b–c Sample covariance and correlation (cov = Σ(x − x̄)(y − ȳ)/(n − 1), shortcut (Σxy − n x̄ ȳ)/(n − 1) · large positive or negative with a linear association, small without · its size depends on the units · r = cov/(s_x s_y) · −1 ≤ r ≤ 1, sign gives direction · no units, unchanged by unit changes or by swapping x and y · linear only, not resistant to outliers, both variables quantitative)": [
+   "2026-12-14"
+  ],
   "CPSC310|What SE is (\"managing what a change costs\" · changing requirements · code vs software · analytical code design)": [
    "2026-10-29",
    "2026-12-18"
@@ -280,6 +286,18 @@
    "2026-12-18"
   ],
   "CPSC310|Data modelling (a data model: the state of every scenario in one view, in the problem domain · entity: a kind of thing · property: one simple fact per instance · relationship: labelled, a cardinality at each end · exact N, range N..M, * any · a relationship with state of its own becomes an entity · rules: derived, bound, condition · store facts, not conclusions · structure first, rules for what the diagram cannot show · check: every Given and Then phrase maps to the model · more than one model can be correct)": [
+   "2026-12-18"
+  ],
+  "CPSC310|Specifications from a data model (a data model: the data the system needs · a specification: exactly how the system behaves with it · requirements, models, specifications, code · REST specification: each Given and Then a GET, the When the one changing request · simulate an action on instances, then check every rule · a scenario as a test against a class diagram · a Given or Then that cannot be written means a missing class or method · an owner class (MediaLab) holds the collection and does the action)": [
+   "2026-12-18"
+  ],
+  "CPSC310|Non-functional requirements (functional: what the system does · non-functional: how well it does it · quality attributes · measure, threshold, specific situation · vague to specific · the happy path's seven assumptions and the quality each tests · an NFR scenario puts the broken assumption in the When · write it as a test · tensions: security and usability, performance and security, durability and privacy, performance and fairness · vague requirements rarely conflict · stakeholders set thresholds and priorities · reader: complete, consistent, precise, concise; what, not how)": [
+   "2026-12-18"
+  ],
+  "CPSC310|Designing for qualities (qualities drive design · static view: modules and dependencies · dynamic view: components and connectors · a cache for read latency, refreshed after every write · 202 Accepted with an id for long work, the client GETs the id · in-memory state is lost on restart · the first fix trades one quality for another · change when or where the work happens · the stakeholder decides, you say what each option gives up)": [
+   "2026-12-18"
+  ],
+  "CPSC310|Software process (waterfall: phases with sign-off, no going back · spiral: planning, risk analysis, engineering, evaluation · agile manifesto's four tenets · XP's five principles · TDD's four steps · Scrum: product owner, scrum lead, team, product and sprint backlogs, four meetings · Kanban: board columns, WiP limits, ship when done)": [
    "2026-12-18"
   ],
   "PHIL385|Post-Hegelian context (Hegel d. 1831 · Right/Left Hegelians · Strauss · pantheism = atheism)": [
@@ -420,6 +438,15 @@
   "PHIL385|Crumbs and Postscript: truth is subjectivity (the Postscript as appendix to the Crumbs and the close of the authorship · the 70,000 fathoms made universal · reality is concrete, language general · truth as correspondence can only be approximate · approximation, probability, choice · it holds in natural science too · the first postmodernist: Lyotard, Derrida, Foucault · the Crumbs' two possibilities: the condition of truth in us, or from without and so a saviour · Plato's doubt about the monster)": [
    "2026-12-11"
   ],
+  "PHIL385|The Sermon's last sentence: only the truth that edifies is truth for you (the Jutland pastor's sermon in the Ultimatum ends the book · the heart's inner movement makes what you know your own · opbygger: edifies or builds up · Lowrie 1944, Hong 1987, Hannay 1992 · Climacus: the subjectivity itself becomes the mark of truth · the edifying is wider than the Christian · the Preacher Man: right choices can end in crucifixion · Eliot 1937 on Nightwood: eaten by the same worm)": [
+   "2026-12-11"
+  ],
+  "PHIL385|Climacus on Either/Or and the step to Fear and Trembling (the Postscript on Either/Or, Hannay 2009 pp. 211–222 · existence against speculation · no result and no author, a vehicle for distancing · A the better dialectician · B: now the stage is set, truth is inwardness defined as ethical · no lecturing, inwardness needs indirect communication · the ethical becomes the temptation · tragic hero universal, the religious particular · Fear and Trembling: God-relationship, the leap, the absurd · journals 1852: the last Or, Be salt!)": [
+   "2026-12-11"
+  ],
+  "PHIL385|Kraal's dialogue of the authorship (the Authorship summary as a conversation · John and William: choose the right without proof · the Preacher Man · the Silent One and Abraham · the Young Man's guilt and the girl's marriage · the Preface Writer: a massive prejudice · the Anxious One: Adam and Eve, sin and anxiety · the Bookbinder's 70,000 fathoms · the Ladder Climber: science rests on a leap, truth is subjectivity · the first authorship ends · the second begins in his own name with Works of Love)": [
+   "2026-12-11"
+  ],
   "ASIA250|Defining religion, myth and ritual": [],
   "ASIA250|Aesthetic experience and the faith frame": [],
   "ASIA250|Buddhism as a world religion and the early schools (arhat vs bodhisattva)": [],
@@ -440,7 +467,9 @@
   "ASIA250|Pure Land Buddhism: the three problems in China, Amitabha, the gradual path and Shinran": [],
   "ASIA250|Chan/Zen: subitism, paradox and koans, Bodhidharma, Rinzai vs Soto and antinomianism": [],
   "ASIA250|Tantra: exoteric vs esoteric, transgression as shock therapy and the Vijnana Bhairava Tantra": [],
-  "ASIA250|Vajrayana: monastic tantra, transforming the three poisons, the subtle body, Padmasambhava and Tsongkhapa": []
+  "ASIA250|Vajrayana: monastic tantra, transforming the three poisons, the subtle body, Padmasambhava and Tsongkhapa": [],
+  "ASIA250|Dzogchen and Buddha nature: the luminous mind, embryo versus womb, and gradual versus sudden paths": [],
+  "ASIA250|Dzogchen practice: the three qualities of mind, rigpa, trekcho and thogal, the rainbow body and the four ways with the three poisons": []
  },
  "cards": {
   "cbef1775": "STAT251|1a Types of data (categorical nominal/ordinal · numerical discrete/continuous)",
