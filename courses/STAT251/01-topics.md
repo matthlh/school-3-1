@@ -108,9 +108,9 @@ review. An outcome without a code, such as 1+, is found by its words instead.
 | 8a | Spot a relationship from a scatterplot *(lec 32: direction, form, strength and outliers, positive and negative association, lurking variables, and correlation is not causation, only a designed experiment shows cause; ledger row 8a)* |
 | 8b–c | Properties of sample correlation; interpret it *(lec 32: the sample covariance with $$n - 1$$ and its shortcut, $$r = \frac{\operatorname{cov}(x, y)}{s_x s_y}$$, $$r$$ between $$-1$$ and $$1$$, no units, the same when $$x$$ and $$y$$ swap, linear only, not resistant to outliers; ledger row 8b–c)* |
 | 8d | Identify the response variable *(lec 32: the explanatory variable $$x$$ is fixed by the experimenter and the response $$Y$$ is random for a fixed $$x$$; questions sit in ledger row 8a)* |
-| 8e | Least squares estimation |
+| 8e | Least squares estimation *(lec 33: the model $$Y = \beta_0 + \beta_1 X + \varepsilon$$ with $$\varepsilon \sim N(0, \sigma^2)$$, residuals, minimizing the residual sum of squares, $$b_1 = r \frac{s_y}{s_x}$$, $$b_0 = \bar{y} - b_1 \bar{x}$$, the line through $$(\bar{x}, \bar{y})$$; ledger row 8e)* |
 | 8f | Fit a linear model via software |
-| 8g | Interpret parameter estimates |
+| 8g | Interpret parameter estimates *(lec 33: the slope as the change in predicted $$y$$ per unit of $$x$$, the intercept only near $$x = 0$$, $$r^2$$ and $$SST = SSR + SSE$$, $$s^2 = \frac{SSE}{n - 2}$$; ledger row 8g–h)* |
 | 8h | Evaluate fit via residuals |
 | 8i | Inference for the slope — CIs and tests |
 | 8j | Read software regression output |

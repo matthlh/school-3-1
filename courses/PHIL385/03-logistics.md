@@ -9,6 +9,19 @@
 - Kraal announced on Nov 25 that the in-term exams will not be scaled, because the class average is already 78%. The course mark is the in-term marks plus the final, which is worth 40%.
 - Canvas has two "students asking students for class notes" boards, one per section.
 
+## Final (Fri Dec 11, 15:30, 2.5 hours)
+- Kraal posted the format on Dec 3, in place of the cancelled Friday Dec 4 class.
+- The final has five essay questions and no multiple choice.
+- You have 2.5 hours.
+- It is closed book, written on Canvas with Respondus LockDown Browser, with no notes and no washroom visits.
+- Bring your student ID card.
+- You will be asked to evaluate ideas or arguments: say whether you agree, give reasons, and defend them for coherence, clarity, relevance and cogency.
+- The TAs mark it.
+- Examinable, to the extent covered in class: the Either/Or Preface, Diapsalmata, Musical Erotic, Unhappiest One, Shadowgraphs, Crop Rotation, Ancient Tragedy, Aesthetic Validity of Marriage, Equilibrium and the Sermon.
+- Not examinable: the digressions to other thinkers (Nietzsche, Tolstoy and others), the other seven books of The Authorship (Fear and Trembling and the rest), and the Dec 2 lecture on the Second Authorship and Works of Love.
+- The Seducer's Diary is not on the examinable list.
+- Kraal plans an optional Zoom Q&A on Monday Dec 7 at class time; email him in advance to attend.
+
 ## Readings
 - For "The Musical Erotic" (Oct 5 to Oct 14), Kraal said reading to page 110 is enough and the rest can be skimmed.
 

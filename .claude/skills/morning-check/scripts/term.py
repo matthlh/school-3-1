@@ -32,7 +32,7 @@ COURSES = {
     "STAT251": dict(days={MON, WED, FRI}, time=("08:00", 50), labs=[({FRI}, "11:00", 60)],   # lab L1K, ESB 1046
                     start=FIRST_DAY, end=LAST_DAY, skip=set()),
     "PHIL385": dict(days={MON, WED, FRI}, time=("14:00", 50), labs=[], start=FIRST_DAY, end=LAST_DAY,
-                    skip={D(2026, 9, 9)}),                                     # intro remarks only; Matt absent
+                    skip={D(2026, 9, 9), D(2026, 12, 4)}),                    # Sep 9 intro remarks only, Matt absent; Dec 4 cancelled (Kraal ill)
     "CPSC310": dict(days={TUE, THU}, time=("15:30", 90), labs=[({TUE}, "09:00", 120)],       # lab L1N, Zoom
                     start=D(2026, 9, 10), end=D(2026, 12, 3),
                     skip={D(2026, 10, 29)}),                                   # the schedule has no Thursday class on midterm day

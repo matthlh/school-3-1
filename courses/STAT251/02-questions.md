@@ -5361,6 +5361,114 @@ A lurking variable is a usually unobserved variable that influences the associat
 
 Large positive covariance goes with a positive association, large negative with a negative one, and small with neither, but "large" only means something relative to $$s_x s_y$$.
 
+## Lec 33 — Ch 11 and 2: simple linear regression, least squares and r squared (prepared 2026-12-04 from the deck, before the recording was read; Canvas calls it Lecture 34; numbers changed)
+
+### Q: In the simple linear regression model $$Y = \beta_0 + \beta_1 X + \varepsilon$$, say (a) which symbols are parameters, (b) which are random, and (c) what distribution the error term is assumed to have.
+**Topic:** 8e Least squares regression line  **Lec:** 33  **Type:** recall  **Id:** 08a08580
+**A:** Parts:
+1. (a) $$\beta_0$$, $$\beta_1$$ and $$\sigma^2$$ are parameters.
+2. (b) $$Y$$ and $$\varepsilon$$ are random.
+3. (c) $$\varepsilon \sim N(0, \sigma^2)$$, Normal with mean zero.
+
+The error term is there because real data almost never fall exactly on a line. The line $$E(Y) = \beta_0 + \beta_1 X$$ is the true, or population, regression line; the fitted line $$\hat{y} = b_0 + b_1 x$$ estimates it.
+
+### Q: A fitted line is $$\hat{y} = 6 + 1.5x$$. For the data point $$(8, 15)$$, find the residual and say whether the point lies above or below the line.
+**Topic:** 8e Least squares regression line  **Lec:** 33  **Type:** apply  **Id:** e9df3ae4
+**A:** Key:
+1. $$e = y - \hat{y} = 15 - 18 = -3$$.
+2. $$\hat{y} = 6 + 1.5 \times 8 = 18$$.
+3. The residual is negative, so the point is below the line.
+
+$$
+\begin{aligned}
+\hat{y} &= 6 + 1.5 \times 8 = 18 \\
+e &= 15 - 18 = -3
+\end{aligned}
+$$
+
+A residual is always observed minus predicted. Positive means above the line, zero means on it.
+
+### Q: What exactly does the least squares regression line minimize?
+**Topic:** 8e Least squares regression line  **Lec:** 33  **Type:** recall  **Id:** 71115419
+**A:** Key:
+1. The residual sum of squares, $$\sum (y_i - \hat{y}_i)^2$$.
+
+It is the sum of the squared vertical distances from the points to the line. Setting the partial derivatives with respect to $$b_0$$ and $$b_1$$ to zero gives the two normal equations, and solving them gives the estimates.
+
+### Q: For $$n = 6$$ pairs, $$\bar{x} = 4$$, $$\bar{y} = 20$$, $$\sum (x_i - \bar{x})(y_i - \bar{y}) = 30$$ and $$\sum (x_i - \bar{x})^2 = 12$$. Find the least squares line.
+**Topic:** 8e Least squares regression line  **Lec:** 33  **Type:** apply  **Id:** ef8d8bb9
+**A:** Key:
+1. $$b_1 = \frac{30}{12} = 2.5$$ and $$b_0 = \bar{y} - b_1 \bar{x}$$.
+2. $$b_0 = 20 - 2.5 \times 4 = 10$$.
+3. $$\hat{y} = 10 + 2.5x$$.
+
+$$
+\begin{aligned}
+b_1 &= \frac{30}{12} = 2.5 \\
+b_0 &= 20 - 2.5 \times 4 \\
+&= 10
+\end{aligned}
+$$
+
+The slope is the sum of cross-products over the sum of squares of $$x$$. The intercept comes from the fact that the line passes through $$(\bar{x}, \bar{y})$$.
+
+### Q: For a data set, $$r = 0.5$$, $$s_x = 3$$, $$s_y = 12$$, $$\bar{x} = 10$$ and $$\bar{y} = 70$$. Find the least squares line without the raw data.
+**Topic:** 8e Least squares regression line  **Lec:** 33  **Type:** apply  **Id:** 2f14e017
+**A:** Key:
+1. $$b_1 = r \frac{s_y}{s_x} = 0.5 \times \frac{12}{3} = 2$$.
+2. $$b_0 = 70 - 2 \times 10 = 50$$.
+3. $$\hat{y} = 50 + 2x$$.
+
+$$
+\begin{aligned}
+b_1 &= 0.5 \times \frac{12}{3} = 2 \\
+b_0 &= 70 - 2 \times 10 = 50
+\end{aligned}
+$$
+
+The slope always has the same sign as $$r$$, since $$s_x$$ and $$s_y$$ are positive.
+
+### Q: A least squares line has $$\bar{x} = 5$$ and $$\bar{y} = 32$$. Without knowing the slope, what does the line predict at $$x = 5$$, and why?
+**Topic:** 8e Least squares regression line  **Lec:** 33  **Type:** apply  **Id:** addd0422
+**A:** Key:
+1. $$\hat{y} = 32$$.
+2. The least squares line always passes through $$(\bar{x}, \bar{y})$$.
+
+This follows from $$b_0 = \bar{y} - b_1 \bar{x}$$: at $$x = \bar{x}$$ the prediction is $$b_0 + b_1 \bar{x} = \bar{y}$$.
+
+### Q: A study of students fits $$\hat{y} = 42 + 3.5x$$, where $$x$$ is hours studied (the data run from 2 to 15 hours) and $$y$$ is the exam score. (a) Interpret the slope. (b) Interpret the intercept, and say whether it is meaningful here.
+**Topic:** 8g–h Reading the fitted line, r squared and the sums of squares  **Lec:** 33  **Type:** apply  **Id:** 99d7f48f
+**A:** Parts:
+1. (a) Each extra hour of study raises the predicted exam score by 3.5 points.
+2. (b) The predicted score at 0 hours is 42, but no student studied near 0 hours, so it has little meaning here.
+
+The intercept is the prediction at $$x = 0$$. It helps to draw the line, but it is only interpretable when the data include $$x$$ values near 0. The line gives the estimated mean of $$y$$ at each $$x$$; individual students with the same hours still vary.
+
+### Q: The correlation between $$x$$ and $$y$$ is $$r = -0.7$$. Find the coefficient of determination and say what it means.
+**Topic:** 8g–h Reading the fitted line, r squared and the sums of squares  **Lec:** 33  **Type:** apply  **Id:** 0b225c67
+**A:** Key:
+1. $$r^2 = (-0.7)^2 = 0.49$$.
+2. 49% of the variation in $$y$$ is explained by the linear relationship with $$x$$.
+
+The sign of $$r$$ disappears when it is squared, so $$r^2$$ says how much is explained, not the direction.
+
+### Q: A regression on $$n = 12$$ pairs has $$SST = 400$$ and $$SSE = 100$$. Find (a) $$SSR$$, (b) $$r^2$$ and (c) the estimate $$s^2$$ of the error variance.
+**Topic:** 8g–h Reading the fitted line, r squared and the sums of squares  **Lec:** 33  **Type:** apply  **Id:** ed648846
+**A:** Parts:
+1. (a) $$SSR = SST - SSE = 300$$.
+2. (b) $$r^2 = \frac{SSR}{SST} = 0.75$$.
+3. (c) $$s^2 = \frac{SSE}{n - 2} = \frac{100}{10} = 10$$.
+
+$$
+\begin{aligned}
+SSR &= 400 - 100 = 300 \\
+r^2 &= \frac{300}{400} = 0.75 \\
+s^2 &= \frac{100}{12 - 2} = 10
+\end{aligned}
+$$
+
+$$SST = SSR + SSE$$: the total variation splits into the part the line explains and the part left over. The error variance divides by $$n - 2$$ because two parameters, $$\beta_0$$ and $$\beta_1$$, were estimated.
+
 ## Long problems — need paper: steps only in a normal quiz, worked in full in the Friday set
 
 ### Q: Build the stem-and-leaf plot for the deck's example 80 85 75 90 62 50 55 65 75 82 70 25 92 57 63 72 81 95 41 69. Why does the procedure say to include empty stems, and what is the median?

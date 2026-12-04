@@ -11,7 +11,7 @@
 | Exam 2 | 15% | Fri Oct 16, 2:00–2:50pm | MC, 7 questions |
 | Exam 3 | 15% | Fri Oct 30, 2:00–2:50pm | MC, 7 questions |
 | Exam 4 | 15% | Fri Nov 20, 2:00–2:50pm | MC, 7 questions |
-| Final | 40% | Fri Dec 11, 3:30pm, in person; room and length not posted yet | cumulative; course grades are often scaled up at the end and have never been scaled down |
+| Final | 40% | Fri Dec 11, 3:30pm, 2.5 hours, five essay questions, no multiple choice (Kraal, Dec 3) | cumulative; course grades are often scaled up at the end and have never been scaled down |
 
 - Exams 2, 3 and 4 are multiple choice, with 7 questions each. They are marked on factual accuracy alone. Each question is about 2.1% of the course grade.
 - The syllabus says one in-term exam is an essay exam but does not say which. The Canvas quiz pages on 2026-09-19 showed 2 questions for Exam 1 and 7 for each of the others. **Exam 1 is the essay exam.**
