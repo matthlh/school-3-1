@@ -1,13 +1,47 @@
 # PHIL 385 — Final review (Fri Dec 11, 15:30)
 
-- **When.** Friday Dec 11 at 15:30, in person. The room is not posted yet. The exam slot ends at 18:00, but the exam's length is not announced.
-- **What it covers.** The whole course. The final is cumulative and worth 40% of the grade.
-- **Format.** Not announced yet. Exams 2, 3 and 4 each had 7 multiple-choice questions, marked on factual accuracy alone.
-- **Guessing.** On those exams each question had one right answer and a wrong answer cost nothing. Answer every question.
-- **How this page is organised.** There is one section per text, in course order. Every text section has the same parts in the same order. The last two sections list what is easy to mix up and what has no notes yet.
-- **The habit that saves marks.** Always ask who is speaking. A, B, Victor Eremita and Kraal say different things, and the exam checks which one said it.
+- **When.** Friday Dec 11 at 15:30, in person. The room is not posted yet. You have 2.5 hours.
+- **Format.** Five essay questions. There is no multiple choice.
+- **Rules.** It is closed book, on Canvas with Respondus LockDown Browser. No notes are allowed. Bring your student ID card. Washroom visits are not permitted.
+- **What it covers.** Ten texts from *Either/Or*, to the extent they were covered in class. The list is in the next section.
+- **What the questions ask.** You will evaluate ideas or arguments. That means you agree or disagree, give reasons, and defend them.
+- **How it is marked.** The TAs mark it for coherence, clarity, relevance and cogency. The final is worth 40% of the grade.
+- **How this page is organised.** There is one section per examinable text. Every section ends with "Evaluate it", a reason to agree and a reason to disagree. The last sections list what is easy to mix up and what is not examinable.
+- **The habit that saves marks.** Always ask who is speaking. A, B, Victor Eremita and the pastor say different things.
+- **Q&A.** Kraal plans an optional Zoom Q&A on Monday Dec 7 at class time. Email him in advance if you want to attend.
 
-More detail is on these pages: [Exam 1 review](05-exam-review.md), [Exam 4 summary](07-exam-4-summary.md), [Exam 4 mock](08-exam-4-mock.md) and the [question bank](02-questions.md).
+More detail is on these pages: [Exam 1 review](05-exam-review.md), [Exam 4 summary](07-exam-4-summary.md) and the [question bank](02-questions.md).
+
+## What is examinable
+
+Kraal posted this list on Dec 3.
+
+| # | Text | Speaker |
+|---|---|---|
+| 1 | Preface | Victor Eremita |
+| 2 | Diapsalmata | A |
+| 3 | The Musical Erotic | A |
+| 4 | The Unhappiest One | A |
+| 5 | Shadowgraphs | A |
+| 6 | Crop Rotation | A |
+| 7 | Ancient Tragedy's Reflection in the Modern | A |
+| 8 | The Aesthetic Validity of Marriage | B |
+| 9 | Equilibrium | B |
+| 10 | The Sermon | The Jutland pastor |
+
+## How to write each answer
+
+You have 150 minutes for five questions. That is 30 minutes each: about 5 to plan and 25 to write.
+
+1. State your position in the first sentence. Say whether you agree, disagree or agree in part.
+2. Name the speaker and the text. Then lay out the argument in numbered steps.
+3. Give your reasons. Aim each one at a step of the argument, and say which step.
+4. Raise the strongest objection to your own position.
+5. Answer that objection. Then restate your position in one sentence.
+
+- Use the text's own terms and one concrete example from it. That shows relevance.
+- One clear line of argument beats three half-made ones. That shows cogency.
+- The "Evaluate it" notes below are starting points. They are not Kraal's views, so make your own case.
 
 ## Who wrote what
 
@@ -27,7 +61,7 @@ Søren Kierkegaard is the real author of every text below. He said there is "not
 | The Unhappiest One | A | Part I, piece 5 |
 | The First Love (not assigned) | A | Part I, piece 6 |
 | Crop Rotation | A | Part I, piece 7 |
-| The Seducer's Diary | Johannes, a name inside A's papers | Part I, piece 8 |
+| The Seducer's Diary (not examinable) | Johannes, a name inside A's papers | Part I, piece 8 |
 
 ### *Either/Or*: Part II
 
@@ -39,29 +73,7 @@ Part II holds B's letters to A. B is Judge William.
 | Equilibrium | B | Part II, letter 2 |
 | Ultimatum, which contains a sermon | An unnamed Jutland pastor wrote the sermon. B forwards it to A. | Part II, piece 3 |
 
-### The first authorship, 1843 to 1846
-
-These are the eight books published under invented names.
-
-| # | Book | Published | Pseudonym |
-|---|---|---|---|
-| 1 | *Either/Or* | 20 Feb 1843 | Victor Eremita (editor) |
-| 2 | *Fear and Trembling* | 16 Oct 1843 | Johannes de silentio |
-| 3 | *Repetition* | 16 Oct 1843 | Constantin Constantius |
-| 4 | *Philosophical Crumbs* (also *Fragments*) | 13 Jun 1844 | Johannes Climacus |
-| 5 | *The Concept of Anxiety* | 17 Jun 1844 | Vigilius Haufniensis |
-| 6 | *Prefaces* | 17 Jun 1844 | Nicolaus Notabene |
-| 7 | *Stages on Life's Way* | 30 Apr 1845 | Hilarius Bookbinder (editor) |
-| 8 | *Concluding Unscientific Postscript* | 27 Feb 1846 | Johannes Climacus |
-
-### The second authorship, from 1847
-
-| Book | Year | Signed by |
-|---|---|---|
-| *Works of Love* | 1847 | Kierkegaard's own name |
-| *Christian Discourses* | 1848 | Kierkegaard's own name |
-| *The Sickness unto Death* | 1849 | Anti-Climacus, edited by "S. Kierkegaard" |
-| *Practice in Christianity* | 1850 | Anti-Climacus, edited by "S. Kierkegaard" |
+*Either/Or* is the first of eight pseudonymous books (1843 to 1846). The other seven are not examinable.
 
 ## Kierkegaard's life and the authorship
 
@@ -107,14 +119,7 @@ The sources are [lecture 1](lectures/01-authorship-overview.md), [lecture 3](lec
 
 - In 1843 to 1846 he published 8 pseudonymous books and 18 upbuilding discourses.
 - The discourses are under his own name and give his own religious view. He called them "upbuilding", not sermons, because he was not ordained.
-- *Crumbs* and *Fragments* are the same book.
-- The *Postscript* is the sequel to the *Crumbs*. Both are by Johannes Climacus. It was meant to conclude the authorship.
-- Climacus writes as a non-Christian who asks how one becomes a Christian.
 - "A First and Last Explanation" (1846) is attached to the *Postscript*. It is where he says there is "not a single word" of his own in the pseudonymous books.
-- The second authorship gives his own religious view. Its pseudonym **Anti-Climacus** is a "higher" one, the ideal Christian. **Climacus** is a "lower" one.
-- *The Point of View for My Work as an Author* was written in 1848 and appeared in 1859.
-- In *Works of Love*, **preferential love** is erotic love, friendship and love of country. It is self-love in disguise.
-- **Christian neighbour-love** is commanded: "you shall love". God is the "middle term".
 - "Existentialist" is a 20th-century label. It comes from Jaspers and then Sartre.
 
 ## The three spheres
@@ -125,9 +130,8 @@ A **sphere** is a way of living. Three spheres run through the whole authorship.
 |---|---|---|
 | Aesthetic | Living for immediacy, moods, enjoyment and the interesting. | A's papers, Part I of *Either/Or*. |
 | Ethical | Letting good and evil matter. Commitment, duty and choosing oneself. | B's letters, Part II of *Either/Or*. |
-| Religious | Trust that cannot be proven. Risk. | The sermon at the end of *Either/Or*, and the books in lecture 26. |
+| Religious | Trust that cannot be proven. Risk. | The sermon at the end of *Either/Or*, which closes Part II. |
 
-- *Stages on Life's Way* is the one book that presents all three spheres in one volume.
 - "Aesthetic" has two senses. The narrow sense is the artistic category, as in "aesthetic validity". The wide sense is the aesthetic life-view in the table.
 - B's definitions: the aesthetic is how a person immediately is. The ethical is how a person becomes what he becomes. He calls the aesthetic, the ethical and the religious "the three great allies".
 - In "Ancient Tragedy" A compares the three. The tragic is like motherly love. The ethical is strict and hard. The religious is like fatherly love.
@@ -169,6 +173,12 @@ A **sphere** is a way of living. Three spheres run through the whole authorship.
 - Kraal's musician analogy illustrates Hegel's side, not Eremita's.
 - No verdict does not mean "there is no truth". The reader has to make the choice.
 - The book does not say "balance both". The title is *Either/Or*, not *Both/And*.
+
+**Evaluate it.**
+- The claim is that the outside does not show the inside, so the book gives no verdict.
+- A reason to agree: Secrets and deception are real. A view of life that someone else picks for you is not yet your own.
+- A reason to disagree: Hegel can answer that an inner life which never shows in action is empty. We do judge character by deeds.
+- Also: The book is also less neutral than Eremita says. B answers A, and the sermon gets the last word.
 
 ## The Unhappiest One
 
@@ -216,6 +226,12 @@ A **sphere** is a way of living. Three spheres run through the whole authorship.
 - Regret is not the definition. Absence from oneself is.
 - Hannay's "memory" is Hong's "recollection". Hannay's "salt in the wound" is Hong's "vinegar".
 
+**Evaluate it.**
+- The claim is that happiness is being present to oneself, and that memory and hope take a person away.
+- A reason to agree: Someone who lives only in what was or what might be does miss the life in front of him.
+- A reason to disagree: Step 1 is assumed, never argued. Memory and hope can also fill the present, as gratitude and as plans.
+- Also: B's inner history is the counter-case: a shared past is what makes a marriage rich now.
+
 ## Crop Rotation
 
 - **Who wrote it.** A. The full heading is "Crop Rotation. An attempt at a theory of social prudence."
@@ -255,6 +271,12 @@ A **sphere** is a way of living. Three spheres run through the whole authorship.
 - Fourier, Mill and Nietzsche are Kraal's context. They are not influences that A names.
 - Lecture 11 treats Don Giovanni's endless new women as the extensive method, not the intensive one.
 
+**Evaluate it.**
+- The claim is that boredom is a root of all evil and that the cure is arbitrariness with no lasting ties.
+- A reason to agree: A is right that new things wear off, so chasing novelty never ends. Limits do make people inventive.
+- A reason to disagree: The method uses other people as material. It also leaves A's mood in charge, which B calls despair.
+- Also: Friendship and marriage give goods that only a tie you cannot break off can give.
+
 ## Ancient Tragedy's Reflection in the Modern
 
 - **Who wrote it.** A. He reads it before the Symparanekromenoi. The subtitle is "An Essay in the Fragmentary Endeavour".
@@ -293,6 +315,12 @@ A **sphere** is a way of living. Three spheres run through the whole authorship.
 - "The crucifixion is the turning point from Greek to modern tragedy" is Kraal's reading.
 - Nietzsche's *amor fati* and the word "zeitgeist" are Kraal's, not A's.
 - Goethe's Faust is Kraal's example. A's is Grabbe's.
+
+**Evaluate it.**
+- The claim is that guilt shared with family, state and fate is truly tragic, and that sole responsibility ends in despair.
+- A reason to agree: Nobody chooses his family, his people or his age. Total responsibility ignores that.
+- A reason to disagree: Shared guilt can become an excuse. If an act is "as much event as action", nobody has to answer for it.
+- Also: B's reply is repentance: a person takes over his whole past, the inherited part included, and so becomes free.
 
 ### How Kraal ties the first three essays together
 
@@ -344,53 +372,40 @@ This recipe is Kraal's summary, not A's. The aim is life satisfaction.
 - Kraal says A leaves out the opera's punishment. In the text A does discuss the Commendatore's return.
 - "Music is demonic" in four steps is Kraal's argument.
 
-## The Seducer's Diary, Diapsalmata and Shadowgraphs
+**Evaluate it.**
+- The claim is that music is the best expression of desire, because both are immediate.
+- A reason to agree: Music does move people without concepts, and no description of Don Giovanni does what the opera does.
+- A reason to disagree: Music is composed with great reflection, and an opera has words. Step 4 is too quick.
+- Also: A also needs a long essay in language to say all this, which sits badly with step 2.
 
-- **Who wrote it.** Johannes the Seducer is the named diarist. A says he only found and copied it. Eremita doubts that. Kraal and the Hong edition take A to be the real author.
-- **When.** It is the eighth and last piece in Part I. Eremita dates its events to 1834.
-- **Main claim.** Johannes wants Cordelia to give herself freely. He plans every step so that she does. "Only when it is free is it beautiful."
-- **Read more.** [lectures 13 to 17](lectures/13-17-seducers-diary-and-diapsalmata.md), which come from a classmate's shared notes, and the [reading summary](readings/seducers-diary-summary.md).
-
-**The argument.** This is the order of the affair.
-1. He observes Cordelia and makes a plan.
-2. He uses Edvard, her shy suitor, to get into the house.
-3. He gets engaged to her. He proposes on August 2.
-4. He arranges things so that she breaks the engagement herself. She does on September 16.
-5. She gives herself freely, and his interest ends. The diary ends on September 24 to 25.
-
-**Key terms.**
-- **Reflective seduction** is planned and written in prose. Don Giovanni's seduction is immediate and musical.
-- **The interesting** is Johannes's goal.
-- **The double movement** is his method. His letters stir Cordelia up. His conversation cools her down.
-- **The first war** is a war of liberation. He retreats so that she pursues him. **The second war** is a war of conquest.
-- **The resistance paradox**: he wants her most while she still resists. Once she gives herself, his interest is gone.
-
-**Names and facts to know.**
-- Cordelia Wahl is 17. Edvard, a merchant's son, is Johannes's foil.
-- The epigraph is from *Don Giovanni*: the ruling passion is the young beginner.
-- Johannes calls himself an aesthete and an eroticist, not a seducer. He says no love affair should last more than six months.
-- Copenhagen read the Diary as Kierkegaard's own treatment of Regine.
-
-**Easy to confuse.**
-- The Diary is piece 8, after "Crop Rotation". One reading page says piece 7. Follow lecture 2's table.
-
-### Diapsalmata
+## Diapsalmata
 
 - A wrote them. They are the short aphorisms that open Part I.
 - Kraal reads them as the voice of someone with no belief about the meaning of life.
-- So moralizing about Johannes is hard. A's papers give no standard to moralize from.
 - Kraal says beliefs about how to live cannot be objectively verified.
 - Kraal says a precondition of life is not a meaning of life. Evolutionary biology is Kraal's example, not A's.
 - "Do it or do not do it, you will regret both" is A's line. B quotes it in his first letter.
 - The first aphorism feels the pain of being a poet. The last enjoys always having the laugh on its side.
 
-### Shadowgraphs
+**Evaluate it.**
+- The claim is A's line "Do it or do not do it, you will regret both." No choice is better than another.
+- A reason to agree: Every choice closes off the other options, so some regret is always possible.
+- A reason to disagree: Regret already assumes that something mattered. Regrets are also not equal in size.
+- Also: B's reply is that indifference is itself a choice, and he calls it despair.
+
+## Shadowgraphs
 
 - A wrote it. It is the fourth piece. Hannay calls it "Silhouettes".
 - It is A's lecture to the Symparanekromenoi on **reflective sorrow**.
 - It shows three deserted women: Marie Beaumarchais from Goethe's *Clavigo*, Donna Elvira from *Don Giovanni*, and Margarete from Goethe's *Faust*.
 - Reflective sorrow has no definite object, so it cannot come to rest. Marie cannot settle whether Clavigo deceived her.
 - Two real Exam 3 questions came from this essay.
+
+**Evaluate it.**
+- The claim is that reflective sorrow cannot rest, because it has no definite object.
+- A reason to agree: Not knowing whether you were deceived is harder to end than a plain loss. Marie shows that.
+- A reason to disagree: Rest does not have to come from knowing. A person can decide to stop asking or to forgive.
+- Also: That is B's point about the will: thought alone never settles how to live.
 
 ## The Aesthetic Validity of Marriage
 
@@ -438,6 +453,12 @@ This recipe is Kraal's summary, not A's. The aim is life satisfaction.
 - B believes in marriage. "The Judge did not believe in marriage" is backwards.
 - B says first love enters marriage unchanged and calls that a transfiguration. Kraal's diagram says romantic love seeks to transform into married love.
 - Lecture 19 ends with "some argue B is a Hegelian". In lecture 22 B breaks with Hegel.
+
+**Evaluate it.**
+- The claim is that duty is love's friend, so marriage is what lets first love last.
+- A reason to agree: Love does want to last, which is the stamp of the eternal. A promise gives it time to build an inner history.
+- A reason to disagree: A can answer that a feeling cannot be promised. Love that is owed looks like the corporal's cane.
+- Also: B also assumes there is a first love to keep. He says little about a marriage where it has gone.
 
 ## Equilibrium
 
@@ -494,6 +515,12 @@ This recipe is Kraal's summary, not A's. The aim is life satisfaction.
 - The mystic repents out of himself. Ethical repentance brings a person into himself.
 - Sartre's bad faith and Nietzsche's *Beyond Good and Evil* are Kraal's comparisons, not B's.
 
+**Evaluate it.**
+- The claim is that every aesthetic life is despair, because it rests on a condition outside the person.
+- A reason to agree: The painter who goes blind shows it. A worth that luck can remove was never secure.
+- A reason to disagree: B's own life rests on conditions too, such as a wife, work and health. And calling a contented person "in despair" cannot be tested.
+- Also: Kraal's objection is that reason might intuit the ethical. His reply for B is that one must still choose to trust it.
+
 ## The Sermon in the Ultimatum
 
 - **Who wrote it.** An unnamed pastor from Jutland. B forwards the sermon to A in the Ultimatum. Neither A nor B wrote it.
@@ -517,109 +544,11 @@ This recipe is Kraal's summary, not A's. The aim is life satisfaction.
 - The last sentence is the pastor's, not B's, even though B sends it.
 - "Only the truth that edifies is truth for you" is in *Either/Or*. "Truth is subjectivity" is the *Postscript*'s claim. Climacus connects them.
 
-## After Fear and Trembling: the religious and "truth is subjectivity"
-
-- **Who wrote it.** Several pseudonyms. The table names each one.
-- **When.** 1843 to 1846, the rest of the first authorship.
-- **Main claim.** Each book after *Fear and Trembling* points toward the religious. The religious means risk, which is trust that cannot be proven. The *Postscript* then says this holds for all truth.
-- **Read more.** [lecture 26](lectures/26-after-fear-and-trembling-the-religious-as-risk-and-truth-is-subjectivity.md). It comes from a recording that starts partway through the class.
-
-| Book | Who speaks | What Kraal took from it |
-|---|---|---|
-| *Fear and Trembling* (1843) | Johannes de silentio | "Every generation begins afresh." |
-| *Stages on Life's Way* (1845) | Frater Taciturnus, in the last part | The religious as risk. The 70,000 fathoms. |
-| *The Concept of Anxiety* (1844) | Vigilius Haufniensis | Sin, falling into sin, and angst. |
-| *Prefaces* (1844) | Nicolaus Notabene | Our age is not "the endpoint". |
-| *Philosophical Crumbs* (1844) | Johannes Climacus | Two possibilities about the condition of truth. |
-| *Concluding Unscientific Postscript* (1846) | Johannes Climacus | Truth is subjectivity. |
-
-**The argument.** These are Kraal's steps for "truth is subjectivity".
-1. Reality is concrete. Everything in it is particular.
-2. Language and thought are general.
-3. Truth is agreement between thought and reality.
-4. Something general cannot fully express something particular. So a statement is only approximate.
-5. Approximation means probability, and probability means choice. So truth is subjectivity.
-
-**Key terms.**
-- **The 70,000 fathoms** is the image of swimming with 70,000 fathoms of water under you. It stands for going by trust, without proof.
-- **Angst** is the Danish word for anxiety. This book made it a standard word in English.
-- **The condition of truth** is the ability to find the truth about life with your own reason.
-
-**Names and facts to know.**
-- "To swim in the shallows in the company of waders is not the religious." The right place to be joyful is in danger.
-- Kraal's examples of unprovable trust are a Christian, a Muslim, a Vedantic Hindu and a Jew.
-- A religious view cannot be demonstrated like a theorem in Euclid. Probability is not enough, because the religious demands the whole soul.
-- The shout to the swimmer is: "If you do not become happy now, then know that it is your own fault."
-- In the second authorship the prime example is the forgiveness of sins. Kraal calls it the one life ring.
-- *Prefaces* is only prefaces. Notabene says science has "forgotten the point of it all".
-- Kraal quoted Wittgenstein: "To believe in God is to believe that life has meaning."
-- *Fear and Trembling* closes with a disciple of Heraclitus who tried to go further and so negated the insight.
-- The *Crumbs* is about 100 pages. The *Postscript* is about 800.
-- Kraal's examples are "It's raining outside" and "He's a good guy". The claim holds in natural science too.
-- Kraal says many call Kierkegaard the first postmodernist. He named Lyotard, Derrida and Foucault.
-- The *Crumbs* sets two cases. Either we have the condition of truth in us, as Plato and Aristotle assume. Or it must come from without, and then we need a saviour.
-- Plato sometimes doubts whether he is a many-headed monster. The *Crumbs* uses that doubt.
-
-**Easy to confuse.**
-- The 70,000 fathoms is in *Stages on Life's Way*, not the *Postscript*. Frater Taciturnus writes the passage. Hilarius Bookbinder edits the whole book.
-- Kraal's order was not the order of publication. The *Crumbs* came out four days before *Anxiety* and *Prefaces*.
-- The recording says "140,000 fathoms" once. The image is 70,000.
-- The "young men" passage (Hannay p. 487) is in "Equilibrium", not in the first letter.
-
-## Climacus looks back on *Either/Or*
-
-- **Who wrote it.** Johannes Climacus, in the *Concluding Unscientific Postscript* (1846). Kraal's handout uses Hannay's 2009 translation, pp. 211–222.
-- **When.** The handout was posted for Wed Nov 25, with two journal entries from 1852.
-- **Main claim.** *Either/Or* has no result and no author on purpose, because truth is inwardness. Then the ethical itself becomes the temptation, and *Fear and Trembling* takes the next step.
-- **Read more.** [lecture 25](lectures/25-climacus-on-either-or-and-the-step-to-fear-and-trembling.md). It comes from Kraal's annotated handout, not from a record of the class.
-
-**Key terms.**
-- **Speculation** is philosophy that is indifferent to existence. *Either/Or* is an indirect polemic against it.
-- **Indirect communication** is the only way to pass on inwardness, because saying it directly is externality.
-- **The religious paradigm** is the irregular and the particular. The tragic hero expresses the universal.
-
-**Names and facts to know.**
-- Having no author is "a vehicle for distancing". Having no result expresses truth as inwardness.
-- Climacus calls A the better thinker and far the better dialectician.
-- With B "now the stage is set": an individual instead of a world of possibility. Truth is inwardness, "defined here as ethical".
-- The book's merit is that it gives no result and turns everything into inwardness.
-- In the next step the ethical becomes the temptation. No horror compares with a collision in which that happens.
-- *Fear and Trembling*: the God-relationship has come about, the leap is posited, and the absurd is the notification.
-- Journal JP 6:6823 (1852): Kierkegaard's own Or is the religious, suffering and renunciation. Kraal labels it "Either/Or/Or".
-- Journal JP 4:4998 (1852): the New Testament says "Be salt!", but Christianity now blesses temporal enjoyment.
-
-**Easy to confuse.**
-- Lecture 2 explains the missing verdict as life-views speaking for themselves. Climacus explains it as truth being inwardness.
-
-## Kraal's summary of the authorship
-
-- **Who wrote it.** Kraal. He posted it on Sun Nov 29 as "A summary I once wrote of 5000 pages of The Authorship".
-- **When.** It was posted for Mon Nov 30, the class on concluding the authorship and the second authorship.
-- **Main claim.** The first authorship is a conversation between its voices. It ends when the Ladder Climber says truth is subjectivity, and Kierkegaard then speaks in his own name.
-- **Read more.** [lecture 27](lectures/27-concluding-the-authorship-kraals-dialogue-and-the-second-authorship.md). It comes from the summary, not from a record of the class.
-
-| Voice | Pseudonym | What the voice says |
-|---|---|---|
-| John | A | He has no idea what life means and leaves when things get serious. |
-| William | B | Choose the right thing even without proof. |
-| Preacher Man | The Jutland pastor | The right choices can end in crucifixion. |
-| The Silent One | Johannes de silentio | The God-relationship comes first, as for Abraham. |
-| The Young Man | The young man of *Repetition* | His happiness was not in his own hands. |
-| The Preface Writer | Nicolaus Notabene | "Modern" certainty is a massive prejudice. |
-| The Anxious One | Vigilius Haufniensis | Adam and Eve is his story: sin and anxiety. |
-| The Bookbinder | Hilarius Bookbinder | The religious is the 70,000 fathoms. |
-| The Ladder Climber | Johannes Climacus | Even science rests on a leap, so truth is subjectivity. |
-
-**Names and facts to know.**
-- William admits he cannot prove there is a "right" thing. He says being like him is more "aesthetic".
-- The Young Man was freed from guilt only when his former girlfriend married and was happy.
-- People call the Anxious One's sense of sin a religious neurosis.
-- The biggest prejudice, says the Ladder Climber, is thinking some of us are exempt from subjectivity.
-- "The first authorship ends here." The second begins in Kierkegaard's own name with *Works of Love* (1847).
-
-**Easy to confuse.**
-- The summary gives the 70,000 fathoms to the Bookbinder. In the book Frater Taciturnus writes it, and Hilarius Bookbinder edits the volume.
-- The Ladder Climber is Climacus, not Anti-Climacus. Anti-Climacus belongs to the second authorship.
+**Evaluate it.**
+- The claim is "Only the truth that edifies is truth for you." Knowing a thing does not make it yours.
+- A reason to agree: Being right against someone you love brings no rest. The pastor's thought ends the keeping of accounts.
+- A reason to disagree: A false belief can build a person up too, so edifying cannot be the test of truth.
+- Also: The reply is that "for you" adds a condition to truth. It does not replace truth with comfort.
 
 ## Look-alikes
 
@@ -637,15 +566,6 @@ This recipe is Kraal's summary, not A's. The aim is life satisfaction.
 | Marriage | First letter: it is aesthetic and keeps first love. | "Equilibrium": every man's duty, and the relationship is the absolute. |
 | The meaning of life | Diapsalmata lecture: A has no belief about it. | "Equilibrium": B says A makes sorrow the meaning of life, and calls that despair. |
 
-### Two seducers
-
-| | Don Giovanni | Johannes |
-|---|---|---|
-| Text | "The Musical Erotic" | "The Seducer's Diary" |
-| Kind of seduction | Immediate and musical | Reflective, planned, in prose |
-| What he desires | Woman in general | One woman, Cordelia |
-| What marks him | The catalogue | Her free gift of herself |
-
 ### Who said it
 
 | Words | Speaker |
@@ -655,34 +575,23 @@ This recipe is Kraal's summary, not A's. The aim is life satisfaction.
 | The three-part recipe and the "three arts" | Kraal, about A |
 | No verdict between A and B | Victor Eremita |
 | "Despair!" and choosing oneself | B |
-| The 70,000 fathoms | Frater Taciturnus |
-| Truth is subjectivity | Johannes Climacus |
 | "Only the truth that edifies is truth for you" | The Jutland pastor, in the Sermon |
-| "Either/Or/Or" | Kraal, labelling a journal entry |
-| The voices John, William and the Ladder Climber | Kraal, in his summary |
 
 ### Names that get swapped
 
 | Pair | How to keep them apart |
 |---|---|
-| Climacus and Anti-Climacus | Climacus signs the *Crumbs* and the *Postscript* in the first authorship. Anti-Climacus signs two books in the second. |
-| Three men called Johannes | The Seducer is in the Diary. De silentio signs *Fear and Trembling*. Climacus signs the *Crumbs* and the *Postscript*. |
-| Victor Eremita and Hilarius Bookbinder | Both are editors. Eremita edits *Either/Or*. Bookbinder edits *Stages on Life's Way*. |
-| *Crumbs* and *Fragments* | They are the same book. |
 | Silhouettes and Shadowgraphs | They are the same essay. |
 | Papageno and Tamino | Papageno is A's second stage. |
 | Grabbe's Faust and Goethe's Faust | A uses Grabbe's in "Ancient Tragedy". Margarete in "Shadowgraphs" is from Goethe's. |
 | B the Hegelian and B against Hegel | Lecture 19 reports the Hegelian reading. In lecture 22 B denies that good and evil are a category of thought. |
 
-## Not on this page yet
+## Not examinable
 
-These parts of the course have no lecture page yet. Nothing about them is written here from memory.
+Kraal listed these on Dec 3. Do not spend time on them.
 
-- Lectures 24, 25 and 27 come from Kraal's handouts and summary, not from records of the classes. What he said in those classes is not known.
-- *Fear and Trembling* itself was probably covered on Nov 25. Only Climacus's account of it is on this page.
-- Lecture 28 (Wed Dec 2, the political, cultural and religious articles) has no page.
-- The second authorship has only the lecture 1 overview and the last page of Kraal's summary.
-- Jaspers and Marcel (Nov 30 in the syllabus) have no page.
-- Heidegger (Dec 2) has no page.
-- Sartre and de Beauvoir (Dec 4) have no page.
-- Camus (Dec 7) has no page.
+- The Seducer's Diary is not on the examinable list.
+- The other seven books of the first authorship are out. That includes *Fear and Trembling* and the *Postscript*.
+- The Dec 2 lecture on the second authorship and *Works of Love* is out.
+- The digressions to other thinkers are out. Examples are Nietzsche, Tolstoy, Plato, Sartre and Fourier.
+- Lines on this page that say "Kraal's, not A's" are there only so that you do not credit them to the text.
