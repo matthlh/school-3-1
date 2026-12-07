@@ -110,9 +110,9 @@ review. An outcome without a code, such as 1+, is found by its words instead.
 | 8d | Identify the response variable *(lec 32: the explanatory variable $$x$$ is fixed by the experimenter and the response $$Y$$ is random for a fixed $$x$$; questions sit in ledger row 8a)* |
 | 8e | Least squares estimation *(lec 33: the model $$Y = \beta_0 + \beta_1 X + \varepsilon$$ with $$\varepsilon \sim N(0, \sigma^2)$$, residuals, minimizing the residual sum of squares, $$b_1 = r \frac{s_y}{s_x}$$, $$b_0 = \bar{y} - b_1 \bar{x}$$, the line through $$(\bar{x}, \bar{y})$$; ledger row 8e)* |
 | 8f | Fit a linear model via software |
-| 8g | Interpret parameter estimates *(lec 33: the slope as the change in predicted $$y$$ per unit of $$x$$, the intercept only near $$x = 0$$, $$r^2$$ and $$SST = SSR + SSE$$, $$s^2 = \frac{SSE}{n - 2}$$; ledger row 8g–h)* |
+| 8g | Interpret parameter estimates *(lec 33: the slope as the change in predicted $$y$$ per unit of $$x$$, the intercept only near $$x = 0$$, $$r^2$$ and $$SST = SSR + SSE$$, $$s^2 = \frac{SSE}{n - 2}$$; lec 34 adds $$SSR$$, $$SSE$$ and $$r^2 = \frac{SSR}{SST}$$ with a full worked example; ledger row 8g–h)* |
 | 8h | Evaluate fit via residuals |
-| 8i | Inference for the slope — CIs and tests |
+| 8i | Inference for the slope — CIs and tests *(lec 34: $$H_0: \beta_1 = 0$$ for a useful linear relationship, $$t = \frac{b_1}{s_{b_1}}$$ with $$n - 2$$ degrees of freedom, $$s_{b_1} = \frac{s}{s_x \sqrt{n - 1}}$$, the interval $$b_1 \pm t_{\alpha/2,\, n-2}\, s_{b_1}$$; ledger row 8i)* |
 | 8j | Read software regression output |
 
 ---
@@ -165,3 +165,4 @@ Topics that are easy to mix up. When a quiz picks a question from one, a questio
 | 6c Difference of two means with a pooled variance | 5k t-distribution and the confidence interval for μ with σ unknown | Both use a t table value and an estimated standard deviation, but the one-sample method uses s/√n with n − 1 degrees of freedom, while the two-sample method pools two variances, uses s_p√(1/n1 + 1/n2) and has n1 + n2 − 2 degrees of freedom. |
 | 7d–h One-way ANOVA table and the F test | 6c Difference of two means with a pooled variance | Both pool the groups' variances under an equal-variance assumption, but the two-sample test compares two means with a t statistic on n1 + n2 − 2 degrees of freedom, while ANOVA compares three or more with F = MSTr/MSE on (k − 1, n − k) degrees of freedom and rejects in the upper tail only. |
 | 8b–c Sample covariance and correlation | 3j–k Covariance, sums and the sample mean | Both are called covariance, but Chapter 4's Cov(X, Y) = E(XY) − E(X)E(Y) is a property of two random variables worked out from probabilities, while the Chapter 11 sample covariance is computed from n data pairs and divides by n − 1; and only the correlation, which divides by both standard deviations, has no units and can be read as strong or weak. |
+| 8i Inference for the slope | 5g–i Hypothesis tests about μ | Both are t tests with the same reject rule, but the slope test uses $$t = \frac{b_1}{s_{b_1}}$$ with $$n - 2$$ degrees of freedom because two parameters were estimated, while the test about one mean uses $$\frac{\bar{x} - \mu_0}{s / \sqrt{n}}$$ with $$n - 1$$. |

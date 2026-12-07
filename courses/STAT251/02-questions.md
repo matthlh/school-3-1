@@ -5469,6 +5469,77 @@ $$
 
 $$SST = SSR + SSE$$: the total variation splits into the part the line explains and the part left over. The error variance divides by $$n - 2$$ because two parameters, $$\beta_0$$ and $$\beta_1$$, were estimated.
 
+## Lec 34 — Ch 11 and 2: r squared, the sums of squares, and inference for the slope (prepared 2026-12-07 from the after-class decks; Canvas calls them Lectures 35 and 36; numbers changed)
+
+### Q: A regression of house price on floor area gives a sample correlation of $$r = -0.8$$. Find $$r^2$$ and say what it means in this setting.
+**Topic:** 8g–h Reading the fitted line, r squared and the sums of squares  **Lec:** 34  **Type:** apply  **Id:** a85521cc
+**A:** Key:
+1. $$r^2 = (-0.8)^2 = 0.64$$.
+2. 64% of the variation in house price is explained by the linear relationship with floor area.
+
+Squaring removes the sign, so $$r^2$$ says how much is explained, not the direction. The other 36% is left in $$SSE$$, the unexplained part.
+
+### Q: A regression on $$n = 18$$ pairs has $$SST = 900$$ and $$SSR = 740$$. Find $$SSE$$, the estimate $$s$$ of $$\sigma$$, and $$r^2$$.
+**Topic:** 8g–h Reading the fitted line, r squared and the sums of squares  **Lec:** 34  **Type:** apply  **Id:** 9488ccd5
+**A:** Key:
+1. $$SSE = SST - SSR = 160$$, then $$s^2 = \frac{SSE}{n - 2} = \frac{160}{16} = 10$$.
+2. $$s = \sqrt{10} = 3.16$$.
+3. $$r^2 = \frac{740}{900} = 0.822$$.
+
+$$
+\begin{aligned}
+SSE &= 900 - 740 = 160 \\
+s^2 &= \frac{160}{18 - 2} = 10 \\
+s &= 3.16 \\
+r^2 &= \frac{740}{900} = 0.822
+\end{aligned}
+$$
+
+The divisor is $$n - 2$$ because the slope and the intercept were both estimated.
+
+### Q: To decide whether there is a useful linear relationship between $$x$$ and $$y$$, state the hypotheses about the slope, and say why that null hypothesis is the right one.
+**Topic:** 8i Inference for the slope  **Lec:** 34  **Type:** recall  **Id:** f151a21e
+**A:** Key:
+1. $$H_0: \beta_1 = 0$$ against $$H_1: \beta_1 \neq 0$$.
+2. With no linear relationship the true line is flat, so its slope is zero.
+
+The test is two-sided because a useful relationship can be positive or negative. Rejecting $$H_0$$ is evidence that the slope is something other than zero.
+
+### Q: In the test of $$H_0: \beta_1 = 0$$ on $$n$$ pairs, give the test statistic, its distribution under $$H_0$$, and the formula for the standard error of the slope.
+**Topic:** 8i Inference for the slope  **Lec:** 34  **Type:** recall  **Id:** c50cd31d
+**A:** Parts:
+1. $$t_{obs} = \frac{b_1}{s_{b_1}}$$.
+2. A t distribution with $$n - 2$$ degrees of freedom.
+3. $$s_{b_1} = \frac{s}{s_x \sqrt{n - 1}}$$, with $$s = \sqrt{\frac{SSE}{n - 2}}$$.
+
+In general the statistic is $$\frac{b_1 - \beta_1}{s_{b_1}}$$; under $$H_0$$ the $$\beta_1$$ is 0. Two degrees of freedom are lost because $$b_0$$ and $$b_1$$ were both estimated.
+
+### Q: A regression on $$n = 12$$ pairs gives $$b_1 = 0.45$$ with standard error $$s_{b_1} = 0.25$$. Test $$H_0: \beta_1 = 0$$ against $$H_1: \beta_1 \neq 0$$ at $$\alpha = 0.05$$, and state the conclusion.
+**Topic:** 8i Inference for the slope  **Lec:** 34  **Type:** apply  **Id:** 98bfb7f1
+**A:** Key:
+1. $$t_{obs} = \frac{0.45}{0.25} = 1.8$$, compared with $$t_{0.025,\, 10} = 2.228$$.
+2. $$|1.8| < 2.228$$, so do not reject $$H_0$$.
+3. There is not enough evidence of a useful linear relationship between $$x$$ and $$y$$.
+
+The degrees of freedom are $$n - 2 = 10$$. Not rejecting does not prove the slope is zero; the data just cannot rule it out.
+
+### Q: A regression on $$n = 22$$ pairs gives $$b_1 = 1.2$$ and $$s_{b_1} = 0.25$$. Find a 95% confidence interval for the true slope, and say whether a test of $$H_0: \beta_1 = 0$$ at $$\alpha = 0.05$$ would reject.
+**Topic:** 8i Inference for the slope  **Lec:** 34  **Type:** apply  **Id:** 59eb3ea1
+**A:** Key:
+1. $$1.2 \pm t_{0.025,\, 20} \times 0.25 = 1.2 \pm 2.086 \times 0.25$$.
+2. The interval is $$1.2 \pm 0.52$$, which is $$(0.68, 1.72)$$.
+3. Yes, it rejects, because 0 is outside the interval.
+
+$$
+\begin{aligned}
+\text{margin} &= 2.086 \times 0.25 \\
+&= 0.52 \\
+\text{CI} &= (0.68,\ 1.72)
+\end{aligned}
+$$
+
+The interval estimates the true average change in $$y$$ for a one-unit increase in $$x$$. A two-sided test at $$\alpha$$ and a $$(1 - \alpha)100\%$$ interval always agree.
+
 ## Long problems — need paper: steps only in a normal quiz, worked in full in the Friday set
 
 ### Q: Build the stem-and-leaf plot for the deck's example 80 85 75 90 62 50 55 65 75 82 70 25 92 57 63 72 81 95 41 69. Why does the procedure say to include empty stems, and what is the median?
@@ -7186,3 +7257,43 @@ r &= \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{40 \times 32}} \\
 $$
 
 An observational study like this cannot show that sleep causes higher scores; a lurking variable such as how organised a student is could drive both.
+
+### Q: For 12 delivery routes, $$x$$ is the distance in km and $$y$$ the delivery time in minutes. The summaries are $$\sum x = 600$$, $$\sum y = 420$$, $$\sum x^2 = 32000$$, $$\sum y^2 = 16100$$ and $$\sum xy = 22600$$. (a) Find the correlation $$r$$. (b) Find the least squares line. (c) Interpret the slope. (d) Predict the mean time for a 60 km route. (e) Find the residual for the route with $$x = 70$$ and $$y = 53$$. (f) What share of the variation in time does the line explain?
+**Topic:** 8e Least squares regression line  **Lec:** 34  **Type:** apply  **Id:** 81b36c93
+**A:** Steps:
+1. (a) $$\bar{x} = 50$$, $$\bar{y} = 35$$; $$S_{xx} = 32000 - 12(50^2) = 2000$$, $$S_{yy} = 16100 - 12(35^2) = 1400$$, $$S_{xy} = 22600 - 12(50)(35) = 1600$$, so $$r = \frac{1600}{\sqrt{2000 \times 1400}} = 0.956$$.
+2. (b) $$b_1 = \frac{1600}{2000} = 0.8$$ and $$b_0 = 35 - 0.8 \times 50 = -5$$, so $$\hat{y} = -5 + 0.8x$$.
+3. (c) Each extra km adds 0.8 minutes to the predicted delivery time.
+4. (d) and (e) $$\hat{y}(60) = 43$$ minutes; $$\hat{y}(70) = 51$$, so the residual is $$53 - 51 = 2$$.
+5. (f) $$r^2 = 0.956^2 = 0.914$$, so about 91.4% of the variation is explained.
+
+$$
+\begin{aligned}
+s_x &= \sqrt{\frac{2000}{11}} = 13.48 \\
+s_y &= \sqrt{\frac{1400}{11}} = 11.28 \\
+\operatorname{cov} &= \frac{1600}{11} = 145.45 \\
+r &= \frac{145.45}{13.48 \times 11.28} \\
+&= 0.956
+\end{aligned}
+$$
+
+The deck's route goes through $$s_x$$, $$s_y$$ and the covariance, then $$b_1 = r \frac{s_y}{s_x}$$; using $$S_{xy}$$ and $$S_{xx}$$ directly gives the same 0.8 with less rounding. The intercept, $$-5$$ minutes at 0 km, has no meaning because no route is near 0 km.
+
+### Q: Continuing the 12 delivery routes with $$\hat{y} = -5 + 0.8x$$, $$SST = 1400$$, $$SSR = 1280$$ and $$s_x = 13.48$$: (a) estimate $$\sigma$$. (b) Test at $$\alpha = 0.05$$ whether there is a useful linear relationship between distance and time. (c) Find a 95% confidence interval for the true average change in time per extra km.
+**Topic:** 8i Inference for the slope  **Lec:** 34  **Type:** apply  **Id:** a8333826
+**A:** Steps:
+1. (a) $$SSE = 1400 - 1280 = 120$$, $$s^2 = \frac{120}{10} = 12$$, so $$s = 3.464$$.
+2. (b) $$H_0: \beta_1 = 0$$ against $$H_1: \beta_1 \neq 0$$; $$s_{b_1} = \frac{3.464}{13.48 \sqrt{11}} = 0.0775$$.
+3. (b) $$t_{obs} = \frac{0.8}{0.0775} = 10.3$$ against $$t_{0.025,\, 10} = 2.228$$, so reject $$H_0$$: strong evidence of a useful linear relationship.
+4. (c) $$0.8 \pm 2.228 \times 0.0775 = 0.8 \pm 0.173$$, which is $$(0.627, 0.973)$$ minutes per km.
+
+$$
+\begin{aligned}
+s_{b_1} &= \frac{3.464}{13.48 \times 3.317} \\
+&= 0.0775 \\
+t_{obs} &= \frac{0.8}{0.0775} \\
+&= 10.3
+\end{aligned}
+$$
+
+The degrees of freedom are $$n - 2 = 10$$ for both the test and the interval. The interval leaves out 0, which matches the rejection in (b).
