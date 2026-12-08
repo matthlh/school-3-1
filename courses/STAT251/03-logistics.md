@@ -44,6 +44,7 @@
 - There is no make-up final; a missed final goes to Science Advising within 72 hours for deferred standing.
 - The module has six practice problem sets with separate solutions, and a formula sheet to model yours on.
 - Extra office hours for Dec 8–14 will be posted by Dec 7.
+- TA Johnson's extra office hour on Fri Dec 11 moved to 13:00–15:00, on Zoom and in ESB 1045.
 - Only practice set 1 is a full final-style paper. Sets 2 to 6 are shorter and each covers a block of chapters.
 
 | Practice set | Chapters | What is in it | When to use it |
