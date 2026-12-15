@@ -1,11 +1,12 @@
 # CPSC 310 — Final review (Fri Dec 18, 12:00)
 
-- The final is on Fri Dec 18 from 12:00 to 14:30. The room is not posted yet.
+- The final is on Fri Dec 18 from 12:00 to 14:30 in OSB1. Bring your UBC ID.
 - It is worth 40% of the course grade.
 - It is cumulative. Any lecture from the first to the last can appear.
 - It is closed book and on paper. No devices are allowed.
 - The instructor said it is longer than the midterm, with more code to read and write and with open-ended design questions.
-- The midterm allowed one handwritten sheet. These notes do not record yet whether the final allows one, so check Piazza.
+- You may bring one cheat sheet: 8.5 by 11, handwritten, both sides. It is collected at the end.
+- The instructors say to spend more time on the topics after the midterm, because those have not been tested yet. Everything else can still appear.
 - Every question shows code or a design you have not seen. It asks what is wrong, what you would change, and why.
 - This page follows the lectures in order. Each idea has a plain sentence, a small problem, the fix, the exact term, the cue to look for, and one trap.
 - The code here is new. None of it comes from the slides.
@@ -1386,7 +1387,7 @@ class CachedStore implements VisitStore {
 
 ## 15. Software process
 
-This section comes from [lecture 22](lectures/22-modern-software-collaboration-ai.md). Its deck link served the lecture 21 deck, so this section comes from the reader's Process chapter. Check it once the real deck is posted.
+This section comes from the reader's Process chapter, because [lecture 22](lectures/22-modern-software-collaboration-ai.md) never got a deck of its own. Study it last. The reason is under The last two lectures, at the end of this page.
 
 **In plain words.** A process says who does what and when. It keeps every stakeholder aware of what is asked of them.
 
@@ -1475,7 +1476,40 @@ This section comes from [lecture 22](lectures/22-modern-software-collaboration-a
 | Scenario and NFR scenario | A scenario says what the system does in one situation. | An NFR scenario puts a broken assumption, such as a restart, into the When to test how well it does it. |
 | Static and dynamic view | Static: modules joined by dependencies, such as imports. | Dynamic: running components joined by connectors, such as a call at run time. |
 
-## Not on this page yet
+## The last two lectures
 
-- Lecture 22 (Tue Dec 1), Modern Software Collaboration and AI, has no deck yet. Section 15 comes from the reader and may not match what was taught.
-- Lecture 23 (Thu Dec 3), Course Review, has not been held yet.
+### Lecture 22 (Tue Dec 1), Modern Software Collaboration and AI
+
+- No deck was ever posted for this lecture. Checked on Dec 15: its link still serves the lecture 21 deck.
+- So nothing on this page comes from what was taught that day. Section 15 is the reader's Process chapter, which is the closest match.
+- It is the least likely section to be tested. There are three reasons.
+    1. The course review deck lists every topic of the term, and process is not on the list.
+    2. No post on Piazza mentions waterfall, Scrum or any other process.
+    3. The instructors say the final has the same kinds of problem as the midterm: reading code, writing code, diagrams and models. Process fits none of them.
+- It is still course material, so read section 15 once and put the Scrum and Kanban table on the cheat sheet. Do not spend more than 20 minutes on it.
+- If the practice final has a process question, tell me and this section gets more weight.
+
+### Lecture 23 (Thu Dec 3), Course Review
+
+- This lecture had no new material. It gave the exam logistics at the top of this page, the study tips below, and one summary of the term.
+- The summary: the course asked one question all term, **what makes the next change cheap?** It asked it at five sizes.
+
+| Size | The question | Topics | Sections here |
+|---|---|---|---|
+| Classes | Can I change one part of my code without breaking another part? | Coupling, cohesion, refactoring | 1 to 3 |
+| Seams | Can I check my change without the rest of the system? | Testability, test doubles, DIP and LSP, strong tests and partitioning | 4 to 6 |
+| Modules | Can new variation be added without editing existing code? | Design patterns, boundaries | 7 and 8 |
+| Contracts | Can I change my side without breaking your side? | API design, versioning, REST | 9 and 10 |
+| Systems | Are we building the right thing, and will it hold up when deployed? | Scenarios, data models, specifications, non-functional requirements, architecture | 11 to 14 |
+
+- Use the table on an open-ended design question. Say which size the problem is at, then answer that row's question with that row's terms.
+- **Trap.** A design question can sit at two sizes. A slow route is a systems problem (performance), and its fix can be a contracts change (a new status code). Name both.
+
+### The deck's study tips
+
+1. Focus on the topics the midterm did not cover, and on the ones you are unsure about.
+2. Redo the activities in the `lecture_code` repository. Look at the answers only after trying.
+3. Redo the labs.
+4. Write the cheat sheet. The deck says its value is the review, not the reference.
+5. Print the practice final (Piazza @364), time it, then mark it with the posted solutions.
+6. Make up one exam-style question of your own.
