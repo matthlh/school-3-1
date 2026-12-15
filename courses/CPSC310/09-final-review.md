@@ -1,5 +1,7 @@
 # CPSC 310 — Final review (Fri Dec 18, 12:00)
 
+## Exam at a glance
+
 - The final is on Fri Dec 18 from 12:00 to 14:30 in OSB1. Bring your UBC ID.
 - It is worth 40% of the course grade.
 - It is cumulative. Any lecture from the first to the last can appear.
@@ -8,25 +10,82 @@
 - You may bring one cheat sheet: 8.5 by 11, handwritten, both sides. It is collected at the end.
 - The instructors say to spend more time on the topics after the midterm, because those have not been tested yet. Everything else can still appear.
 - Every question shows code or a design you have not seen. It asks what is wrong, what you would change, and why.
-- This page follows the lectures in order. Each idea has a plain sentence, a small problem, the fix, the exact term, the cue to look for, and one trap.
+- This page follows the lectures in order. Each idea has a plain explanation, a small problem, a fix and the exact exam term.
 - The code here is new. None of it comes from the slides.
 - For more detail, use the [midterm review](05-exam-review.md), the [cheat sheet](06-cheat-sheet.md) and the [question bank](02-questions.md).
 
+## Start here
+
+If you have not reviewed past lecture 9, begin with **Part 1** below. It rebuilds the course's basic way of thinking about code changes before introducing the later material. Then go through **Part 2** in order. The final is cumulative, so Part 1 still matters. Give most of your extra time to material after the midterm and to REST, which was excluded from it. Lectures 10–12 were within the midterm's scope.
+
+### The course in one sentence
+
+Most questions ask how to make a change easier to make and safer to check. First find where the change has to go. Then decide how to check it. Then check whether it breaks another part of the system.
+
+### A two-part route through this page
+
+| Study part | Lectures | Plain question | Sections |
+|---|---:|---|---|
+| **1. Rebuild the basics** | 1–9 | Where does a change spread, and how can I test it? | Course idea, §§1–6, then Adapter, Composite and Decorator in §7. |
+| **2. Continue into system design** | 10–23 | How should parts connect, and how do we describe what the system must do? | State in §7, then §§8–15. Spend most time on post-midterm lectures and REST. |
+
+Lecture 1 gives the course's main idea: software engineering manages the cost of future changes. The first part of this page explains that idea inside code and tests. The second part follows it outward to system boundaries, APIs, requirements and architecture.
+
+### Part 1: rebuild the foundations
+
+Read these in order. The bold term is the name to use in an exam answer.
+
+1. **Coupling** asks how many parts must change together.
+2. **Cohesion** asks whether each part has one clear job.
+3. **Refactoring** changes the code's structure while keeping its behaviour the same.
+4. **Testability** asks whether a test can choose the inputs and see the result.
+5. **Test doubles and LSP** explain how to replace dependencies in tests and when a subtype can safely stand in for its parent.
+6. **Strong tests** help choose examples and check code behaviour.
+7. **Adapter, Composite and Decorator** give three ways to make a likely change local. State is in Part 2 because it first appears in lecture 10.
+
+At the end of each section, pause and say what change is difficult in the example, where that change would land, and what the proposed fix makes easier. That is enough to keep the terms connected to their purpose.
+
+### Part 2: add the later material
+
+Start with the remaining pattern, **State**, then continue through boundaries, API design, REST, modelling, specifications, requirements and architecture. These topics move from organizing code to describing how a whole system should behave. Section 15, software process, is reader material and is marked for a brief pass at the end.
+
+| Later topic | Plain question |
+|---|---|
+| State and boundaries | How can the core rules stay separate from files, networks and other details? |
+| API design and REST | How can one part change without surprising its callers? |
+| Models and specifications | How can we describe required behaviour precisely enough to check it? |
+| Non-functional requirements and architecture | How should the design meet measurable qualities such as performance and durability? |
+
+You do not need to know every term before starting. Each section gives the everyday meaning first, then the term the exam expects. When a term is unfamiliar, read its example and ask what change would make the example break.
+
+### A short glossary before the details
+
+- A **component** is one part of a program, such as a class, function or service.
+- A **dependency** is something one part needs from another part.
+- An **interface** is the small set of operations one part promises to provide.
+- A **test double** is a stand-in used in a test instead of a real dependency.
+- A **contract** says what a method needs and what it promises to do.
+- A **scenario** describes what a user or another system does and what should happen.
+- **LSP** is the substitution rule: code that expects a parent type should still work with a child type.
+- **REST** is a way to structure web requests around named things and standard HTTP methods.
+
+The [midterm review](05-exam-review.md) and [cheat sheet](06-cheat-sheet.md) are references when a term needs more practice. The [question bank](02-questions.md) is for trying exam-style questions after reading a section.
+
 ## How to answer a code question
 
-Every question about a fragment is asking what the next change would cost. Use these steps.
+When a question shows code, explain both what you see and why it matters. Use this order.
 
-1. Read what the question wants: a name, a comparison, a change or a reason.
-2. Name the problem with the course's term. Example: "connascence of value".
-3. Point at the line that shows it. Quote it or give its number.
-4. Say what it costs. Say which future change gets harder. Say how many places need an edit. Say whether a missed place fails when compiling or only when running.
-5. Give the change. Write a few lines of TypeScript, or one sentence.
-6. Say what the change costs. Most fixes add an interface, a class or one more layer to read.
+1. Answer what the question asks first: give the verdict, name, comparison or change.
+2. Point to the code that supports your answer. Give a line number or quote a short fragment.
+3. Name the course idea. If you are stuck on the jargon, explain it in everyday words first, then use the matching term from the section.
+4. Explain the cost: what future change gets harder, how many places need edits, and whether a missed edit is caught before the program runs.
+5. Show the fix. Write a few lines of TypeScript when the question asks for code.
+6. Mention the fix's downside when it matters. A new interface or class can make one change easier but adds another piece to understand.
 
 - Never write "this is bad design" alone. Always name the cost.
 - For true or false, give the verdict first and the reason second.
 
-## 1. Coupling
+## 1. Where a change spreads (coupling)
 
 This section comes from [lecture 2](lectures/02-coupling.md).
 
@@ -117,7 +176,7 @@ reserve({ room: 201, start: 14, end: 16 });
 - **How to spot it.** The same literal in several files is Value. A long argument list of one type is Position. Two places that each do half of one job, such as writing and reading a file format, is Algorithm.
 - **Trap.** When several types are true, answer with the strongest one. The order is Name, Type, Value, Position, Algorithm.
 
-## 2. Cohesion
+## 2. Whether each part has one job (cohesion)
 
 This section comes from [lecture 3](lectures/03-cohesion-refactoring.md).
 
@@ -163,7 +222,7 @@ A **binding** is something two lines share. Check all three for a pair of lines.
 - **How to spot it.** A `Util` class. A field that only a few methods use. A line that shares almost nothing with the lines around it.
 - **Trap.** Low cohesion and high coupling cost different things. Low cohesion means you must read unrelated code first, and an edit can break an unrelated feature. High coupling means the edit lands in many places, and one is easy to miss.
 
-## 3. Refactoring and code smells
+## 3. Improving structure without changing behaviour (refactoring and code smells)
 
 This section comes from [lecture 3](lectures/03-cohesion-refactoring.md) and [lecture 4](lectures/04-refactoring.md).
 
@@ -282,7 +341,7 @@ abstract class Export {
 
 - There are three signs a change will be hard. The same edit is needed in several places. The edit will collide with a teammate's work. The code is too hard to understand.
 
-## 4. Testability
+## 4. Making code easier to test (testability)
 
 This section comes from [lecture 5](lectures/05-testability.md).
 
@@ -371,7 +430,7 @@ expect(tank.level()).to.equal(5);   // then it holds 5
 - **How to spot it.** A promise in the comment that no public method lets a test check.
 - **Trap.** Do not fix this by making the field public. Add a read-only query, and only for the promised state.
 
-## 5. Test doubles, DIP and LSP
+## 5. Replacing dependencies safely in tests (test doubles, DIP and LSP)
 
 This section comes from [lecture 6](lectures/06-test-doubles-dip-lsp.md).
 
@@ -465,7 +524,7 @@ Any code that calls `box.put("a long message")` on a `Mailbox` now throws when t
 - **How to spot it.** `extends`, plus a child method with an extra `if (...) throw`. Or a child that skips something the parent did.
 - **Trap.** Compiling proves nothing here. The compiler checks the shape, not the contract. A test double is a subtype of its interface, so the same rule decides whether a double is valid.
 
-## 6. Strong tests
+## 6. Choosing tests that catch mistakes
 
 This section comes from [lecture 7](lectures/07-test-robustness.md) and [lecture 12](lectures/12-api-design-evolution.md).
 
@@ -545,7 +604,7 @@ Tests written from the spec come first. Tests that follow the shape of the code 
 
 - Test each thing at the narrowest level that can see the bug. Then tests do not fail for the wrong reason.
 
-## 7. Design patterns
+## 7. Making a likely change easier (design patterns)
 
 This section comes from [lecture 8](lectures/08-patterns-adapter-composite.md), [lecture 9](lectures/09-patterns-composite-decorator.md) and [lecture 10](lectures/10-patterns-state.md).
 
@@ -718,7 +777,7 @@ class Door {
 - Before adding an extension point, ask three things. What will vary? What must stay stable for the code that depends on it? Is the variation really likely?
 - **Trap.** "State makes a new state cheap and a new action cheap" is false. The new action is the expensive direction.
 
-## 8. Boundaries
+## 8. Keeping business rules separate from outside details (boundaries)
 
 This section comes from [lecture 11](lectures/11-boundaries.md).
 
@@ -772,7 +831,7 @@ export function canAddVisit(
 - **Testing each part.** Unit tests with a fake store cover the core. A few integration tests with a temp file cover the adapter. One or two end-to-end tests cover the wiring.
 - **Trap.** This adapter is not quite lecture 8's. Here the core owns the interface. In the Adapter pattern the interface sits on the client's side of a foreign library.
 
-## 9. API design and change
+## 9. Designing an interface that can change safely (API design and change)
 
 This section comes from [lecture 12](lectures/12-api-design-evolution.md).
 
@@ -863,7 +922,7 @@ search("owl", 5);   // new callers may pass a limit
 
 - For a REST route, ship the breaking version as `/v2/...` beside the old route. Mark the old route as deprecated. Remove it once every client has moved.
 
-## 10. HTTP and REST
+## 10. Designing web requests around things (HTTP and REST)
 
 This section comes from Lab 1, [lecture 13](lectures/13-rest-api-design.md) and [lecture 15](lectures/15-rest-api-design-cont.md).
 
@@ -966,7 +1025,7 @@ async function nightly(): Promise<void> {
 - **How to spot it.** A call to an `async` function with no `await` and no `return` in front of it.
 - **Trap.** The compiler does not catch a missing `await`. The failure becomes a rejected Promise that nothing handles.
 
-## 11. Modelling
+## 11. Describing the system before coding (modelling)
 
 This section comes from [lecture 16](lectures/16-modelling-specification.md), [lecture 17](lectures/17-modelling-scenarios.md) and [lecture 18](lectures/18-modelling-data.md).
 
@@ -1140,7 +1199,7 @@ The steps for building one:
 - **More than one model can be correct.**
 - **Trap.** A data model has no operations and no preconditions. Do not answer a data-model question with lecture 16's vocabulary.
 
-## 12. From a data model to a specification
+## 12. Turning a model into checkable behaviour (specification)
 
 This section comes from [lecture 19](lectures/19-specification-validation.md).
 
@@ -1215,7 +1274,7 @@ it("books a visit", () => {
 - **How to spot it.** A test with a blank or a `???` where a Given line should be.
 - **Trap.** The fix is not to delete the Given line. The line shows that no class can answer the question, so add the class or the method that can.
 
-## 13. Non-functional requirements
+## 13. Describing qualities such as speed and reliability (non-functional requirements)
 
 This section comes from [lecture 20](lectures/20-non-functional-requirements.md).
 
@@ -1302,7 +1361,7 @@ it("a booked visit survives a restart", async () => {
 - The conflict shows up when the requirements become specific.
 - Stakeholders stay involved. They choose the thresholds and they say which requirement wins.
 
-## 14. Designing for qualities
+## 14. Choosing a design to meet those qualities (architecture)
 
 This section comes from [lecture 21](lectures/21-architecture.md).
 
@@ -1385,7 +1444,7 @@ class CachedStore implements VisitStore {
 - When two qualities do conflict, the stakeholder decides. Your job is to say clearly what each option gives up.
 - **Trap.** The 202 design's pending list lost on a restart has no fix in the deck. A good answer moves that state to disk before answering 202 and restarts pending jobs on start-up, then says it makes the answer slower.
 
-## 15. Software process
+## 15. How teams organize software work (software process)
 
 This section comes from the reader's Process chapter, because [lecture 22](lectures/22-modern-software-collaboration-ai.md) never got a deck of its own. Study it last. The reason is under The last two lectures, at the end of this page.
 
