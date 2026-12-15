@@ -21,6 +21,21 @@
 - Schedule: Lab 7 is released early and holds testable material, with the lab slot used to meet the D3 group. Tue Oct 27 is a review lecture (topic poll the week before). Thu Oct 29 lecture is cancelled. Office hours continue.
 - The two earlier classmate reports, all true/false or all multiple choice, were both wrong. Piazza @180 confirmed the mixed format.
 
+## Final exam (Piazza @377, Kyle, Dec 14)
+
+- Fri Dec 18, 12:00 to 14:30, in OSB1. Arrive 15 minutes early with UBC ID, pens, pencils and erasers; phones, watches and smart glasses off and in the bag.
+- The final is on paper, with the same problem types as the midterm and the practice final: some code to write, boxes to fill in, multiple choice, and some diagramming and modelling.
+- It covers the whole term. Kyle suggests weighting study by how well the midterm content went.
+- The practice final is Piazza @364. Kyle recommends printing it and doing it on paper.
+- The lecture activities are in the `lecture_code` GitHub repository, and Kyle suggests redoing some.
+- Cheat sheet: one 8.5 by 11 sheet, handwritten on both sides, verified and collected at the end.
+
+| Extra office hours | Where | Who |
+|---|---|---|
+| Tue Dec 15, 13:00–15:00 | ICCS X139 | Kevin |
+| Thu Dec 17, 10:00–11:00 | DEMCO Table 2 | Victor |
+| Thu Dec 17, 15:00–17:00 | ICCS 306 | Kyle |
+
 ## AutoTest — how the project deliverables are graded (course site, 2026-09-16)
 - Code is graded automatically on every push to `main`.
 - Feedback on a specific commit is requested by posting a **commit comment** reading `@310-bot #d1` (the deliverable number changes per deliverable). A commit *message* does not work, and neither does a comment on a pull request.

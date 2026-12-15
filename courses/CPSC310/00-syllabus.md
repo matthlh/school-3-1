@@ -13,7 +13,7 @@
 | D3 ×2 | 5% | project, in pairs; half autograded, half design analysis |
 | D4 ×2 | 5% | project, in pairs; half autograded, half design analysis |
 | **Midterm** | **25%** | **Thu Oct 29, 19:00–21:00**, in person, on paper, covers weeks 1–6 |
-| **Final** | **40%** | **Fri Dec 18, 12:00–14:30**, in person, cumulative; room not posted yet |
+| **Final** | **40%** | **Fri Dec 18, 12:00–14:30**, in person, cumulative; room OSB1 |
 
 **65% is two closed-book exams.** The "project is everything" reputation comes from earlier
 versions of the course and does not apply to 26W1.
