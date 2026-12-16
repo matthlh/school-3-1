@@ -13,6 +13,43 @@
 - This page follows the lectures in order. Each idea has a plain explanation, a small problem, a fix and the exact exam term.
 - The code here is new. None of it comes from the slides.
 - For more detail, use the [midterm review](05-exam-review.md), the [cheat sheet](06-cheat-sheet.md) and the [question bank](02-questions.md).
+- For a timed run, use [practice final 2](10-practice-final-2.md) after the instructors' practice final.
+
+## What the final looks like
+
+This comes from the instructors' practice final (Piazza @364). They say the real exam may differ in length and topics, so treat the layout as likely and the topics as a sample.
+
+### Layout
+
+- There are four long problems worth 100 points in 150 minutes. That is 1.5 minutes a point.
+- Plan 1.3 minutes a point, which leaves 20 minutes to check: 20 minutes for a 15-point problem, 32 for 25 points and 39 for 30 points.
+- Each problem gives one piece of code or one set of requirements, then 5 to 10 small parts about it.
+- The code is in a separate booklet. Answers go on the exam paper.
+- No questions are answered during the exam. If something is unclear, write down what you assumed.
+
+### The five kinds of answer
+
+| Kind | Marks | What to do |
+|---|---|---|
+| True or false | +1 right, -0.25 wrong, 0 blank | Always answer. Even a coin flip gains on average. |
+| Multiple choice | The mark if right, 0 if wrong | Always answer. |
+| Multiple answer | +0.5 for each right pick, -0.25 for each wrong pick | Tick an option when you give it better than a one-in-three chance. |
+| Justification | One or two sentences | Name the course term and point at a line. The boxes are small on purpose. |
+| Code box | Valid TypeScript only | Pseudocode and descriptions earn nothing. Most answers are under 5 lines. |
+
+### The shapes of problem
+
+| Shape | What you are given | What you do | Method |
+|---|---|---|---|
+| Partition marking | A documented function and six tests. | Mark which tests fall in the same partition, then write a test for a partition nobody covers. | Section 6 |
+| A signature change | Two classes and a change to one method's parameters. | Count the call sites, name the connascence, say what a missed call does, refactor, justify. | Section 1 |
+| REST violations | A list of routes with sample responses. | Say whether a constraint is broken and prove it with a sequence of requests. | Section 10 |
+| Pattern refactor | Code with type checks or status checks, and a feature request. | Describe the direct change, fill in the pattern, then say which classes a second feature touches. | Section 7 |
+| Requirements to tests | A list of rules, half-written scenarios, a half-drawn data model and an interface. | Finish the scenarios and the model, then write the scenarios as mocha tests. | Sections 11 and 12 |
+
+- The instructors' practice final uses these five shapes on partitioning, connascence, REST, Composite and modelling.
+- [Practice final 2](10-practice-final-2.md) uses the same layout on the other topics: testability and doubles, API change, State and Decorator, and qualities.
+- Do the instructors' practice final first, on paper and timed. Then do practice final 2.
 
 ## Start here
 
@@ -175,6 +212,30 @@ reserve({ room: 201, start: 14, end: 16 });
 - **The reader's term.** This is **connascence of position**. The fix weakens it to connascence of name.
 - **How to spot it.** The same literal in several files is Value. A long argument list of one type is Position. Two places that each do half of one job, such as writing and reading a file format, is Algorithm.
 - **Trap.** When several types are true, answer with the strongest one. The order is Name, Type, Value, Position, Algorithm.
+
+### Exam method: a signature change
+
+The exam shows a method, its callers and a change to the method's parameters. Work through it in this order.
+
+1. **Degree.** Count the call sites that must be edited. Count calls, not methods. A call inside a loop is one call site.
+2. **Type of connascence.** Parameters reordered or inserted is Position. A literal with a shared meaning is Value. A renamed method is Name.
+3. **A missed call.** Look at the types of the arguments that moved.
+    - Same types, such as three strings: it compiles, it runs, and it is wrong with no error.
+    - Different types: the compiler flags it.
+4. **Refactor.** Replace the parameter list with one object parameter. Write the new signature. Then rewrite each call line with named keys.
+5. **Justify.** The callers now agree on names, not on order. A misspelt or missing key fails to compile, and the order of keys does not matter. Position has become Name.
+
+```ts
+// before: three strings in a fixed order
+book(memberId: string, classId: string, mat: string): void
+
+// after: one object, so the order no longer matters
+book(b: { memberId: string; classId: string; mat: string }): void
+
+desk.book({ classId: "yoga-7", memberId: "m4", mat: "blue" });
+```
+
+- **Trap.** "It will throw an error" is usually wrong for swapped strings. The wrong value is stored or looked up, and nothing fails.
 
 ## 2. Whether each part has one job (cohesion)
 
@@ -553,6 +614,43 @@ declare function fare(age: number): string;
 - **Trap.** A value in the middle of a class, such as 30, is not a boundary test. Values outside the parameter type, such as the string "30", are not tested at all.
 - The deck tests the value on each side of an edge. If a question asks for three values at an edge, give the one before it, the edge and the one after it.
 
+### Exam method: which tests share a partition
+
+The exam gives a documented function and a few tests. It asks which tests fall in the same partition, once by input and once by output. The two answers are different.
+
+**Input partitioning** looks only at the arguments.
+
+1. For each parameter, list its classes: valid, and one class for each way of being invalid. A parameter with a fixed set of values, such as `"adult" | "child"`, has one class per value.
+2. Multiply the counts across parameters. Three classes times two values is six input partitions.
+3. Two tests share an input partition when every argument falls in the same class.
+
+**Output partitioning** looks only at the result.
+
+1. List every different result the comment promises. Each returned value or range is one. Each kind of error is one.
+2. Two tests share an output partition when they expect the same result.
+
+```ts
+/** A swim costs $4 for a child and $7 for an adult.
+ *  Lengths must be positive. More than 80 lengths is refused.
+ *  @throws RangeError if lengths is not positive
+ *  @throws TooManyError if lengths is above 80 */
+declare function swimFee(lengths: number, who: "adult" | "child"): number;
+
+/* T1 */ expect(swimFee(10, "adult")).to.equal(7);
+/* T2 */ expect(swimFee(30, "adult")).to.equal(7);
+/* T3 */ expect(swimFee(20, "child")).to.equal(4);
+/* T4 */ expect(() => swimFee(0, "child")).to.throw(RangeError);
+```
+
+| View | Partitions | Who shares |
+|---|---|---|
+| Input | Lengths has 3 classes (not positive, 1 to 80, above 80). Who has 2. That makes 6. | T1 and T2 share (valid, adult). T3 and T4 are each alone. |
+| Output | $4, $7, `RangeError`, `TooManyError`. That makes 4. | T1 and T2 share $7. T3 and T4 are each alone. |
+
+- A test for an uncovered input partition: `expect(() => swimFee(90, "adult")).to.throw(TooManyError);`. It also covers the missing output partition.
+- **Trap.** Do not split the inputs by the result they lead to. A result is an output partition. Split inputs only by what the comment says about the inputs themselves.
+- **Trap.** When the question says "mark the other tests in the same partition", a test that is alone gets "None".
+
 ### Coverage
 
 **In plain words.** Coverage says how much of the code the tests ran. It does not say the tests checked anything.
@@ -777,6 +875,22 @@ class Door {
 - Before adding an extension point, ask three things. What will vary? What must stay stable for the code that depends on it? Is the variation really likely?
 - **Trap.** "State makes a new state cheap and a new action cheap" is false. The new action is the expensive direction.
 
+### Exam method: pre-analysis, refactor, post-analysis
+
+The exam's pattern problem has three stages. The four questions at the top of this section are the content. This is the order they are asked in.
+
+1. **Pre-analysis.** A feature must be added to the code as it is. List the edits with line numbers. Then name the pain: **scatter** (the same edit in several methods) and **tangle** (each method mixes every case).
+2. **Refactor.** The interface is given. You fill in the class that uses it, and it must be **oblivious**: no `instanceof`, no status check, only calls through the interface. Then you write the new class for the feature, and the existing code must not change.
+3. **Post-analysis.** A second feature is a new operation. Say which classes change in the old design and in the new one.
+
+| Second feature | Old design | Pattern design |
+|---|---|---|
+| A new kind (a leaf, an extra, a state) | Every method that checks the kind. | One new class. |
+| A new operation or event | The one class that holds the checks. | The interface and every class that implements it. |
+
+- **Trap.** In the post-analysis, tick the interface too. A new method starts there.
+- **Trap.** "Oblivious" fails the moment the class names a concrete type. A loop over `this.items` that calls `item.total()` is oblivious. A loop that asks `item instanceof Box` is not.
+
 ## 8. Keeping business rules separate from outside details (boundaries)
 
 This section comes from [lecture 11](lectures/11-boundaries.md).
@@ -988,6 +1102,28 @@ GET /spots?from=40           the request says where to start
 | **Connectedness** | Responses link to related resources. | Does the client ever build a URL itself? | A response that returns only ids |
 
 - **Trap.** `/more` breaks Statelessness. Returning only ids breaks Connectedness. The reader puts both under statelessness, so use the deck's two names when asked which constraint is broken.
+
+### Exam method: prove a violation with requests
+
+The exam gives a list of routes and asks whether one constraint is broken. "Yes" earns little alone. The marks are for a short sequence of requests that shows it.
+
+| Constraint | The sequence that proves a violation |
+|---|---|
+| **Idempotency** | Send the same GET, PUT or DELETE twice and show the state differs after the second. A PUT that adds to a value is the usual case. |
+| **Statelessness** | Send the same request twice and show the answer depends on an earlier request, such as a `/next` route. |
+| **Connectedness** | Start at the top route and follow the responses. Stop at the first request whose URL needs an id or link that no response gave you. |
+| **Uniform Interface** | Point at the verb in a path, or at a method used against its meaning, such as a GET that changes data. |
+
+```text
+PUT /carts/c9/items/pen          body {"count": 2}   → 200 {"count": 2}
+PUT /carts/c9/items/pen/extra    body {"add": 1}     → 200 {"count": 3}
+PUT /carts/c9/items/pen/extra    body {"add": 1}     → 200 {"count": 4}
+```
+
+- The last two requests are identical and the state changed twice, so this PUT is not idempotent.
+- When the answer is "no violation", justify it the same way: show the sequence and say why the state or the path is fine.
+- **Trap.** Idempotency is about the state on the server, not the response. A second DELETE that returns 404 is still idempotent.
+- **Trap.** Check connectedness on the responses, not the routes. A route can exist and still be unreachable when no response gives its ids.
 
 ### Where REST fits poorly
 
@@ -1274,6 +1410,34 @@ it("books a visit", () => {
 - **How to spot it.** A test with a blank or a `???` where a Given line should be.
 - **Trap.** The fix is not to delete the Given line. The line shows that no class can answer the question, so add the class or the method that can.
 
+### Exam method: finish the scenarios, the model and the tests
+
+The exam's modelling problem gives a list of rules and three half-finished pieces. Each has its own check.
+
+**A scenario with blanks.**
+
+1. For a blank Then, list everything the action changes: what moved, what was removed, every counter or score, whose turn it is, and whether something is now over or full.
+2. For a blank Given, write the one fact that makes the Then true. For a refused action, it is the rule that refuses it.
+3. Leave out anything the action does not touch. The question says "every detail needed, nothing extra".
+
+**A data model with blanks.**
+
+1. Go through the rules one line at a time. Each fact needs a property, a relationship or a rule.
+2. A property is a simple value with a type, such as `score: number`.
+3. "Has many" is never a list property. It is a relationship with a cardinality at each end.
+4. A fact that follows from other facts is not stored.
+
+**Tests from an interface.**
+
+1. Build the Given with the setup object the interface offers.
+2. Make the When one call.
+3. Write one `expect` for each Then line, and no others.
+4. For a refused action, wrap the call: `expect(() => game.move(...)).to.throw();`. Then assert that the state is unchanged.
+5. Read the interface's comments for how things are numbered, such as rows from 1, and use the scenario's own numbers.
+
+- **Trap.** A Given that the setup object cannot express has to be built with calls before the When.
+- **Trap.** An assertion the scenario does not state can fail for a reason the scenario is not about.
+
 ## 13. Describing qualities such as speed and reliability (non-functional requirements)
 
 This section comes from [lecture 20](lectures/20-non-functional-requirements.md).
@@ -1545,8 +1709,8 @@ This section comes from the reader's Process chapter, because [lecture 22](lectu
     1. The course review deck lists every topic of the term, and process is not on the list.
     2. No post on Piazza mentions waterfall, Scrum or any other process.
     3. The instructors say the final has the same kinds of problem as the midterm: reading code, writing code, diagrams and models. Process fits none of them.
+    4. The instructors' practice final has no process question.
 - It is still course material, so read section 15 once and put the Scrum and Kanban table on the cheat sheet. Do not spend more than 20 minutes on it.
-- If the practice final has a process question, tell me and this section gets more weight.
 
 ### Lecture 23 (Thu Dec 3), Course Review
 

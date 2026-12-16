@@ -94,6 +94,8 @@ const MAIN: [string, string][] = [
   ['05-exam-review.md', 'Exam review'],
   ['07-exam-4-summary.md', 'Exam 4 summary'],
   ['08-exam-4-mock.md', 'Exam 4 mock'],
+  ['10-practice-final-2.md', 'Practice final 2'],
+  ['11-practice-final-2-solutions.md', 'Practice final 2 solutions'],
   ['06-cheat-sheet.md', 'Cheat sheet'],
 ]
 
@@ -101,6 +103,7 @@ const MAIN: [string, string][] = [
 const MAIN_TAB: Record<string, CourseTab> = {
   '02-questions.md': 'study', '05-exam-review.md': 'study', '06-cheat-sheet.md': 'study',
   '07-exam-4-summary.md': 'study', '08-exam-4-mock.md': 'study', '09-final-review.md': 'study',
+  '10-practice-final-2.md': 'study', '11-practice-final-2-solutions.md': 'study',
   '00-syllabus.md': 'materials', '03-logistics.md': 'materials', '04-ask-kraal.md': 'materials',
   '01-topics.md': 'progress',
 }
