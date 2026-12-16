@@ -51,9 +51,65 @@ This comes from the instructors' practice final (Piazza @364). They say the real
 - [Practice final 2](10-practice-final-2.md) uses the same layout on the other topics: testability and doubles, API change, State and Decorator, and qualities.
 - Do the instructors' practice final first, on paper and timed. Then do practice final 2.
 
+## What to study first
+
+This ranks the sections by how likely each is to fill a whole problem on the final. It is my estimate, not the instructors' list. It assumes the exam asks about the main ideas and not the small details.
+
+The ranking uses four pieces of evidence.
+
+1. What the instructors' practice final tests.
+2. The instructors' advice to spend more time on topics after the midterm, because those have not been tested yet.
+3. Which topics had a lab or a project deliverable.
+4. The list of topics on the course review deck.
+
+If you are short of time, follow this order and not the lecture order.
+
+### Almost certain: a whole problem each
+
+| Rank | Topic | Read | Why | You are ready when you can |
+|---:|---|---|---|---|
+| 1 | Scenarios, data models and tests from a specification | [Section 11](09-final-review.md#11-describing-the-system-before-coding-modelling) and [Section 12](09-final-review.md#12-turning-a-model-into-checkable-behaviour-specification) | 30 points on the practice final. After the midterm. Labs 9 and 10 and D4. | Finish a Given, When, Then. Fill in properties and cardinalities. Write a mocha test from an interface. |
+| 2 | REST | [Section 10](09-final-review.md#10-designing-web-requests-around-things-http-and-rest) | On the practice final. Left off the midterm on purpose. D4. | Explain the four methods and the four constraints. Prove a violation with a sequence of requests. Pick 400, 404 or 422. |
+| 3 | Design patterns | [Section 7](09-final-review.md#7-making-a-likely-change-easier-design-patterns) | 30 points on the practice final. Lab 5. | Do the pre-analysis, fill in the pattern and say which classes a new feature touches, for Composite, Decorator and State. |
+| 4 | Coupling and connascence | [Section 1](09-final-review.md#1-where-a-change-spreads-coupling) | On the practice final. The base of the whole course. | Count call sites. Name the type of connascence. Rewrite a parameter list as an object. |
+| 5 | Choosing tests by partition | [Section 6](09-final-review.md#6-choosing-tests-that-catch-mistakes), first part | 15 points on the practice final. | List input and output partitions. Say which tests share one. Write a test for a missing one. |
+
+### Likely: a problem or half a problem
+
+| Rank | Topic | Read | Why | You are ready when you can |
+|---:|---|---|---|---|
+| 6 | Non-functional requirements | [Section 13](09-final-review.md#13-describing-qualities-such-as-speed-and-reliability-non-functional-requirements) | After the midterm and never tested. Not on the practice final, so the real exam may use it. | Turn "fast" into a measure, a threshold and a situation. Break one happy-path assumption and name the quality. |
+| 7 | Designing for qualities | [Section 14](09-final-review.md#14-choosing-a-design-to-meet-those-qualities-architecture) | After the midterm and never tested. | Explain the cache and the 202 design. Say which quality each one helps and which it harms. Tell a dependency from a connector. |
+| 8 | Testability, test doubles, DIP and LSP | [Section 4](09-final-review.md#4-making-code-easier-to-test-testability) and [Section 5](09-final-review.md#5-replacing-dependencies-safely-in-tests-test-doubles-dip-and-lsp) | Lab 4. The exam wants handwritten code, and a stub or a spy is easy to ask for. | Spot a hidden input and a hidden output. Pass dependencies in. Write a stub and a spy. Use the LSP table. |
+| 9 | API design and change severity | [Section 9](09-final-review.md#9-designing-an-interface-that-can-change-safely-api-design-and-change) | Labs 6 and 7. It pairs with REST in one problem. | Name the four principles on a fragment. Label a change MAJOR, MINOR or PATCH. Turn a MAJOR change into a MINOR one. |
+
+### Possible: a few marks inside another problem
+
+| Rank | Topic | Read | You are ready when you can |
+|---:|---|---|---|
+| 10 | Cohesion and the three bindings | [Section 2](09-final-review.md#2-whether-each-part-has-one-job-cohesion) | Say why a class has low cohesion and what that costs. |
+| 11 | Refactoring and code smells | [Section 3](09-final-review.md#3-improving-structure-without-changing-behaviour-refactoring-and-code-smells) | Name feature envy, a magic value and duplicate code, and give the fix for each. |
+| 12 | Boundaries | [Section 8](09-final-review.md#8-keeping-business-rules-separate-from-outside-details-boundaries) | Say what belongs in the core and at the edge, and what a port is. |
+| 13 | Coverage and test levels | [Section 6](09-final-review.md#6-choosing-tests-that-catch-mistakes), second part | Count the tests for full branch coverage. Say which level of test should catch a bug. |
+
+### Unlikely: read once
+
+| Rank | Topic | Read |
+|---:|---|---|
+| 14 | Software process | [Section 15](09-final-review.md#15-how-teams-organize-software-work-software-process) |
+| 15 | The Lab 1 details and "Where REST fits poorly" | The end of [Section 10](09-final-review.md#10-designing-web-requests-around-things-http-and-rest) |
+
+### How to spend the time
+
+- Ranks 1 to 5: about 35 minutes each. Read the section's "Exam method", then do that problem on the instructors' practice final.
+- Ranks 6 to 9: about 30 minutes each. Then do the matching problem on [practice final 2](10-practice-final-2.md).
+- Ranks 10 to 13: about 10 minutes each. Read the "How to spot it" and "Trap" lines only.
+- Ranks 14 and 15: 20 minutes in total.
+- That is about 6 hours of reading and practice, before the two timed runs.
+
 ## Start here
 
-If you have not reviewed past lecture 9, begin with **Part 1** below. It rebuilds the course's basic way of thinking about code changes before introducing the later material. Then go through **Part 2** in order. The final is cumulative, so Part 1 still matters. Give most of your extra time to material after the midterm and to REST, which was excluded from it. Lectures 10–12 were within the midterm's scope.
+If you have not reviewed past lecture 9, begin with **Part 1** below. It rebuilds the course's basic way of thinking about code changes before introducing the later material. Then go through **Part 2** in order. If you are short of time, use the ranking under **What to study first** above. The final is cumulative, so Part 1 still matters. Give most of your extra time to material after the midterm and to REST, which was excluded from it. Lectures 10–12 were within the midterm's scope.
 
 ### The course in one sentence
 
