@@ -83,6 +83,10 @@ Never edit the ledger's All-topics rows by hand. The scripts own them.
      give the key, plus one sentence from the explanation when the core needs it to make sense. A detail from the
      explanation that is not in the key is labelled "Not needed for full marks:" or left out, never added as if it
      were required.
+   - **Check before correcting (Matt, 2026-12-15).** Before giving a correction, read the key against its source (the
+     item's `Page:`, the reader, the final review, a lab's marked answer). Give only what the source supports, name
+     the source in the feedback, and label anything that is your own reasoning as yours. A key sentence stronger than
+     its source is fixed in the bank the same turn. He cannot check the material himself, so he relies on this.
    - **Term or idea.** When his word differs from the key's term, find out whether the idea is right before you
      grade. If his wording fits both a right and a wrong reading (he said "pure desire" for desire desiring), ask
      one short question first: "What do you mean by pure desire?" Then:
@@ -97,6 +101,10 @@ Never edit the ledger's All-topics rows by hand. The scripts own them.
    - **Bad question.** When he says a question or its key is wrong or ambiguous, grade it `-` (not assessed), fix it
      in the bank before the session ends, and never count it as a miss (Matt, 2026-11-01).
    - **CPSC 310:** a correct answer with no reason is `~` until he gives the why. Ask "why?" once.
+   - **CPSC 310 in exam form (Matt, 2026-12-15).** Ask every CPSC 310 question the way the exams do: a code fragment
+     or a set of requirements first, then small parts that are true or false with a justification, multiple choice,
+     or a code box of a few lines of TypeScript. When the picked question is a bare recall ("name the four …"), ask an
+     applied variant on a fragment that needs the same terms; its grade is the question's grade.
    - **STAT 251:** apply/derive needs the method, not the number. Right number, no method = `~`.
    - **Long problems** (flagged `long: steps only`; they sit under `## Long problems` in the bank): ask for the
      steps, not the arithmetic. He names the method for each part and gives its setup line: which events or which
@@ -219,7 +227,7 @@ when it really is that day's quiz, `--date <its date>` grades it as that day.
   session with room makes first contact early. A topic due as a whole with none of its questions due on its own (the
   exam-week sweep, a Next moved to a lighter day) gets its best question into the due pool, but not in `--long`,
   `--transit` or `--sprint` when a question that mode leaves out is what made it due; plus a small bonus for
-  the question types that course's exam rewards (CPSC 310 recall/critique · STAT 251 apply/derive · PHIL 385 and
+  the question types that course's exam rewards (CPSC 310 apply/critique, with recall ranked last by `TYPE_LAST` so it is asked only when its topic has nothing else · STAT 251 apply/derive · PHIL 385 and
   ASIA 250 recall).
 - **Interleave:** within the quotas, breadth first: every topic gets one question before any topic gets a second
   (Matt, 2026-11-01: a 50-question session had asked 24 topics, three questions each for the X ones, and nothing from
@@ -377,6 +385,10 @@ so the hosted notes site shows the new schedule. Nothing to commit → it says s
 commit message, never an attribution trailer.
 
 ## Tuning log
+- 2026-12-15: three days before the CPSC 310 final a session came out as 9 recall questions of 10, and Matt asked for
+  quizzing "like the exams / finals". `TYPE_PREF` for CPSC 310 had recall first; it is now apply, critique, derive,
+  recall, and `TYPE_LAST` ranks its recall questions below every other question of their pool. The same pick then gave
+  10 apply or critique questions. CPSC 310 questions are asked in exam form (step 3).
 - 2026-11-06 (review of Codex's fixes): an adversarial review on copies of the real data found that unasked cards
   pinned every topic's Next to its Last (55 topics due every day after all-O sessions, against 18 by Nov 11 now), that
   a stale miss from September turned today's `O` into an `X` row, that an answer to a question retagged mid-session

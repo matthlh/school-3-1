@@ -1093,6 +1093,15 @@
     [
      "2026-10-10",
      "O"
+    ],
+    [
+     "2026-12-15",
+     "X",
+     {
+      "cause": "concept",
+      "event_id": "771a21a091e848ee908d93d7f62cbbb2",
+      "session_id": "2026-12-15-quiz-182706"
+     }
     ]
    ]
   },
@@ -2208,6 +2217,66 @@
       "cause": "forgot",
       "event_id": "637b92cd06a24482ab2b1d08ed5d834a",
       "session_id": "2026-11-20-quiz-000701"
+     }
+    ]
+   ]
+  },
+  "1405dc93": {
+   "course": "CPSC310",
+   "topic": "Coupling & connascence",
+   "history": [
+    [
+     "2026-12-15",
+     "~",
+     {
+      "cause": "concept",
+      "event_id": "301e0c574fae40da8bd9037ae3dbc215",
+      "session_id": "2026-12-15-quiz-182706"
+     }
+    ]
+   ]
+  },
+  "8fa7b810": {
+   "course": "CPSC310",
+   "topic": "Controllability and observability",
+   "history": [
+    [
+     "2026-12-15",
+     "~",
+     {
+      "cause": "concept",
+      "event_id": "bf1c822430d4484aad5ab3e7b4d9136f",
+      "session_id": "2026-12-15-quiz-182706"
+     }
+    ]
+   ]
+  },
+  "9c87204b": {
+   "course": "CPSC310",
+   "topic": "Test doubles and LSP substitutability",
+   "history": [
+    [
+     "2026-12-15",
+     "~",
+     {
+      "cause": "concept",
+      "event_id": "22d0039b3886480592ca69df2b3beda9",
+      "session_id": "2026-12-15-quiz-182706"
+     }
+    ]
+   ]
+  },
+  "2f60ea2b": {
+   "course": "CPSC310",
+   "topic": "Testable by design",
+   "history": [
+    [
+     "2026-12-15",
+     "X",
+     {
+      "cause": "forgot",
+      "event_id": "3f7aad817de94872ae15b831b6975661",
+      "session_id": "2026-12-15-quiz-182706"
      }
     ]
    ]
@@ -3735,6 +3804,45 @@
      "~"
     ]
    ]
+  },
+  {
+   "id": "2026-12-15-quiz-182706",
+   "date": "2026-12-15",
+   "mode": "quiz",
+   "n": 5,
+   "note": "",
+   "results": [
+    [
+     2,
+     "fb0997f4",
+     "CPSC310",
+     "X"
+    ],
+    [
+     3,
+     "1405dc93",
+     "CPSC310",
+     "~"
+    ],
+    [
+     4,
+     "8fa7b810",
+     "CPSC310",
+     "~"
+    ],
+    [
+     5,
+     "9c87204b",
+     "CPSC310",
+     "~"
+    ],
+    [
+     6,
+     "2f60ea2b",
+     "CPSC310",
+     "X"
+    ]
+   ]
   }
  ],
  "topic_baselines": {
@@ -3779,6 +3887,48 @@
    "grade": "X",
    "streak": 0,
    "next": "2026-09-18"
+  },
+  "CPSC310|Three fluencies (decomposition · requirements · validation)": {
+   "last": "2026-11-01",
+   "grade": "X",
+   "streak": 0,
+   "next": "2026-10-13"
+  },
+  "CPSC310|Cohesion & bindings (data · logic · order bindings · low cohesion difficulty and risk · reader's timing vs deck's order)": {
+   "last": "2026-11-01",
+   "grade": "X",
+   "streak": 0,
+   "next": "2026-10-17"
+  },
+  "CPSC310|Coupling & connascence (degree · locality · strength · five connascence types · addressing coupling)": {
+   "last": "2026-11-01",
+   "grade": "X",
+   "streak": 0,
+   "next": "2026-11-02"
+  },
+  "CPSC310|Controllability and observability (deck definitions · four causes lowering each · parameters in, values out · reader's four properties incl. isolateability and automatability)": {
+   "last": "2026-11-01",
+   "grade": "X",
+   "streak": 0,
+   "next": "2026-11-02"
+  },
+  "CPSC310|Test doubles and LSP substitutability (stub vs spy · DIP makes doubles possible · LSP methods rule: preconditions not strengthened, postconditions not weakened · a double keeps the contract, not just the shape · three costs of doubles)": {
+   "last": "2026-11-01",
+   "grade": "O",
+   "streak": 1,
+   "next": "2026-10-16"
+  },
+  "CPSC310|Testable by design (black-box Given/When/Then first · exposing promised state with read-only queries · REQUIRES/EFFECTS contract · TDD red, green, refactor)": {
+   "last": "2026-11-01",
+   "grade": "X",
+   "streak": 0,
+   "next": "2026-11-02"
+  },
+  "CPSC310|Refactoring (meaning-preserving · four steps, tests twice · when not to · rule of three · technical debt · Fowler's catalogue)": {
+   "last": "2026-11-01",
+   "grade": "X",
+   "streak": 0,
+   "next": "2026-11-02"
   }
  }
 }

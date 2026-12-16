@@ -54,10 +54,14 @@ LEECH_X_IN_LAST = (2, 3)                       # ≥2 X in the last 3 asks → l
 LONG_SECTION = "long problems"
 MINUTES_PER_PART = 2                           # the Friday set's clock; a first guess at the midterm's pace
 # Question types the exams reward, per course (first = strongest preference when picking).
-TYPE_PREF = {"CPSC310": ["recall", "critique", "apply", "derive"],
+TYPE_PREF = {"CPSC310": ["apply", "critique", "derive", "recall"],
              "PHIL385": ["recall", "apply", "critique", "derive"],
              "STAT251": ["apply", "derive", "critique", "recall"],
              "ASIA250": ["recall", "apply", "critique", "derive"]}
+# Types a course's exam does not ask (Matt, 2026-12-15: "fix the quizzing so it's like the exams"). Such a question ranks
+# below every other question of its pool, so it is picked only when its topic has nothing else to ask. The CPSC 310
+# exams put code or requirements in front of him; none of their parts is a bare "name the four ...".
+TYPE_LAST = {"CPSC310": {"recall"}}
 # Scheduling around exams (quiz-me SKILL.md, "What the scripts decide").
 SWEEP_DAYS = 7                                 # from this many days before an exam, every topic it covers comes due once
 CAP_DAYS = 4                                   # a grade never sets Next later than this many days before that exam

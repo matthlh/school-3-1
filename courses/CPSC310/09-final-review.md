@@ -49,7 +49,8 @@ This comes from the instructors' practice final (Piazza @364). They say the real
 
 - The instructors' practice final uses these five shapes on partitioning, connascence, REST, Composite and modelling.
 - [Practice final 2](10-practice-final-2.md) uses the same layout on the other topics: testability and doubles, API change, State and Decorator, and qualities.
-- Do the instructors' practice final first, on paper and timed. Then do practice final 2.
+- [Practice final 3](12-practice-final-3.md) repeats the instructors' five shapes part for part, on new code, for a second run at the same method.
+- Do the instructors' practice final first, on paper and timed. Then do practice final 3, then practice final 2.
 
 ## What to study first
 

@@ -44,6 +44,8 @@ def question_score(q, hist, nxt, today, rnd):
     pref = L.TYPE_PREF.get(q["course"], [])
     if q["type"] in pref:
         s += (4 - pref.index(q["type"])) * 3
+    if q["type"] in L.TYPE_LAST.get(q["course"], ()):
+        s -= 300
     return s + rnd.uniform(0, 3)
 
 def candidates(fx, state, cal, today, rnd, *, topic_keys=None, everything=False, keep=lambda q: True):
