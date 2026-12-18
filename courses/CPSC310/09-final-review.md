@@ -14,6 +14,7 @@
 - The code here is new. None of it comes from the slides.
 - For more detail, use the [midterm review](05-exam-review.md), the [cheat sheet](06-cheat-sheet.md) and the [question bank](02-questions.md).
 - For a timed run, use [practice final 2](10-practice-final-2.md) after the instructors' practice final.
+- For the sheet you bring to the exam, copy the [final cheat sheet](14-final-cheat-sheet.md) by hand.
 
 ## What the final looks like
 
@@ -1168,7 +1169,7 @@ The exam gives a list of routes and asks whether one constraint is broken. "Yes"
 |---|---|
 | **Idempotency** | Send the same GET, PUT or DELETE twice and show the state differs after the second. A PUT that adds to a value is the usual case. |
 | **Statelessness** | Send the same request twice and show the answer depends on an earlier request, such as a `/next` route. |
-| **Connectedness** | Start at the top route and follow the responses. Stop at the first request whose URL needs an id or link that no response gave you. |
+| **Connectedness** | Start at the top route and follow the responses. Stop at the first response that has no link to the resource you need next. A response with only ids already breaks it, because the client must build the URL itself. |
 | **Uniform Interface** | Point at the verb in a path, or at a method used against its meaning, such as a GET that changes data. |
 
 ```text
@@ -1180,7 +1181,8 @@ PUT /carts/c9/items/pen/extra    body {"add": 1}     → 200 {"count": 4}
 - The last two requests are identical and the state changed twice, so this PUT is not idempotent.
 - When the answer is "no violation", justify it the same way: show the sequence and say why the state or the path is fine.
 - **Trap.** Idempotency is about the state on the server, not the response. A second DELETE that returns 404 is still idempotent.
-- **Trap.** Check connectedness on the responses, not the routes. A route can exist and still be unreachable when no response gives its ids.
+- **Trap.** Check connectedness on the responses, not the routes. A route can exist and still be unreachable when no response links to it.
+- The instructors set the definition for the exam on Piazza @379: responses include links to related resources, so the client follows them and never needs to know how a URL is built. Returning only ids is a violation.
 
 ### Where REST fits poorly
 
