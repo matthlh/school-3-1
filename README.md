@@ -1,32 +1,52 @@
-# School 3-1 — UBC, Sep–Dec 2026
+# School 3-1: a study system for one UBC term
 
-https://matthlh.github.io/school-3-1/
+**Live site:** https://matthlh.github.io/school-3-1/
 
-A revision system for four courses, built so Claude can keep up with
-each course and quiz you on it.
+I built this with Claude Code to run my Sep–Dec 2026 term at UBC (four courses). It turns lectures into quiz
+questions, schedules them with spaced repetition, plans each day in Things3, and publishes everything as a website I
+studied from on my phone. The term ended in December 2026 and the repo is frozen at the tag `2026W1`.
 
-## Read these
-- **`PREP.md`** — what to do in the next two days, weekly, and before an exam. Start here.
-- **`STUDY-SYSTEM.md`** — the process and why it's shaped this way.
-- **`inbox/WHAT-TO-PASTE.md`** — what to send me.
-- **`ledger.md`** — what's due for review, and every hard date this term.
-- `CLAUDE.md` — my operating rules. You don't need to read it; I do.
+## What it does
+- **Lecture pages and a question bank.** Each lecture becomes a study page and 6–12 questions with a marking key.
+  The term ended with 1,419 questions over 80 lecture pages and 8 readings.
+- **Spaced review.** A ledger tracks every topic. A scheduler picks what is due, weights it toward the nearest exam,
+  and moves each question along a spacing ladder as it is graded.
+- **A daily morning check.** A scheduled agent reads Canvas, Piazza, PrairieLearn, Gmail and Things3, reports only
+  what changed, and rebuilds the day's plan inside a 6-hour budget.
+- **A notes website.** A Vite, React and TypeScript app renders the notes, the question bank and a Review page that
+  syncs grades between phone and laptop. Every push to `main` redeploys it.
+- **Checks before every deploy.** Python unit tests cover the planner and the quiz scheduler, Node tests cover the
+  site, and a parity check confirms the scripts and the site parse every question bank the same way.
+
+## Where things are
+| Path | What it holds |
+|---|---|
+| `notes-app/` | The website (Vite, React, TypeScript). |
+| `.claude/skills/` | The agent skills and their Python scripts: morning check, quiz, fetch. |
+| `tests/` | Unit tests for the planner, the quiz scheduler and grade sync. |
+| `courses/<CODE>/` | Per course: syllabus, topics, question bank, logistics, lectures, readings. |
+| `ledger.md` | Review status for every topic, the term calendar and grades. |
+| `CLAUDE.md` | The operating rules the agent follows. |
+| `STUDY-SYSTEM.md`, `PREP.md` | Why the process is shaped this way, and the exam-prep routine. |
 
 ## Courses
-| Dir | Course | Shape |
-|---|---|---|
-| `courses/STAT251/` | Introductory Probability and Statistics | 33% free marks, 67% exams |
-| `courses/CPSC310/` | Intro to Software Engineering | 65% exams, 20% project |
-| `courses/ASIA250/` | Introduction to Buddhism (online, async) | 104% available; 47% final paper |
-| `courses/PHIL385/` | Existentialism (Kierkegaard) | 100% exams; 45% is MC |
+| Dir | Course |
+|---|---|
+| `courses/STAT251/` | Introductory Probability and Statistics |
+| `courses/CPSC310/` | Introduction to Software Engineering |
+| `courses/ASIA250/` | Introduction to Buddhism (online, asynchronous) |
+| `courses/PHIL385/` | Existentialism (Kierkegaard) |
 
-PHIL 321 was dropped on 2026-09-19; its folder stays on the Mac, outside the repo.
+## Run it locally
+```bash
+cd notes-app && npm ci && npm run dev
+```
 
-Each course holds `00-syllabus.md`, `01-topics.md` (the topic list and its look-alikes; grades live in `ledger.md`), `02-questions.md`
-(the quiz bank), `03-logistics.md` (office hours, links, tools, dates — the one-time reference the
-morning brief never repeats), and `lectures/`.
+```bash
+python3 -B -m unittest discover -s tests
+```
 
-## Commands
+## Commands (what I said to the agent during the term)
 | Say | I do |
 |---|---|
 | `log CPSC310 lec 7` | file your notes, extract questions, schedule them |
